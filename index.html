@@ -36,7 +36,14 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:20px}
 .hero p{font-size:19px;max-width:30em;margin:14px 0 20px}
 .hero h1{color:var(--choco)}
-.hero .owl{width:100%;max-width:360px;justify-self:center;display:block}
+.hero-ill{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:380px;width:100%;justify-self:center;padding-bottom:24px}
+.hero-ill button{padding:0;border:3px solid var(--choco);border-radius:6px 22px 6px 22px;overflow:hidden;background:none;line-height:0}
+.hero-ill svg{width:100%;height:auto;display:block}
+.ill svg{width:100%;height:auto;display:block;border-radius:6px 22px 6px 22px;border:3px solid var(--choco)}
+.video video{width:100%;max-height:70vh;display:block;border-radius:6px 22px 6px 22px;background:#000}
+.fiche-box{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;background:var(--creme);border:2px dashed var(--abricot);border-radius:6px 22px 6px 22px;padding:14px 18px}
+.fiche-box div{flex:1 1 220px}
+.fiche-box a.btn{text-decoration:none}
 .hero .txt{padding-bottom:30px}
 .bulle{background:var(--creme);border-radius:22px 22px 22px 4px;padding:10px 16px;display:inline-block;font-weight:700;margin-bottom:10px;border:2px solid var(--abricot)}
 .chiffres{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 22px;padding:0;list-style:none}
@@ -141,7 +148,7 @@ footer{text-align:center;font-size:14px;color:var(--brun2);padding:0 16px 30px}
 .avis.on{display:block}
 @media(max-width:720px){
  .hero .wrap,.duo,.trace{grid-template-columns:minmax(0,1fr)}
- .hero .owl{max-width:230px;grid-row:1}
+ .hero-ill{max-width:300px;grid-row:1;padding-bottom:0}
  .hero .txt{padding-bottom:24px}
  .mots{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pos .mot{font-size:26px}
@@ -205,7 +212,7 @@ footer{text-align:center;font-size:14px;color:var(--brun2);padding:0 16px 30px}
 .avc{background:none;border:3px solid transparent;border-radius:18px;padding:6px;display:flex;flex-direction:column;align-items:center}
 .avc.sel{border-color:var(--fram);background:#FDE2EA}
 .duj{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--creme);border:2px solid var(--abricot);border-radius:6px 26px 6px 26px;padding:14px 18px}
-.mini-owl{width:80px;flex:none}.duj>div{flex:1 1 200px}
+.duj>div{flex:1 1 200px}.duj>.mini-ill{width:110px;flex:0 0 110px}
 .pierre.fait .cad{width:auto;padding:0 6px;gap:2px;font-size:12px;font-weight:700;border-radius:12px}
 .lien{background:none;border:0;text-decoration:underline;color:var(--brun2);font-size:15px;min-height:44px}
 .cmp{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;direction:rtl}
@@ -218,7 +225,7 @@ footer{text-align:center;font-size:14px;color:var(--brun2);padding:0 16px 30px}
 .sens-mot{display:block;font-size:14px;color:var(--brun2);min-height:20px}
 .diplome{text-align:center;border:6px double var(--abricot);border-radius:6px 40px 6px 40px;padding:24px;background:var(--creme);position:relative}
 .diplome h2{font-size:clamp(28px,5vw,42px);margin:4px 0 10px}
-.dowl{width:110px;display:block;margin:0 auto}
+.dstar{width:110px;display:block;margin:0 auto}
 .dnom{font-size:clamp(34px,7vw,56px);font-weight:700;color:var(--choco);margin:4px 0;border-bottom:3px dashed var(--abricot);display:inline-block;padding:0 20px}
 .dstars{display:flex;justify-content:center;align-items:center;gap:8px;font-size:20px}
 .ddate{color:var(--brun2);font-size:15px}
@@ -249,22 +256,7 @@ footer{text-align:center;font-size:14px;color:var(--brun2);padding:0 16px 30px}
  <symbol id="i-prec" viewBox="0 0 24 24"><path d="M19 12H6m5-6-6 6 6 6" stroke="#6B3E26" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-oeil" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="#6B3E26" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="#E63973"/></symbol>
  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5M5 3v4h4" stroke="#6B3E26" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="owl" viewBox="0 0 200 220">
-  <path d="M150 196c34-4 50-34 40-62-6 22-24 34-46 36z" fill="#E9A86B"/><path d="M184 150c6 14 4 28-8 38-8-10-6-24 8-38z" fill="#FFF6E9"/>
-  <path d="M58 92 22 8c26 6 52 34 64 62z" fill="#E9A86B"/><path d="M142 92 178 8c-26 6-52 34-64 62z" fill="#E9A86B"/>
-  <path d="M60 80 36 26c16 6 32 24 40 42z" fill="#F7B7A3"/><path d="M140 80 164 26c-16 6-32 24-40 42z" fill="#F7B7A3"/>
-  <ellipse cx="100" cy="168" rx="46" ry="44" fill="#E9A86B"/>
-  <ellipse cx="100" cy="176" rx="28" ry="32" fill="#FFF6E9"/>
-  <path d="M100 66c-36 0-58 22-58 46 0 20 18 34 32 40l26 14 26-14c14-6 32-20 32-40 0-24-22-46-58-46z" fill="#E9A86B"/>
-  <path d="M100 112c-18 0-36 8-40 20 8 14 26 22 40 32 14-10 32-18 40-32-4-12-22-20-40-20z" fill="#FFF6E9"/>
-  <ellipse cx="78" cy="106" rx="11" ry="13" fill="#6B3E26"/><ellipse cx="122" cy="106" rx="11" ry="13" fill="#6B3E26"/>
-  <circle cx="82" cy="101" r="4" fill="#fff"/><circle cx="126" cy="101" r="4" fill="#fff"/>
-  <ellipse cx="100" cy="140" rx="8" ry="6" fill="#6B3E26"/>
-  <path d="M92 150q8 7 16 0" stroke="#6B3E26" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <circle cx="62" cy="128" r="7" fill="#F7B7A3" opacity=".8"/><circle cx="138" cy="128" r="7" fill="#F7B7A3" opacity=".8"/>
-  <path d="M66 160q34 18 68 0l-4 14q-30 12-60 0z" fill="#8FD5A6"/><path d="M118 168l10 26 10-6-8-22z" fill="#8FD5A6"/>
-  <ellipse cx="80" cy="210" rx="14" ry="8" fill="#E9A86B"/><ellipse cx="120" cy="210" rx="14" ry="8" fill="#E9A86B"/>
- </symbol>
+ <symbol id="chat" viewBox="0 0 100 80"><rect width="100" height="80" fill="#FFD166"/><ellipse cx="50" cy="72" rx="22" ry="12" fill="#B9C3CC"/><path d="M33 34 34 12 47 26z" fill="#B9C3CC"/><path d="M67 34 66 12 53 26z" fill="#B9C3CC"/><path d="M36 30 37 18 44 26z" fill="#F7B7A3"/><path d="M64 30 63 18 56 26z" fill="#F7B7A3"/><circle cx="50" cy="44" r="19" fill="#CBD3DA"/><ellipse cx="43" cy="42" rx="2.4" ry="3.2" fill="#6B3E26"/><ellipse cx="57" cy="42" rx="2.4" ry="3.2" fill="#6B3E26"/><path d="M47 49h6l-3 3z" fill="#C8553D"/><path d="M46 54q4 3 8 0M30 48l10 1M30 53l10-1M70 48l-10 1M70 53l-10-1" stroke="#6B3E26" stroke-width="1.4" fill="none" stroke-linecap="round"/></symbol>
  <symbol id="lapin" viewBox="0 0 100 80"><rect width="100" height="80" fill="#8ECAE6"/><ellipse cx="50" cy="60" rx="24" ry="17" fill="#E9B98C"/><ellipse cx="40" cy="20" rx="6" ry="17" fill="#E9B98C"/><ellipse cx="58" cy="19" rx="6" ry="17" fill="#E9B98C"/><ellipse cx="40" cy="21" rx="2.5" ry="11" fill="#F7B7A3"/><ellipse cx="58" cy="20" rx="2.5" ry="11" fill="#F7B7A3"/><circle cx="50" cy="42" r="15" fill="#F6DCC0"/><circle cx="44" cy="40" r="2" fill="#6B3E26"/><circle cx="56" cy="40" r="2" fill="#6B3E26"/><ellipse cx="50" cy="47" rx="3" ry="2" fill="#C8553D"/></symbol>
  <symbol id="lion" viewBox="0 0 100 80"><rect width="100" height="80" fill="#8FD5A6"/><circle cx="50" cy="42" r="30" fill="#E9A23B"/><circle cx="50" cy="44" r="20" fill="#F6DCC0"/><circle cx="34" cy="26" r="6" fill="#F6DCC0"/><circle cx="66" cy="26" r="6" fill="#F6DCC0"/><circle cx="43" cy="40" r="2.2" fill="#6B3E26"/><circle cx="57" cy="40" r="2.2" fill="#6B3E26"/><path d="M46 47h8l-4 4z" fill="#6B3E26"/><path d="M42 54q8 6 16 0" stroke="#6B3E26" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
  <symbol id="canard" viewBox="0 0 100 80"><rect width="100" height="80" fill="#8ECAE6"/><path d="M0 66q12-6 25 0t25 0 25 0 25 0v14H0z" fill="#5BA6C6"/><ellipse cx="48" cy="56" rx="28" ry="14" fill="#FFD166"/><circle cx="66" cy="36" r="13" fill="#FFD166"/><path d="M77 36l12 3-12 4z" fill="#F4A261"/><circle cx="69" cy="33" r="2.2" fill="#6B3E26"/><path d="M32 52q12 10 24 0" stroke="#E9A23B" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
@@ -338,6 +330,13 @@ const twins={2:'Le ta ressemble au ba, mais il a deux points au-dessus.',3:'Le t
 const STROKES={0:[['M110 104 L110 222','Descends tout droit, de haut en bas.'],['M134 72 C126 50 94 52 98 70 C101 84 122 84 132 78 L90 96','Dessine la petite tête (la hamza) au-dessus.'],['M140 24 L102 40','Ajoute la fatha : un petit trait penché.',1]],
  1:[['M184 108 C190 150 176 172 140 172 L80 172 C50 172 36 158 36 126','Pars de la droite, descends et glisse vers la gauche.'],['M110 206 L111 207','Pose le point en dessous.'],['M132 70 L102 84','Ajoute la fatha au-dessus.',1]]};
 const IMG={0:'lapin',1:'canard'};
+/* lettres illustrées : la lettre est dessinée dans l'image (index = rang de la lettre) */
+const ILL={"0": "<svg viewBox=\"0 0 240 200\" role=\"img\" aria-label=\"Un lapin qui tient une carotte en forme de alif\"><rect width=\"240\" height=\"200\" fill=\"#E6F3DA\"/>\n<ellipse cx=\"118\" cy=\"186\" rx=\"96\" ry=\"7\" fill=\"#EADCC6\"/>\n<clipPath id=\"alc\"><path d=\"M111 926 238 1093Q233 936 240.0 762.0Q247 588 245.0 416.0Q243 244 211 94Q203 56 180.5 29.0Q158 2 126 -5Q130 171 126.5 296.0Q123 421 118.0 519.5Q113 618 110.0 713.0Q107 808 111 926Z\" transform=\"translate(134 192) scale(0.095 -0.095)\"/></clipPath>\n<!-- lapin -->\n<g stroke=\"#6B3E26\" stroke-width=\"2.4\" stroke-linejoin=\"round\">\n<ellipse cx=\"62\" cy=\"48\" rx=\"9\" ry=\"30\" transform=\"rotate(-18 62 48)\" fill=\"#E9D6BE\"/>\n<ellipse cx=\"62\" cy=\"50\" rx=\"4\" ry=\"21\" transform=\"rotate(-18 62 50)\" fill=\"#F2B8A8\" stroke=\"none\"/>\n<ellipse cx=\"86\" cy=\"44\" rx=\"9\" ry=\"32\" transform=\"rotate(10 86 44)\" fill=\"#E9D6BE\"/>\n<ellipse cx=\"86\" cy=\"46\" rx=\"4\" ry=\"23\" transform=\"rotate(10 86 46)\" fill=\"#F2B8A8\" stroke=\"none\"/>\n<circle cx=\"36\" cy=\"160\" r=\"11\" fill=\"#FFF6E9\"/>\n<ellipse cx=\"72\" cy=\"148\" rx=\"40\" ry=\"36\" fill=\"#E9D6BE\"/>\n<ellipse cx=\"76\" cy=\"156\" rx=\"22\" ry=\"22\" fill=\"#FFF6E9\" stroke=\"none\"/>\n<circle cx=\"80\" cy=\"96\" r=\"28\" fill=\"#E9D6BE\"/>\n<ellipse cx=\"62\" cy=\"183\" rx=\"14\" ry=\"6\" fill=\"#E9D6BE\"/>\n<ellipse cx=\"96\" cy=\"183\" rx=\"14\" ry=\"6\" fill=\"#E9D6BE\"/>\n</g>\n<circle cx=\"72\" cy=\"92\" r=\"3.4\" fill=\"#6B3E26\"/><circle cx=\"94\" cy=\"92\" r=\"3.4\" fill=\"#6B3E26\"/>\n<circle cx=\"73\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"95\" cy=\"91\" r=\"1.1\" fill=\"#fff\"/>\n<ellipse cx=\"83\" cy=\"102\" rx=\"3.2\" ry=\"2.4\" fill=\"#E07A8A\"/>\n<path d=\"M 83 104 v 4 M 83 108 q -4 3 -7 0 M 83 108 q 4 3 7 0\" stroke=\"#6B3E26\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/>\n<circle cx=\"64\" cy=\"104\" r=\"5\" fill=\"#F4B6A0\" opacity=\".7\"/><circle cx=\"102\" cy=\"104\" r=\"5\" fill=\"#F4B6A0\" opacity=\".7\"/>\n<!-- carotte = alif -->\n<path d=\"M111 926 238 1093Q233 936 240.0 762.0Q247 588 245.0 416.0Q243 244 211 94Q203 56 180.5 29.0Q158 2 126 -5Q130 171 126.5 296.0Q123 421 118.0 519.5Q113 618 110.0 713.0Q107 808 111 926Z\" transform=\"translate(134 192) scale(0.095 -0.095)\" fill=\"none\" stroke=\"#6B3E26\" stroke-width=\"116\" stroke-linejoin=\"round\"/><path d=\"M111 926 238 1093Q233 936 240.0 762.0Q247 588 245.0 416.0Q243 244 211 94Q203 56 180.5 29.0Q158 2 126 -5Q130 171 126.5 296.0Q123 421 118.0 519.5Q113 618 110.0 713.0Q107 808 111 926Z\" transform=\"translate(134 192) scale(0.095 -0.095)\" fill=\"#F07F1E\" stroke=\"#F07F1E\" stroke-width=\"63\" stroke-linejoin=\"round\"/>\n<g clip-path=\"url(#alc)\"><path d=\"M 138 168.2 q 7 -3 14 1\" stroke=\"#6B3E26\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M 138 149.2 q 7 -3 14 1\" stroke=\"#6B3E26\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M 138 130.2 q 7 -3 14 1\" stroke=\"#6B3E26\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M 138 111.2 q 7 -3 14 1\" stroke=\"#6B3E26\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/></g>\n<path d=\"M93 1303Q69 1316 59.5 1334.5Q50 1353 50 1376Q50 1485 83.5 1539.0Q117 1593 172 1593Q233 1593 270 1534L257 1509Q246 1512 229 1512Q178 1512 129.0 1491.0Q80 1470 72 1434L76 1457Q80 1424 104.5 1409.0Q129 1394 167 1394Q197 1394 237 1403Z\" transform=\"translate(134 192) scale(0.095 -0.095)\" fill=\"none\" stroke=\"#6B3E26\" stroke-width=\"95\" stroke-linejoin=\"round\"/><path d=\"M349 1416 285 1311Q231 1311 165.0 1299.5Q99 1288 29 1225L-6 1250Q62 1320 143.5 1368.0Q225 1416 349 1416Z\" transform=\"translate(134 192) scale(0.095 -0.095)\" fill=\"none\" stroke=\"#6B3E26\" stroke-width=\"95\" stroke-linejoin=\"round\"/><path d=\"M93 1303Q69 1316 59.5 1334.5Q50 1353 50 1376Q50 1485 83.5 1539.0Q117 1593 172 1593Q233 1593 270 1534L257 1509Q246 1512 229 1512Q178 1512 129.0 1491.0Q80 1470 72 1434L76 1457Q80 1424 104.5 1409.0Q129 1394 167 1394Q197 1394 237 1403Z\" transform=\"translate(134 192) scale(0.095 -0.095)\" fill=\"#3E9E4C\" stroke=\"#3E9E4C\" stroke-width=\"42\" stroke-linejoin=\"round\"/><path d=\"M349 1416 285 1311Q231 1311 165.0 1299.5Q99 1288 29 1225L-6 1250Q62 1320 143.5 1368.0Q225 1416 349 1416Z\" transform=\"translate(134 192) scale(0.095 -0.095)\" fill=\"#3E9E4C\" stroke=\"#3E9E4C\" stroke-width=\"42\" stroke-linejoin=\"round\"/>\n<!-- pattes sur la carotte -->\n<g stroke=\"#6B3E26\" stroke-width=\"2.4\" fill=\"#E9D6BE\"><ellipse cx=\"137\" cy=\"122\" rx=\"13\" ry=\"8\"/><ellipse cx=\"137\" cy=\"148\" rx=\"13\" ry=\"8\"/></g>\n<path d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(134 192) scale(0.095 -0.095) translate(20 640)\" fill=\"none\" stroke=\"#6B3E26\" stroke-width=\"48\" stroke-linejoin=\"round\"/><path d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(134 192) scale(0.095 -0.095) translate(20 640)\" fill=\"#C0392B\" stroke=\"none\" stroke-linejoin=\"round\"/>\n</svg>", "1": "<svg viewBox=\"0 0 240 200\" role=\"img\" aria-label=\"Une vache en forme de ba, avec un seau de lait dessous\"><rect width=\"240\" height=\"200\" fill=\"#DDEEFA\"/>\n<path d=\"M 0 186 Q 60 180 120 184 T 240 182 V 200 H 0 Z\" fill=\"#9ED28A\"/>\n<rect x=\"64.5\" y=\"136.8\" width=\"12\" height=\"47\" rx=\"5\" fill=\"#FCE3C4\" stroke=\"#6B3E26\" stroke-width=\"2.2\"/><rect x=\"64.5\" y=\"177.8\" width=\"12\" height=\"9\" rx=\"3\" fill=\"#6B3E26\"/><rect x=\"86.6\" y=\"136.8\" width=\"12\" height=\"47\" rx=\"5\" fill=\"#FCE3C4\" stroke=\"#6B3E26\" stroke-width=\"2.2\"/><rect x=\"86.6\" y=\"177.8\" width=\"12\" height=\"9\" rx=\"3\" fill=\"#6B3E26\"/><rect x=\"133.4\" y=\"136.8\" width=\"12\" height=\"47\" rx=\"5\" fill=\"#FCE3C4\" stroke=\"#6B3E26\" stroke-width=\"2.2\"/><rect x=\"133.4\" y=\"177.8\" width=\"12\" height=\"9\" rx=\"3\" fill=\"#6B3E26\"/><rect x=\"155.5\" y=\"136.8\" width=\"12\" height=\"47\" rx=\"5\" fill=\"#FCE3C4\" stroke=\"#6B3E26\" stroke-width=\"2.2\"/><rect x=\"155.5\" y=\"177.8\" width=\"12\" height=\"9\" rx=\"3\" fill=\"#6B3E26\"/>\n<ellipse cx=\"116.0\" cy=\"146.6\" rx=\"12\" ry=\"7\" fill=\"#F2B8A8\" stroke=\"#6B3E26\" stroke-width=\"2\"/>\n<clipPath id=\"bac\"><path d=\"M168 525Q146 485 135.0 447.5Q124 410 124 381Q124 329 181.5 298.0Q239 267 337.5 253.5Q436 240 557 240Q650 240 759.5 250.0Q869 260 964.0 282.5Q1059 305 1109 342L1100 325Q1100 372 1056.5 405.5Q1013 439 961 463L1055 709Q1107 661 1135.5 594.0Q1164 527 1164 426Q1164 375 1154.5 305.0Q1145 235 1128 193Q1102 126 1007.0 79.5Q912 33 776.5 9.0Q641 -15 493 -15Q361 -15 259.0 14.5Q157 44 98.5 107.5Q40 171 40 275Q40 342 76.5 417.5Q113 493 154 532Z\" transform=\"translate(38 142) scale(0.13 -0.13)\"/></clipPath>\n<path d=\"M168 525Q146 485 135.0 447.5Q124 410 124 381Q124 329 181.5 298.0Q239 267 337.5 253.5Q436 240 557 240Q650 240 759.5 250.0Q869 260 964.0 282.5Q1059 305 1109 342L1100 325Q1100 372 1056.5 405.5Q1013 439 961 463L1055 709Q1107 661 1135.5 594.0Q1164 527 1164 426Q1164 375 1154.5 305.0Q1145 235 1128 193Q1102 126 1007.0 79.5Q912 33 776.5 9.0Q641 -15 493 -15Q361 -15 259.0 14.5Q157 44 98.5 107.5Q40 171 40 275Q40 342 76.5 417.5Q113 493 154 532Z\" transform=\"translate(38 142) scale(0.13 -0.13)\" fill=\"#9A5B2E\" stroke=\"#6B3E26\" stroke-width=\"27.7\" stroke-linejoin=\"round\" />\n<g clip-path=\"url(#bac)\"><ellipse cx=\"77.0\" cy=\"116.0\" rx=\"14\" ry=\"9\" fill=\"#FFF6E9\" opacity=\".9\"/><ellipse cx=\"118.6\" cy=\"127.7\" rx=\"18\" ry=\"10\" fill=\"#FFF6E9\" opacity=\".9\"/><ellipse cx=\"152.4\" cy=\"109.5\" rx=\"12\" ry=\"8\" fill=\"#FFF6E9\" opacity=\".9\"/><ellipse cx=\"56.2\" cy=\"87.4\" rx=\"8\" ry=\"6\" fill=\"#FFF6E9\" opacity=\".9\"/></g>\n<path d=\"M168 525Q146 485 135.0 447.5Q124 410 124 381Q124 329 181.5 298.0Q239 267 337.5 253.5Q436 240 557 240Q650 240 759.5 250.0Q869 260 964.0 282.5Q1059 305 1109 342L1100 325Q1100 372 1056.5 405.5Q1013 439 961 463L1055 709Q1107 661 1135.5 594.0Q1164 527 1164 426Q1164 375 1154.5 305.0Q1145 235 1128 193Q1102 126 1007.0 79.5Q912 33 776.5 9.0Q641 -15 493 -15Q361 -15 259.0 14.5Q157 44 98.5 107.5Q40 171 40 275Q40 342 76.5 417.5Q113 493 154 532Z\" transform=\"translate(38 142) scale(0.13 -0.13)\" fill=\"none\" stroke=\"#6B3E26\" stroke-width=\"27.7\" stroke-linejoin=\"round\"/>\n<!-- queue -->\n<path d=\"M 53.6 69.2 q -12 -4 -16 -18\" stroke=\"#6B3E26\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/>\n<ellipse cx=\"41.6\" cy=\"50.2\" rx=\"4\" ry=\"6\" fill=\"#6B3E26\"/>\n<!-- tete -->\n<g stroke=\"#6B3E26\" stroke-width=\"2.4\" stroke-linejoin=\"round\">\n<path d=\"M 171.0 39.0 q -6 -12 2 -18 q -2 10 6 14 Z\" fill=\"#F6E7C8\"/>\n<path d=\"M 193.0 39.0 q 6 -12 -2 -18 q 2 10 -6 14 Z\" fill=\"#F6E7C8\"/>\n<ellipse cx=\"161.0\" cy=\"47.0\" rx=\"9\" ry=\"5\" transform=\"rotate(-25 161.0 47.0)\" fill=\"#9A5B2E\"/>\n<ellipse cx=\"203.0\" cy=\"47.0\" rx=\"9\" ry=\"5\" transform=\"rotate(25 203.0 47.0)\" fill=\"#9A5B2E\"/>\n<ellipse cx=\"182.0\" cy=\"55.0\" rx=\"17\" ry=\"19\" fill=\"#9A5B2E\"/>\n<ellipse cx=\"182.0\" cy=\"69.0\" rx=\"15\" ry=\"10\" fill=\"#F2B8A8\"/>\n</g>\n<ellipse cx=\"175.0\" cy=\"52.0\" rx=\"5\" ry=\"4\" fill=\"#FFF6E9\" opacity=\".9\"/>\n<circle cx=\"176.0\" cy=\"51.0\" r=\"3\" fill=\"#6B3E26\"/><circle cx=\"189.0\" cy=\"51.0\" r=\"3\" fill=\"#6B3E26\"/>\n<circle cx=\"177.0\" cy=\"50.0\" r=\"1\" fill=\"#fff\"/><circle cx=\"190.0\" cy=\"50.0\" r=\"1\" fill=\"#fff\"/>\n<circle cx=\"177.0\" cy=\"69.0\" r=\"2\" fill=\"#6B3E26\"/><circle cx=\"187.0\" cy=\"69.0\" r=\"2\" fill=\"#6B3E26\"/>\n<!-- seau = point -->\n<path d=\"M 106.6 166.4 q 10 -16 20 0\" stroke=\"#6B3E26\" stroke-width=\"2\" fill=\"none\"/>\n<path d=\"M 104.6 166.4 H 128.6 L 125.6 184.4 Q 116.6 188.4 107.6 184.4 Z\" fill=\"#9A5B2E\" stroke=\"#6B3E26\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/>\n<ellipse cx=\"116.6\" cy=\"166.4\" rx=\"12\" ry=\"3.5\" fill=\"#FFFFFF\" stroke=\"#6B3E26\" stroke-width=\"2\"/>\n<path d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(38 142) scale(0.13 -0.13) translate(470 -350)\" fill=\"none\" stroke=\"#6B3E26\" stroke-width=\"35\" stroke-linejoin=\"round\"/><path d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(38 142) scale(0.13 -0.13) translate(470 -350)\" fill=\"#C0392B\" stroke=\"none\" stroke-linejoin=\"round\"/>\n</svg>", "2": "<svg viewBox=\"0 0 240 200\" role=\"img\" aria-label=\"Un panier en forme de ta avec deux dattes au-dessus\"><rect width=\"240\" height=\"200\" fill=\"#FDEBD2\"/>\n<ellipse cx=\"120\" cy=\"188\" rx=\"100\" ry=\"7\" fill=\"#EADCC6\"/>\n<g stroke=\"#5E9A6E\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\">\n<path d=\"M 120 100 Q 70 40 20 44\"/><path d=\"M 120 100 Q 170 40 222 50\"/>\n</g>\n<g fill=\"#8CC7A1\" stroke=\"#5E9A6E\" stroke-width=\"1.6\">\n<ellipse cx=\"40\" cy=\"46\" rx=\"12\" ry=\"4\" transform=\"rotate(-35 40 46)\"/><ellipse cx=\"62\" cy=\"52\" rx=\"12\" ry=\"4\" transform=\"rotate(-30 62 52)\"/><ellipse cx=\"84\" cy=\"64\" rx=\"12\" ry=\"4\" transform=\"rotate(-40 84 64)\"/><ellipse cx=\"200\" cy=\"52\" rx=\"12\" ry=\"4\" transform=\"rotate(35 200 52)\"/><ellipse cx=\"178\" cy=\"56\" rx=\"12\" ry=\"4\" transform=\"rotate(30 178 56)\"/><ellipse cx=\"156\" cy=\"66\" rx=\"12\" ry=\"4\" transform=\"rotate(40 156 66)\"/><ellipse cx=\"30\" cy=\"52\" rx=\"12\" ry=\"4\" transform=\"rotate(20 30 52)\"/><ellipse cx=\"52\" cy=\"62\" rx=\"12\" ry=\"4\" transform=\"rotate(25 52 62)\"/><ellipse cx=\"74\" cy=\"76\" rx=\"12\" ry=\"4\" transform=\"rotate(30 74 76)\"/><ellipse cx=\"210\" cy=\"60\" rx=\"12\" ry=\"4\" transform=\"rotate(-20 210 60)\"/><ellipse cx=\"188\" cy=\"66\" rx=\"12\" ry=\"4\" transform=\"rotate(-25 188 66)\"/><ellipse cx=\"166\" cy=\"78\" rx=\"12\" ry=\"4\" transform=\"rotate(-30 166 78)\"/>\n</g>\n<clipPath id=\"tac\"><path d=\"M168 525Q146 485 135.0 447.5Q124 410 124 381Q124 329 181.5 298.0Q239 267 337.5 253.5Q436 240 557 240Q650 240 759.5 250.0Q869 260 964.0 282.5Q1059 305 1109 342L1100 325Q1100 372 1056.5 405.5Q1013 439 961 463L1055 709Q1107 661 1135.5 594.0Q1164 527 1164 426Q1164 375 1154.5 305.0Q1145 235 1128 193Q1102 126 1007.0 79.5Q912 33 776.5 9.0Q641 -15 493 -15Q361 -15 259.0 14.5Q157 44 98.5 107.5Q40 171 40 275Q40 342 76.5 417.5Q113 493 154 532Z\" transform=\"translate(30 180) scale(0.15 -0.15)\"/></clipPath>\n<path d=\"M168 525Q146 485 135.0 447.5Q124 410 124 381Q124 329 181.5 298.0Q239 267 337.5 253.5Q436 240 557 240Q650 240 759.5 250.0Q869 260 964.0 282.5Q1059 305 1109 342L1100 325Q1100 372 1056.5 405.5Q1013 439 961 463L1055 709Q1107 661 1135.5 594.0Q1164 527 1164 426Q1164 375 1154.5 305.0Q1145 235 1128 193Q1102 126 1007.0 79.5Q912 33 776.5 9.0Q641 -15 493 -15Q361 -15 259.0 14.5Q157 44 98.5 107.5Q40 171 40 275Q40 342 76.5 417.5Q113 493 154 532Z\" transform=\"translate(30 180) scale(0.15 -0.15)\" fill=\"#E0A030\" stroke=\"#6B3E26\" stroke-width=\"24.0\" stroke-linejoin=\"round\" />\n<g clip-path=\"url(#tac)\" opacity=\".75\"><path d=\"M 30 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 44 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 58 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 72 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 86 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 100 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 114 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 128 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 142 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 156 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 170 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 184 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 198 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 212 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 226 60 q 4 60 0 140\" stroke=\"#9A6418\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 0 120 H 240\" stroke=\"#B9791E\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 0 130 H 240\" stroke=\"#B9791E\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 0 140 H 240\" stroke=\"#B9791E\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 0 150 H 240\" stroke=\"#B9791E\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 0 160 H 240\" stroke=\"#B9791E\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 0 170 H 240\" stroke=\"#B9791E\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 0 180 H 240\" stroke=\"#B9791E\" stroke-width=\"2\" fill=\"none\"/><path d=\"M 0 190 H 240\" stroke=\"#B9791E\" stroke-width=\"2\" fill=\"none\"/></g>\n<path d=\"M168 525Q146 485 135.0 447.5Q124 410 124 381Q124 329 181.5 298.0Q239 267 337.5 253.5Q436 240 557 240Q650 240 759.5 250.0Q869 260 964.0 282.5Q1059 305 1109 342L1100 325Q1100 372 1056.5 405.5Q1013 439 961 463L1055 709Q1107 661 1135.5 594.0Q1164 527 1164 426Q1164 375 1154.5 305.0Q1145 235 1128 193Q1102 126 1007.0 79.5Q912 33 776.5 9.0Q641 -15 493 -15Q361 -15 259.0 14.5Q157 44 98.5 107.5Q40 171 40 275Q40 342 76.5 417.5Q113 493 154 532Z\" transform=\"translate(30 180) scale(0.15 -0.15)\" fill=\"none\" stroke=\"#6B3E26\" stroke-width=\"24.0\" stroke-linejoin=\"round\"/>\n<ellipse cx=\"110.2\" cy=\"82.3\" rx=\"13\" ry=\"21\" transform=\"rotate(-12 110.2 82.3)\" fill=\"#7A3B1C\" stroke=\"#6B3E26\" stroke-width=\"2.4\"/><ellipse cx=\"106.2\" cy=\"76.3\" rx=\"3\" ry=\"8\" transform=\"rotate(-12 110.2 82.3)\" fill=\"#B9773F\"/><ellipse cx=\"110.2\" cy=\"62.3\" rx=\"6\" ry=\"3\" transform=\"rotate(-12 110.2 82.3)\" fill=\"#E3B04B\" stroke=\"#6B3E26\" stroke-width=\"1.6\"/><ellipse cx=\"142.7\" cy=\"82.3\" rx=\"13\" ry=\"21\" transform=\"rotate(12 142.7 82.3)\" fill=\"#7A3B1C\" stroke=\"#6B3E26\" stroke-width=\"2.4\"/><ellipse cx=\"138.7\" cy=\"76.3\" rx=\"3\" ry=\"8\" transform=\"rotate(12 142.7 82.3)\" fill=\"#B9773F\"/><ellipse cx=\"142.7\" cy=\"62.3\" rx=\"6\" ry=\"3\" transform=\"rotate(12 142.7 82.3)\" fill=\"#E3B04B\" stroke=\"#6B3E26\" stroke-width=\"1.6\"/>\n<path d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(30 180) scale(0.15 -0.15) translate(431 -220)\" fill=\"none\" stroke=\"#6B3E26\" stroke-width=\"31\" stroke-linejoin=\"round\"/><path d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(30 180) scale(0.15 -0.15) translate(431 -220)\" fill=\"#C0392B\" stroke=\"none\" stroke-linejoin=\"round\"/>\n</svg>", "3": "<svg viewBox=\"0 0 240 200\" role=\"img\" aria-label=\"Un renard couché en forme de tha, avec trois baies au-dessus\"><rect width=\"240\" height=\"200\" fill=\"#EEE6F8\"/>\n<ellipse cx=\"118\" cy=\"182\" rx=\"104\" ry=\"7\" fill=\"#EADCC6\"/>\n<clipPath id=\"thc\"><path d=\"M168 525Q146 485 135.0 447.5Q124 410 124 381Q124 329 181.5 298.0Q239 267 337.5 253.5Q436 240 557 240Q650 240 759.5 250.0Q869 260 964.0 282.5Q1059 305 1109 342L1100 325Q1100 372 1056.5 405.5Q1013 439 961 463L1055 709Q1107 661 1135.5 594.0Q1164 527 1164 426Q1164 375 1154.5 305.0Q1145 235 1128 193Q1102 126 1007.0 79.5Q912 33 776.5 9.0Q641 -15 493 -15Q361 -15 259.0 14.5Q157 44 98.5 107.5Q40 171 40 275Q40 342 76.5 417.5Q113 493 154 532Z\" transform=\"translate(22 178) scale(0.13 -0.13)\"/></clipPath>\n<path d=\"M168 525Q146 485 135.0 447.5Q124 410 124 381Q124 329 181.5 298.0Q239 267 337.5 253.5Q436 240 557 240Q650 240 759.5 250.0Q869 260 964.0 282.5Q1059 305 1109 342L1100 325Q1100 372 1056.5 405.5Q1013 439 961 463L1055 709Q1107 661 1135.5 594.0Q1164 527 1164 426Q1164 375 1154.5 305.0Q1145 235 1128 193Q1102 126 1007.0 79.5Q912 33 776.5 9.0Q641 -15 493 -15Q361 -15 259.0 14.5Q157 44 98.5 107.5Q40 171 40 275Q40 342 76.5 417.5Q113 493 154 532Z\" transform=\"translate(22 178) scale(0.13 -0.13)\" fill=\"#EC6F1A\" stroke=\"#6B3E26\" stroke-width=\"27.7\" stroke-linejoin=\"round\" />\n<g clip-path=\"url(#thc)\"><circle cx=\"29.8\" cy=\"152.0\" r=\"20\" fill=\"#FFF6E9\"/>\n<ellipse cx=\"94.8\" cy=\"174.2\" rx=\"60\" ry=\"9\" fill=\"#F6C9A8\"/></g>\n<path d=\"M168 525Q146 485 135.0 447.5Q124 410 124 381Q124 329 181.5 298.0Q239 267 337.5 253.5Q436 240 557 240Q650 240 759.5 250.0Q869 260 964.0 282.5Q1059 305 1109 342L1100 325Q1100 372 1056.5 405.5Q1013 439 961 463L1055 709Q1107 661 1135.5 594.0Q1164 527 1164 426Q1164 375 1154.5 305.0Q1145 235 1128 193Q1102 126 1007.0 79.5Q912 33 776.5 9.0Q641 -15 493 -15Q361 -15 259.0 14.5Q157 44 98.5 107.5Q40 171 40 275Q40 342 76.5 417.5Q113 493 154 532Z\" transform=\"translate(22 178) scale(0.13 -0.13)\" fill=\"none\" stroke=\"#6B3E26\" stroke-width=\"27.7\" stroke-linejoin=\"round\"/>\n<!-- tete -->\n<g stroke=\"#6B3E26\" stroke-width=\"2.4\" stroke-linejoin=\"round\">\n<path d=\"M 154.9 78.3 L 156.9 50.3 L 170.9 70.3 Z\" fill=\"#EC6F1A\"/>\n<path d=\"M 174.9 70.3 L 188.9 48.3 L 192.9 76.3 Z\" fill=\"#EC6F1A\"/>\n<path d=\"M 150.9 80.3 Q 158.9 62.3 178.9 66.3 Q 198.9 70.3 196.9 88.3 L 214.9 98.3 Q 198.9 110.3 172.9 106.3 Q 148.9 102.3 150.9 80.3 Z\" fill=\"#EC6F1A\"/>\n<path d=\"M 176.9 94.3 Q 194.9 92.3 214.9 98.3 Q 198.9 110.3 172.9 106.3 Z\" fill=\"#FFF6E9\"/>\n</g>\n<path d=\"M 158.9 74.3 L 158.9 58.3 L 168.9 70.3 Z M 177.9 70.3 L 186.9 54.3 L 189.9 73.3 Z\" fill=\"#6B3E26\" opacity=\".55\"/>\n<circle cx=\"214.9\" cy=\"98.3\" r=\"3.6\" fill=\"#6B3E26\"/>\n<path d=\"M 176.9 84.3 q 5 4 10 0\" stroke=\"#6B3E26\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>\n<!-- baies -->\n<circle cx=\"102.0\" cy=\"71.3\" r=\"9.5\" fill=\"#D7263D\" stroke=\"#6B3E26\" stroke-width=\"2.4\"/><circle cx=\"99.0\" cy=\"68.3\" r=\"2.4\" fill=\"#F2A88E\"/><circle cx=\"89.8\" cy=\"98.1\" r=\"9.5\" fill=\"#D7263D\" stroke=\"#6B3E26\" stroke-width=\"2.4\"/><circle cx=\"86.8\" cy=\"95.1\" r=\"2.4\" fill=\"#F2A88E\"/><circle cx=\"114.5\" cy=\"98.1\" r=\"9.5\" fill=\"#D7263D\" stroke=\"#6B3E26\" stroke-width=\"2.4\"/><circle cx=\"111.5\" cy=\"95.1\" r=\"2.4\" fill=\"#F2A88E\"/>\n<path d=\"M 102.0 62.3 q 4 -9 12 -8\" stroke=\"#5E9A6E\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/>\n<ellipse cx=\"114.0\" cy=\"57.3\" rx=\"7\" ry=\"3.5\" transform=\"rotate(-20 114.0 57.3)\" fill=\"#8CC7A1\" stroke=\"#5E9A6E\" stroke-width=\"1.4\"/>\n<path d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(22 178) scale(0.13 -0.13) translate(418 -40)\" fill=\"none\" stroke=\"#6B3E26\" stroke-width=\"35\" stroke-linejoin=\"round\"/><path d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(22 178) scale(0.13 -0.13) translate(418 -40)\" fill=\"#C0392B\" stroke=\"none\" stroke-linejoin=\"round\"/>\n</svg>"};
+const ILLMOT={0:['أَرْنَب','le lapin'],1:['بَقَرَة','la vache'],2:['تَمْر','les dattes'],3:['ثَعْلَب','le renard']};
+/* vidéos des leçons (une par lettre) et fiche à imprimer qui va avec */
+const VID={0:{src:'media/lecon-1-alif.mp4',poster:'media/lecon-1-alif.jpg',fiche:'media/fiche-alif.pdf',titre:'La leçon du alif'}};
+const illImg=(i,cls='ill')=>ILL[i]?`<div class="${cls}">${ILL[i]}</div>`:'';
+const illOf=n=>{const s=info(n).ar||'';for(const ch of s){const i=LT.findIndex(l=>l.c==ch);if(ILL[i])return i}return -1};
 
 /* ---------- les 30 séances ---------- */
 const SES=[[0,1],[2,3],[4,5],[6,7],'R',[8,9],[10,11],[12,13],[14,15],'R',[16,17],[18,19],[20,21],[22,23],'R',[24,25],[26,27],'W1','R28',['V',D,0],['V',D,1],['V',K,0],['V',K,1],'R3',['W',0],['W',1],['W',2],'RG','TEST','FETE'];
@@ -366,12 +365,12 @@ const lettersOf=w=>[...w.replace(/ـ/g,'')].filter(c=>!VOW.test(c));
 const tiles=w=>{const o=[];for(const ch of w){if(VOW.test(ch)&&o.length)o[o.length-1]+=ch;else o.push(ch)}return o};
 
 /* ---------- profils ---------- */
-const AV=[['owl','#FFD166','Fennec'],['lapin','#8ECAE6','Lapin'],['lion','#8FD5A6','Lion'],['canard','#8ECAE6','Canard']];
+const AV=[['chat','#FFD166','Chat'],['lapin','#8ECAE6','Lapin'],['lion','#8FD5A6','Lion'],['canard','#8ECAE6','Canard']];
 let db;try{db=JSON.parse(localStorage.getItem('jla2'))}catch(e){}
 if(!db||!Array.isArray(db.p))db={p:[],cur:null};
 const save=()=>{try{localStorage.setItem('jla2',JSON.stringify(db))}catch(e){}};
 const me=()=>db.p.find(p=>p.id==db.cur);
-const avatar=(a,cls='av')=>{const A=AV[a]||AV[0];return `<span class="${cls}" style="background:${A[1]}"><svg viewBox="${A[0]=='owl'?'0 0 200 220':'8 4 84 72'}"><use href="#${A[0]}"/></svg></span>`};
+const avatar=(a,cls='av')=>{const A=AV[a]||AV[0];return `<span class="${cls}" style="background:${A[1]}"><svg viewBox="8 4 84 72"><use href="#${A[0]}"/></svg></span>`};
 const open_=(p,n)=>p.all||n==1||!!p.done[n-1];
 const stars=p=>Object.values(p.done).reduce((a,b)=>a+b,0);
 const nextS=p=>{for(let n=1;n<=30;n++)if(!p.done[n])return n;return 30};
@@ -382,11 +381,11 @@ function go(h){if(location.hash=='#'+h)route();else location.hash='#'+h}
 
 function accueil(){
  $('#app').innerHTML=`<section class="hero"><div class="wrap">
-  <div class="txt"><span class="bulle">Salut ! Moi, c'est Farah le fennec. Avec mes grandes oreilles, j'entends tous les sons !</span>
+  <div class="txt"><span class="bulle">Chaque lettre se cache dans un dessin : la carotte du lapin, c'est un alif !</span>
    <h1>Je lis l'arabe en 30 séances</h1>
    <p>Dix minutes par jour, à ton rythme. On écoute, on trace avec le doigt, on joue, et à la fin tu sais lire tout seul les mots avec les petites voyelles.</p>
    <ul class="chiffres"><li><b>28</b>lettres</li><li><b>3</b>petites voyelles</li><li><b>10 min</b>par séance</li></ul>
-  </div><svg class="owl" viewBox="0 0 200 220" role="img" aria-label="Farah le fennec"><use href="#owl"/></svg></div></section>
+  </div><div class="hero-ill">${[0,1,2,3].map(i=>`<button data-say="ar" data-t="${ILLMOT[i][0]}" aria-label="Écouter : ${ILLMOT[i][1]}">${ILL[i]}</button>`).join('')}</div></div></section>
  <section class="wrap" style="padding:28px 16px 10px"><div class="card qui">
   <h2>${db.p.length?'Qui apprend aujourd\'hui ?':'Bienvenue !'}</h2>
   ${db.p.length?'':'<p>Pour commencer, un adulte crée le profil de l\'enfant. Cela prend 30 secondes.</p>'}
@@ -395,7 +394,7 @@ function accueil(){
  </div></section>
  <section class="wrap" style="padding:10px 16px 30px"><div class="infos">
   <div><h3>Pour les parents</h3><p>Une séance débloque la suivante. Votre enfant gagne des étoiles, révise les lettres oubliées et reçoit un diplôme au bout des 30 séances.</p><button class="btn alt" data-go="parent">Espace parent</button></div>
-  <div><h3>Sur papier aussi</h3><p>Les fiches A4 de la séance 1 reprennent le tracé, la grille et les exercices pour travailler loin de l'écran.</p><button class="btn alt" data-go="fiches">Fiches à imprimer</button></div>
+  <div><h3>Sur papier aussi</h3><p>La fiche du alif accompagne la vidéo de la leçon. Les fiches A4 de la séance 1 reprennent aussi la grille et les exercices.</p><button class="btn alt" data-go="fiches">Fiches à imprimer</button></div>
  </div></section>
  <footer>Prototype : les sons viennent de la voix de l'appareil ; la version finale utilisera des enregistrements d'une vraie voix. Les progrès sont gardés dans ce navigateur.</footer>`}
 
@@ -408,7 +407,7 @@ function nouveau(){
   <button class="btn" type="submit">C'est parti ${ico('i-suiv')}</button></form></section>`;
  $('#fp').addEventListener('submit',e=>{e.preventDefault();const nom=$('#nom').value.trim();if(!nom)return;
   const p={id:Date.now().toString(36),nom,age:+$('#age').value,av:nv.av,done:{},err:{},ok:{},all:false};db.p.push(p);db.cur=p.id;save();go('chemin');
-  setTimeout(()=>say('Bonjour '+nom+' ! Je suis Farah. On commence par la séance 1 ?'),400)})}
+  setTimeout(()=>say('Bonjour '+nom+' ! On commence par la séance 1 ?'),400)})}
 
 function barre(t,back='chemin'){const p=me();return `<div class="top"><button class="home" data-go="${back}" aria-label="Retour">${ico('i-maison')}</button><h2 style="flex:1;font-size:24px;color:var(--choco)">${t}</h2>${p&&back=='chemin'?`<span class="etoiles">${ico('i-etoile')}${stars(p)}</span>`:''}</div>`}
 
@@ -422,7 +421,7 @@ function chemin(){
  $('#app').innerHTML=`<div class="top"><button class="home" data-go="accueil" aria-label="Changer d'élève">${avatar(p.av,'av')}</button>
   <h2 style="flex:1;font-size:24px;color:var(--choco)">${esc(p.nom)}</h2><span class="etoiles">${ico('i-etoile')}${stars(p)}</span></div>
  <section class="wrap" style="padding:18px 16px 6px"><div class="duj">
-  <svg viewBox="0 0 200 220" class="mini-owl"><use href="#owl"/></svg>
+  ${illOf(nx)>=0?illImg(illOf(nx),'ill mini-ill'):`<svg viewBox="0 0 24 24" class="mini-ill"><use href="#i-etoile"/></svg>`}
   <div><p style="margin:0 0 4px">${Object.keys(p.done).length==30?'Tu as fini tout le chemin, bravo !':'Ta séance du jour'}</p><h2>Séance ${nx} : ${info(nx).fr}</h2></div>
   <button class="btn" data-s="${nx}">${p.done[nx]?'Rejouer':'Jouer'} ${ico('i-suiv')}</button></div></section>
  <section class="parcours" style="padding-top:12px"><div class="wrap"><div class="card">
@@ -456,7 +455,7 @@ function build(n){
   intro(`Séance ${n} : ${I.fr}`,`Aujourd'hui, tu rencontres deux lettres : <b>${LT[a].nom}</b> et <b>${LT[b].nom}</b>. Avec la <b class="fa">fatha</b>, le petit trait rouge au-dessus, on ajoute le son « a ».`,`Séance ${n}. Aujourd'hui, tu vas apprendre deux lettres : ${LT[a].nom} et ${LT[b].nom}.`,syl(b)+' '+syl(a));
   if(prev.length){const sp=uniq([...(SES[n-2]&&Array.isArray(SES[n-2])&&typeof SES[n-2][0]=='number'?SES[n-2]:[]),...weak(prev,p).slice(0,3)]).slice(0,3);
    S.push({k:'quiz',titre:'Révision éclair',qs:sp.map(i=>Q.son(i,shuf(prev.filter(x=>x!=i)).slice(0,2)))})}
-  for(const i of[a,b]){S.push({k:'dec',i});S.push({k:'trace',i});S.push({k:'grille',txt:syl(i)})}
+  for(const i of[a,b]){if(VID[i])S.push({k:'video',i});S.push({k:'dec',i});S.push({k:'trace',i});S.push({k:'grille',txt:syl(i)})}
   if(n==1)S.push({k:'mots1'});
   const oth=x=>shuf(pool.filter(y=>y!=x)).slice(0,2);
   const qs=n==1?[Q.son(1,[0]),Q.son(0,[1]),Q.cherche(1,[0,0]),Q.image(0,'lion','أَسَد','lion',[1]),Q.image(1,'maison','بَيْت','maison',[0]),Q.image(0,'lapin','أَرْنَب','lapin',[1]),Q.image(1,'canard','بَطَّة','canard',[0])]
@@ -470,7 +469,7 @@ function build(n){
   S.push({k:'lire',items:lis,note:rw.length?'':'Ce sont des syllabes à enchaîner, comme dans la Qaida. Les vrais mots arrivent très vite.'});
  }
  else if(I.t=='R'){const pool=learned(n),w=weak(pool,p);
-  intro(`Séance ${n} : ${I.fr}`,`Pas de nouvelle lettre aujourd'hui : on révise les <b>${pool.length} lettres</b> que tu connais. Farah a choisi en premier celles qui t'ont donné du mal.`,`Séance ${n}. Aujourd'hui, on révise toutes les lettres que tu connais.`,pool.slice(-4).map(i=>syl(i)).join(' '));
+  intro(`Séance ${n} : ${I.fr}`,`Pas de nouvelle lettre aujourd'hui : on révise les <b>${pool.length} lettres</b> que tu connais. On commence par celles qui t'ont donné du mal.`,`Séance ${n}. Aujourd'hui, on révise toutes les lettres que tu connais.`,pool.slice(-4).map(i=>syl(i)).join(' '));
   const qs=[];w.slice(0,8).forEach((i,k)=>{const o=shuf(pool.filter(x=>x!=i)).slice(0,2);qs.push(k%3==2?(Q.mot(i,o)||Q.son(i,o)):k%3==1?Q.cherche(i,o):Q.son(i,o))});
   S.push({k:'quiz',titre:'Écoute et trouve',qs});
   S.push(relieStep(Array.from({length:10},()=>chain(w.slice(0,8),2+(rnd()<.5?1:0)))));
@@ -506,11 +505,11 @@ function build(n){
   S.push({k:'lire',items:L.map(x=>x[0]),sens:L.map(x=>x[1])});
  }
  else if(I.t=='TEST'){const vs=[F,D,K];
-  intro('Séance 29 : le test final','10 questions pour montrer tout ce que tu sais. Cette fois, Farah ne t\'aide pas : une seule réponse par question. Prends ton temps, il n\'y a pas de chrono.','Séance 29. C\'est le test final. Dix questions, une seule réponse par question. Prends ton temps.','اِقْرَأْ');
+  intro('Séance 29 : le test final','10 questions pour montrer tout ce que tu sais. Cette fois, une seule réponse par question. Prends ton temps, il n\'y a pas de chrono.','Séance 29. C\'est le test final. Dix questions, une seule réponse par question. Prends ton temps.','اِقْرَأْ');
   const qs=shuf(LT.map(l=>l.i)).slice(0,6).map(i=>Q.voy(i,vs,pick(vs)));shuf(WL.flat()).slice(0,4).forEach(x=>qs.push(Q.word(x[0],variants(x[0]))));
   S.push({k:'quiz',titre:'Test final',qs,test:true});
  }
- else{intro('Séance 30 : la grande fête !',`Tu as terminé les 30 séances. Tu sais lire les 28 lettres avec les 3 petites voyelles. Farah est très fier de toi !`,'Séance 30. Bravo ! Tu as terminé tout le chemin. C\'est la fête !','مَبْرُوك');S.push({k:'diplome'})}
+ else{intro('Séance 30 : la grande fête !',`Tu as terminé les 30 séances. Tu sais lire les 28 lettres avec les 3 petites voyelles. Bravo, tu peux être très fier de toi !`,'Séance 30. Bravo ! Tu as terminé tout le chemin. C\'est la fête !','مَبْرُوك');S.push({k:'diplome'})}
  S.push({k:'fin'});return S}
 
 /* ---------- déroulé d'une séance ---------- */
@@ -522,12 +521,18 @@ function topS(){return `<div class="top"><button class="home" data-go="chemin" a
  <div class="etoiles">${ico('i-etoile')}<span>${Z.good}</span></div></div>`}
 function navS(st){const last=Z.i==Z.S.length-1;return `<div class="nav">${Z.i?`<button class="btn alt" data-act="prev">${ico('i-prec')} Retour</button>`:'<span></span>'}${last?'':`<button class="btn" data-act="next" id="next">${st.k=='intro'?'On commence':'Suivant'} ${ico('i-suiv')}</button>`}</div>`}
 const cons=(t,txt)=>`<div class="consigne">${spk('fr',txt||t)}<h2>${t}</h2></div>`;
-const owlImg=w=>`<svg viewBox="0 0 200 220" style="width:${w}px;display:block;margin:0 auto"><use href="#owl"/></svg>`;
+const decI=()=>{const d=Z.S.find(s=>s.k=='dec');return d&&ILL[d.i]?d.i:-1};
+const illFin=w=>decI()>=0?`<div class="ill" style="width:${w}px;max-width:100%;margin:0 auto">${ILL[decI()]}</div>`:`<svg viewBox="0 0 24 24" style="width:${Math.round(w*.6)}px;display:block;margin:0 auto"><use href="#i-etoile"/></svg>`;
 
 function seance(){
  const st=Z.S[Z.i],k=st.k;let h='';
  if(k=='intro')h=`<div class="duo"><div>${cons(st.titre,st.voix)}<p style="font-size:19px">${st.texte}</p>${Z.n==1?'<p class="note">Pour toi, l\'adulte : assieds-toi à côté de l\'enfant pour cette première séance. Les haut-parleurs bleus lisent les consignes.</p>':''}</div>
-  <div><div class="grande ar" style="font-size:clamp(90px,20vw,160px);margin:0">${col(st.big)}</div>${owlImg(140)}</div></div>`;
+  <div><div class="grande ar" style="font-size:clamp(90px,20vw,160px);margin:0">${col(st.big)}</div>${illFin(220)}</div></div>`;
+ if(k=='video'){const V=VID[st.i],L=LT[st.i];
+  h=`${cons(V.titre,'Regarde la vidéo jusqu\'au bout. Ensuite, prends ta fiche.')}
+  <div class="video"><video controls playsinline preload="metadata" poster="${V.poster}" src="${V.src}"></video></div>
+  ${V.fiche?`<div class="fiche-box"><div><h3 style="margin:0 0 4px">Ma fiche à imprimer</h3><p style="margin:0">Après la vidéo, prends la fiche de ${L.nom} : on trace en suivant les flèches, puis on remplit la grille.</p></div>
+  <a class="btn" href="${V.fiche}" target="_blank" rel="noopener">Ouvrir et imprimer</a><a class="btn alt" href="${V.fiche}" download>Télécharger</a></div>`:''}`}
  if(k=='dec'){const L=LT[st.i],f=forms(st.i);
   h=`${cons('Voici '+L.nom+' avec la fatha','Voici '+L.nom+'. Écoute son nom, puis le son qu\'il fait avec la fatha.')}
   <div class="duo"><div class="grande ar">${col(syl(st.i))}</div>
@@ -540,7 +545,7 @@ function seance(){
  if(k=='trace'){const L=LT[st.i];
   h=STROKES[st.i]?`${cons('Trace '+L.nom+' avec ton doigt','Trace '+L.nom+' avec ton doigt. Commence au point rose numéro un, et suis le chemin gris.')}
   <div class="trace"><svg id="tr" viewBox="0 0 220 240" aria-label="Zone de tracé"></svg>
-  <div><div class="tete"><span class="ar">${col(syl(st.i))}</span><svg viewBox="0 0 100 80"><use href="#${IMG[st.i]}"/></svg></div><ol class="etapes">${STROKES[st.i].map((s,i)=>`<li id="et${i}"><b>${i+1}</b>${s[1]}</li>`).join('')}</ol>
+  <div><div class="tete"><span class="ar">${col(syl(st.i))}</span>${ILL[st.i]?`<span class="ill" style="width:150px">${ILL[st.i]}</span>`:`<svg viewBox="0 0 100 80"><use href="#${IMG[st.i]}"/></svg>`}</div><ol class="etapes">${STROKES[st.i].map((s,i)=>`<li id="et${i}"><b>${i+1}</b>${s[1]}</li>`).join('')}</ol>
    <p class="msg" id="msg" aria-live="polite"></p>
    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn alt" data-act="demo">${ico('i-oeil')} Montre-moi</button><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></div></div></div>`
   :`${cons('Repasse '+L.nom+' avec ton doigt','Repasse sur la lettre grise avec ton doigt. Commence en haut, à droite, comme quand on écrit l\'arabe. N\'oublie pas les points et la fatha.')}
@@ -552,7 +557,7 @@ function seance(){
   <canvas class="pad" id="grille" data-l="${st.txt}" style="aspect-ratio:${GC()}/4"></canvas>
   <div style="margin-top:12px"><button class="btn alt" data-act="efface">${ico('i-redo')} Effacer</button></div>`;
  if(k=='mots1')h=`${cons('Des mots qui commencent par alif ou ba','Touche une image pour entendre le mot en arabe. Regarde bien la première lettre.')}
-  <div class="mots">${[['lapin','أَرْنَب'],['lion','أَسَد'],['canard','بَطَّة'],['maison','بَيْت']].map(m=>`<button data-say="ar" data-t="${m[1]}"><svg viewBox="0 0 100 80"><use href="#${m[0]}"/></svg><span class="ar">${col(m[1])}</span><span class="fr">${m[0]}</span></button>`).join('')}</div>
+  <div class="mots">${[['lapin','أَرْنَب',0],['lion','أَسَد'],['vache','بَقَرَة',1]].map(m=>`<button data-say="ar" data-t="${m[1]}">${m[2]!=null?`<span class="ill">${ILL[m[2]]}</span>`:`<svg viewBox="0 0 100 80"><use href="#${m[0]}"/></svg>`}<span class="ar">${col(m[1])}</span><span class="fr">${m[0]}</span></button>`).join('')}</div>
   <p class="note">Ces mots servent à reconnaître la première lettre. Les autres petits signes viendront plus tard.</p>`;
  if(k=='voy'){const nm=st.v==D?'damma':'kasra';
   h=`${cons('Compare les voyelles','Touche chaque syllabe pour l\'entendre. Compare le son avec la fatha, la damma'+(st.v==K?' et la kasra.':'.'))}
@@ -584,13 +589,14 @@ function seance(){
  if(k=='fin'){const p=me(),r=Z.tot?Z.good/Z.tot:1,n=r>=.8?3:r>=.5?2:1,T=Z.S.find(s=>s.test);
   const pass=!T||Z.good>=7;const first=!p.done[Z.n];p.done[Z.n]=Math.max(p.done[Z.n]||0,n);save();
   if(first&&Z.n<30)db.flash=`Séance ${Z.n+1} débloquée : ${info(Z.n+1).fr} !`;
-  h=`<div class="fin">${owlImg(150)}
+  h=`<div class="fin">${illFin(150)}
   <h2>${Z.n==30?'Tu es un vrai lecteur !':T?(pass?'Test réussi, bravo !':'Test terminé, bravo pour tes efforts !'):'Bravo, séance '+Z.n+' terminée !'}</h2>
   <div class="stars">${[0,1,2].map(i=>`<svg><use href="#${i<n?'i-etoile':'i-etoile0'}"/></svg>`).join('')}</div>
   <p>${T?`Tu as ${Z.good} bonnes réponses sur ${Z.tot}. ${pass?'Le diplôme t\'attend à la séance 30 !':'Tu peux refaire la séance 28 pour réviser, puis retenter le test.'}`:Z.tot?`Tu as trouvé ${Z.good} réponses du premier coup sur ${Z.tot}.`:''}
   ${Z.n<30?` Prochaine étape : <b>séance ${Z.n+1}, ${info(Z.n+1).fr}</b>.`:''}</p>
   <button class="btn" data-go="chemin">Retour à mon chemin ${ico('i-suiv')}</button></div>`;
   setTimeout(()=>say(Z.n==30?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
+ $$('video').forEach(v=>{try{v.pause()}catch(e){}});
  $('#app').innerHTML=topS()+`<section class="card scene">${h}</section>`+navS(st);
  $$('canvas.pad').forEach(pad);
  if(k=='trace')STROKES[st.i]?trace(st.i):traceCov(syl(st.i));
@@ -600,7 +606,7 @@ function seance(){
 
 /* ---------- quiz ---------- */
 function quizHtml(st){const qs=st.qs;
- if(Z.q>=qs.length)return `${cons(st.test?'Test terminé !':'Le jeu est fini !',st.test?'Le test est terminé.':'Le jeu est fini. Bravo !')}${owlImg(120)}<p style="text-align:center;font-size:20px">${st.test?'Tu as répondu aux 10 questions. Passe à la suite pour voir ton résultat.':'Bravo ! Passe à la suite.'}</p>`;
+ if(Z.q>=qs.length)return `${cons(st.test?'Test terminé !':'Le jeu est fini !',st.test?'Le test est terminé.':'Le jeu est fini. Bravo !')}${illFin(120)}<p style="text-align:center;font-size:20px">${st.test?'Tu as répondu aux 10 questions. Passe à la suite pour voir ton résultat.':'Bravo ! Passe à la suite.'}</p>`;
  const q=qs[Z.q];let top='';
  if(q.t=='son')top=`${cons(st.titre,'Écoute, et touche la bonne syllabe.')}<div style="text-align:center"><button class="spk" style="width:84px;height:84px" data-say="ar" data-t="${q.s}" aria-label="Réécouter">${ico('i-son','ico big')}</button></div>`;
  if(q.t=='mot2')top=`${cons(st.titre,'Écoute le mot, et touche le bon.')}<div style="text-align:center"><button class="spk" style="width:84px;height:84px" data-say="ar" data-t="${q.s}" aria-label="Réécouter">${ico('i-son','ico big')}</button></div>`;
@@ -701,12 +707,12 @@ function fils(){const box=$('#relie'),svg=$('#fils');if(!box||!Z)return;const st
 window.addEventListener('resize',fils);
 
 /* ---------- diplôme ---------- */
-function dipHtml(p){const d=new Date();return `<div class="diplome"><svg viewBox="0 0 200 220" class="dowl"><use href="#owl"/></svg>
+function dipHtml(p){const d=new Date();return `<div class="diplome"><svg viewBox="0 0 24 24" class="dstar"><use href="#i-etoile"/></svg>
  <p class="ar" style="font-size:44px;margin:0;color:var(--corail)">${col('شَهَادَة')}</p><h2>Diplôme de petit lecteur</h2>
  <p>Ce diplôme est remis à</p><p class="dnom">${esc(p.nom)}</p>
  <p>qui sait lire les 28 lettres de l'alphabet arabe avec la <b class="fa">fatha</b>, la <b class="da">damma</b> et la <b class="ka">kasra</b>.</p>
  <div class="dstars">${ico('i-etoile','ico big')}<b>${stars(p)}</b> étoiles gagnées</div>
- <p class="ddate">Le ${d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · signé Farah le fennec</p></div>`}
+ <p class="ddate">Le ${d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</p></div>`}
 function diplome(){const p=me();if(!p){go('accueil');return}
  $('#app').innerHTML=`<div class="noprint">${barre('Mon diplôme')}</div><p class="noprint wrap" style="padding-top:12px">Pour l'imprimer, ouvre cette page dans un onglet et fais Ctrl+P (Cmd+P sur Mac).</p><section class="feuille dipf">${dipHtml(p)}</section>`}
 
@@ -755,6 +761,7 @@ function feuilleExos(){
  <footer>Séance 1 · exercices · fiche 3/3</footer></section>`}
 function fiches(){
  $('#app').innerHTML=`<div class="noprint">${barre('Fiches de la séance 1','accueil')}</div>
+ <div class="noprint wrap" style="padding-top:14px"><div class="fiche-box" style="margin-top:0"><div><h3 style="margin:0 0 4px">Fiche du alif (leçon 1)</h3><p style="margin:0">Une page A4 : tracer le alif en suivant les flèches, puis remplir la grille.</p></div><a class="btn" href="media/fiche-alif.pdf" target="_blank" rel="noopener">Ouvrir et imprimer</a><a class="btn alt" href="media/fiche-alif.pdf" download>Télécharger</a></div></div>
  <p class="noprint wrap" style="padding-top:14px">Trois fiches A4 qui reprennent la séance 1 sur papier : alif, ba, puis les exercices. Pour les imprimer, utilisez le PDF joint au projet, ou ouvrez cette page dans un onglet et faites Ctrl+P (Cmd+P sur Mac).</p>
  <svg id="mesure" width="0" height="0" style="position:absolute"></svg><div id="fe"></div>`;
  $('#fe').innerHTML=feuilleLettre(FL[0],0)+feuilleLettre(FL[1],1)+feuilleExos()}
