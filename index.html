@@ -394,12 +394,14 @@ const MOT={0:{ar:'أَرْنَب',fr:'le lapin',audio:'media/arnab.mp3',dit:'arn
 /* tracé animé + son de la lettre avec la fatha (voix de Randa) */
 /* forme de la lettre comme dans la vidéo, sous le tracé au doigt */
 const MODELE={0:"<g class=\"modele\" transform=\"translate(90.9 221.5) scale(0.1075 -0.1075)\"><path d=\"M111 926 238 1093Q233 936 240.0 762.0Q247 588 245.0 416.0Q243 244 211 94Q203 56 180.5 29.0Q158 2 126 -5Q130 171 126.5 296.0Q123 421 118.0 519.5Q113 618 110.0 713.0Q107 808 111 926Z\"/><path d=\"M93 1303Q69 1316 59.5 1334.5Q50 1353 50 1376Q50 1485 83.5 1539.0Q117 1593 172 1593Q233 1593 270 1534L257 1509Q246 1512 229 1512Q178 1512 129.0 1491.0Q80 1470 72 1434L76 1457Q80 1424 104.5 1409.0Q129 1394 167 1394Q197 1394 237 1403Z\"/><path d=\"M349 1416 285 1311Q231 1311 165.0 1299.5Q99 1288 29 1225L-6 1250Q62 1320 143.5 1368.0Q225 1416 349 1416Z\"/><path class=\"mf\" d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(20 640)\"/></g>"};
-const SON={0:{ar:'أَ',dit:'a',audio:'media/alif-a.mp3'}};
+const SON={0:{ar:'أَ',dit:'a',audio:'media/alif-a.mp3?v=2'}};
 const illImg=(i,cls='ill')=>ILL[i]?`<div class="${cls}">${ILL[i]}</div>`:'';
 const illOf=n=>{const s=info(n).ar||'';for(const ch of s){const i=LT.findIndex(l=>l.c==ch);if(ILL[i])return i}return -1};
 
-/* ---------- les 30 séances ---------- */
-const SES=[[0,1],[2,3],[4,5],[6,7],'R',[8,9],[10,11],[12,13],[14,15],'R',[16,17],[18,19],[20,21],[22,23],'R',[24,25],[26,27],'W1','R28',['V',D,0],['V',D,1],['V',K,0],['V',K,1],'R3',['W',0],['W',1],['W',2],'RG','TEST','FETE'];
+/* ---------- les séances : une lettre par séance, une révision toutes les REV lettres ---------- */
+const REV=4;
+const SES=[...Array.from({length:28},(_,k)=>k).flatMap(k=>(k+1)%REV==0&&k<27?[[k],'R']:[[k]]),'W1','R28',['V',D,0],['V',D,1],['V',K,0],['V',K,1],'R3',['W',0],['W',1],['W',2],'RG','TEST','FETE'];
+const NS=SES.length,NRG=SES.indexOf('RG')+1,NR3=SES.indexOf('R3')+1;
 const WL=[[['كُتِبَ','il a été écrit'],['فُتِحَ','il a été ouvert'],['شَرِبَ','il a bu'],['لَعِبَ','il a joué'],['فَرِحَ','il a été content'],['سَمِعَ','il a entendu']],
  [['عَلِمَ','il a su'],['ضَحِكَ','il a ri'],['حَزِنَ','il a été triste'],['كَبُرَ','il a grandi'],['صَغُرَ','il est devenu petit'],['حَسُنَ','il est devenu beau']],
  [['قَرُبَ','il s\'est approché'],['بَعُدَ','il s\'est éloigné'],['رُسِمَ','il a été dessiné'],['جُمِعَ','il a été rassemblé'],['نُصِرَ','il a été aidé'],['دَرَسَ','il a étudié']]];
@@ -433,7 +435,7 @@ const me=()=>db.p.find(p=>p.id==db.cur);
 const avatar=(a,cls='av')=>{const A=AV[a]||AV[0];return `<span class="${cls}" style="background:${A[1]}"><svg viewBox="8 4 84 72"><use href="#${A[0]}"/></svg></span>`};
 const open_=(p,n)=>p.all||n==1||!!p.done[n-1];
 const stars=p=>Object.values(p.done).reduce((a,b)=>a+b,0);
-const nextS=p=>{for(let n=1;n<=30;n++)if(!p.done[n])return n;return 30};
+const nextS=p=>{for(let n=1;n<=NS;n++)if(!p.done[n])return n;return NS};
 
 /* ---------- vues ---------- */
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3800)}
@@ -442,18 +444,18 @@ function go(h){if(location.hash=='#'+h)route();else location.hash='#'+h}
 function accueil(){
  $('#app').innerHTML=`<section class="hero"><div class="wrap">
   <div class="txt"><span class="bulle">Chaque lettre se cache dans un dessin : la carotte du lapin, c'est un alif !</span>
-   <h1>Je lis l'arabe en 30 séances</h1>
+   <h1>Je lis l'arabe en ${NS} séances</h1>
    <p>Dix minutes par jour, à ton rythme. On écoute, on trace avec le doigt, on joue, et à la fin tu sais lire tout seul les mots avec les petites voyelles.</p>
    <ul class="chiffres"><li><b>28</b>lettres</li><li><b>3</b>petites voyelles</li><li><b>10 min</b>par séance</li></ul>
   </div><div class="hero-ill">${[0,1,2,3].map(i=>`<button data-say="ar" data-t="${ILLMOT[i][0]}" aria-label="Écouter : ${ILLMOT[i][1]}">${ILL[i]}</button>`).join('')}</div></div></section>
  <section class="wrap" style="padding:28px 16px 10px"><div class="card qui">
   <h2>${db.p.length?'Qui apprend aujourd\'hui ?':'Bienvenue !'}</h2>
   ${db.p.length?'':'<p>Pour commencer, un adulte crée le profil de l\'enfant. Cela prend 30 secondes.</p>'}
-  <div class="profils">${db.p.map(p=>`<button class="profil" data-prof="${p.id}">${avatar(p.av,'av big')}<b>${esc(p.nom)}</b><small>${Object.keys(p.done).length} séance${Object.keys(p.done).length>1?'s':''} sur 30</small></button>`).join('')}
+  <div class="profils">${db.p.map(p=>`<button class="profil" data-prof="${p.id}">${avatar(p.av,'av big')}<b>${esc(p.nom)}</b><small>${Object.keys(p.done).length} séance${Object.keys(p.done).length>1?'s':''} sur ${NS}</small></button>`).join('')}
    ${db.p.length<3?`<button class="profil plus" data-go="nouveau"><span class="av big" style="background:var(--vanille)"><b style="font-size:46px;color:var(--corail)">+</b></span><b>${db.p.length?'Ajouter un enfant':'Créer le profil'}</b><small>3 profils au plus</small></button>`:''}</div>
  </div></section>
  <section class="wrap" style="padding:10px 16px 30px"><div class="infos">
-  <div><h3>Pour les parents</h3><p>Une séance débloque la suivante. Votre enfant gagne des étoiles, révise les lettres oubliées et reçoit un diplôme au bout des 30 séances.</p><button class="btn alt" data-go="parent">Espace parent</button></div>
+  <div><h3>Pour les parents</h3><p>Une séance débloque la suivante. Votre enfant gagne des étoiles, révise les lettres oubliées et reçoit un diplôme au bout des ${NS} séances.</p><button class="btn alt" data-go="parent">Espace parent</button></div>
   <div><h3>Sur papier aussi</h3><p>La fiche du alif accompagne la vidéo de la leçon. Les fiches A4 de la séance 1 reprennent aussi la grille et les exercices.</p><button class="btn alt" data-go="fiches">Fiches à imprimer</button></div>
  </div></section>
  <footer>Prototype : les sons viennent de la voix de l'appareil ; la version finale utilisera des enregistrements d'une vraie voix. Les progrès sont gardés dans ce navigateur.</footer>`}
@@ -473,7 +475,7 @@ function barre(t,back='chemin'){const p=me();return `<div class="top"><button cl
 function chemin(){
  const p=me();if(!p){go('accueil');return}
  const nx=nextS(p);
- const rows=[];for(let r=0;r<6;r++)rows.push(Array.from({length:5},(_,j)=>{const n=r*5+j+1,I=info(n),ok=open_(p,n),d=p.done[n];
+ const rows=[];for(let r=0;r<Math.ceil(NS/5);r++)rows.push(Array.from({length:Math.min(5,NS-r*5)},(_,j)=>{const n=r*5+j+1,I=info(n),ok=open_(p,n),d=p.done[n];
   const cls=I.ph==9?'pr':'p'+I.ph;
   const lab=I.t=='FETE'?`<svg style="width:34px;height:34px"><use href="#i-etoile"/></svg>`:I.ar?`<span class="ar">${col(I.ar)}</span>`:'<span class="n" style="font-size:12px">Révision</span>';
   return `<button class="pierre ${cls}${ok?'':' lock'}${n==nx&&!d?' now':''}${d?' fait':''}" data-s="${n}" aria-label="Séance ${n} : ${I.fr}${ok?'':' (fermée)'}"><span class="n">${n}</span>${lab}${!ok?`<span class="cad">${ico('i-cad','ico mini')}</span>`:d?`<span class="cad">${d}${ico('i-etoile','ico mini')}</span>`:''}</button>`}).join(''));
@@ -481,11 +483,11 @@ function chemin(){
   <h2 style="flex:1;font-size:24px;color:var(--choco)">${esc(p.nom)}</h2><span class="etoiles">${ico('i-etoile')}${stars(p)}</span></div>
  <section class="wrap" style="padding:18px 16px 6px"><div class="duj">
   ${illOf(nx)>=0?illImg(illOf(nx),'ill mini-ill'):`<svg viewBox="0 0 24 24" class="mini-ill"><use href="#i-etoile"/></svg>`}
-  <div><p style="margin:0 0 4px">${Object.keys(p.done).length==30?'Tu as fini tout le chemin, bravo !':'Ta séance du jour'}</p><h2>Séance ${nx} : ${info(nx).fr}</h2></div>
+  <div><p style="margin:0 0 4px">${Object.keys(p.done).length>=NS?'Tu as fini tout le chemin, bravo !':'Ta séance du jour'}</p><h2>Séance ${nx} : ${info(nx).fr}</h2></div>
   <button class="btn" data-s="${nx}">${p.done[nx]?'Rejouer':'Jouer'} ${ico('i-suiv')}</button></div></section>
  <section class="parcours" style="padding-top:12px"><div class="wrap"><div class="card">
   <h2>Mon chemin</h2><p class="sens">On avance de droite à gauche, comme quand on lit l'arabe.</p>
-  ${rows.map((h,r)=>`<div class="ligne ${r%2?'l':'r'}${r==5?' der':''}">${h}</div>`).join('')}
+  ${rows.map((h,r)=>`<div class="ligne ${r%2?'l':'r'}${r==rows.length-1?' der':''}">${h}</div>`).join('')}
   <div class="phases"><span><i class="p0"></i>Les 28 lettres avec la fatha</span><span><i class="p1"></i>La damma</span><span><i class="p2"></i>La kasra</span><span><i class="p3"></i>Les mots et la fête</span><span><i class="pr"></i>Révision</span></div>
  </div></div></section>
  <footer><button class="lien" data-go="parent">Espace parent</button> · <button class="lien" data-go="accueil">Changer d'élève</button></footer>`;
@@ -510,24 +512,25 @@ function weak(pool,p){return pool.slice().sort((a,b)=>((p.err[b]||0)-(p.ok[b]||0
 function build(n){
  seed=n*7919+13;const I=info(n),p=me(),S=[];
  const intro=(titre,texte,voix,big)=>S.push({k:'intro',titre,texte,voix,big});
- if(I.t=='L'){const[a,b]=I.l,pool=learned(n),prev=learned(n-1);
+ if(I.t=='L'){const ls=I.l,a=ls[0],pool=learned(n),prev=learned(n-1),deux=ls.length>1;
   const lec=i=>{if(VID[i])S.push({k:'video',i});if(MOT[i]||SON[i])S.push({k:'ecoute',i});if(MODELE[i]&&STROKES[i])S.push({k:'tracer',i})};
   lec(a);
-  if(VID[a]){S.push({k:'fin'});return S}
-  if(!VID[a])intro(`Séance ${n} : ${I.fr}`,`Aujourd'hui, tu rencontres deux lettres : <b>${LT[a].nom}</b> et <b>${LT[b].nom}</b>. Avec la <b class="fa">fatha</b>, le petit trait rouge au-dessus, on ajoute le son « a ».`,`Séance ${n}. Aujourd'hui, tu vas apprendre deux lettres : ${LT[a].nom} et ${LT[b].nom}.`,syl(b)+' '+syl(a));
+  if(VID[a]&&!deux){S.push({k:'fin'});return S}
+  intro(`Séance ${n} : ${I.fr}`,deux?`Aujourd'hui, tu rencontres deux lettres : <b>${LT[ls[0]].nom}</b> et <b>${LT[ls[1]].nom}</b>. Avec la <b class="fa">fatha</b>, le petit trait rouge au-dessus, on ajoute le son « a ».`:`Aujourd'hui, tu rencontres une nouvelle lettre : <b>${LT[a].nom}</b>. Avec la <b class="fa">fatha</b>, le petit trait rouge au-dessus, on ajoute le son « a ».`,deux?`Séance ${n}. Aujourd'hui, tu vas apprendre deux lettres : ${LT[ls[0]].nom} et ${LT[ls[1]].nom}.`:`Séance ${n}. Aujourd'hui, tu vas apprendre une nouvelle lettre : ${LT[a].nom}.`,ls.map(i=>syl(i)).reverse().join(' '));
   if(prev.length){const sp=uniq([...(SES[n-2]&&Array.isArray(SES[n-2])&&typeof SES[n-2][0]=='number'?SES[n-2]:[]),...weak(prev,p).slice(0,3)]).slice(0,3);
    S.push({k:'quiz',titre:'Révision éclair',qs:sp.map(i=>Q.son(i,shuf(prev.filter(x=>x!=i)).slice(0,2)))})}
-  for(const i of[a,b]){if(i!=a)lec(i);const ent=VID[i]&&(MOT[i]||SON[i]);if(!ent)S.push({k:'dec',i});if(!(MODELE[i]&&(MOT[i]||SON[i])))S.push({k:'trace',i});S.push({k:'grille',txt:syl(i)})}
-  if(n==1)S.push({k:'mots1'});
+  for(const i of ls){if(i!=a)lec(i);const ent=VID[i]&&(MOT[i]||SON[i]);if(!ent)S.push({k:'dec',i});if(!(MODELE[i]&&(MOT[i]||SON[i])))S.push({k:'trace',i});S.push({k:'grille',txt:syl(i)})}
+  const ab=pool.length==2&&pool.includes(0)&&pool.includes(1);
+  if(ab)S.push({k:'mots1'});
   const oth=x=>shuf(pool.filter(y=>y!=x)).slice(0,2);
-  const qs=n==1?[Q.son(1,[0]),Q.son(0,[1]),Q.cherche(1,[0,0]),Q.image(0,'lion','أَسَد','lion',[1]),Q.image(1,'maison','بَيْت','maison',[0]),Q.image(0,'lapin','أَرْنَب','lapin',[1]),Q.image(1,'canard','بَطَّة','canard',[0])]
-   :[Q.son(a,oth(a)),Q.son(b,oth(b)),Q.cherche(b,[a,...oth(b)]),Q.mot(a,oth(a)),Q.cherche(a,[b,...oth(a)]),Q.mot(b,oth(b))].filter(Boolean);
+  const qs=ab?[Q.son(1,[0]),Q.son(0,[1]),Q.cherche(1,[0,0]),Q.image(0,'lion','أَسَد','lion',[1]),Q.image(1,'maison','بَيْت','maison',[0]),Q.image(0,'lapin','أَرْنَب','lapin',[1]),Q.image(1,'canard','بَطَّة','canard',[0])]
+   :ls.flatMap(x=>[Q.son(x,oth(x)),Q.cherche(x,oth(x)),Q.mot(x,oth(x)),Q.son(x,oth(x)),Q.mot(x,oth(x))]).filter(Boolean).slice(0,6);
   S.push({k:'quiz',titre:'Écoute et trouve',qs});
-  const focus=[a,b,a,b,...pool];
-  S.push(relieStep(n==1?['أَبَ','بَأَ','بَبَ','أَبَأَ']:Array.from({length:10},()=>chain(focus.slice(0,6),2+(rnd()<.4?1:0)))));
-  const rw=realWords(pool).filter(w=>lettersOf(w).some(c=>c==LT[a].c||c==LT[b].c));
-  S.push(formeStep(n==1?['أَبَ','بَأَ','بَأَبَ']:[...shuf(rw),...Array.from({length:3},()=>chain([a,b,...pool.slice(-4)],2+(rnd()<.5?1:0)))]));
-  const lis=n==1?['أَبَ','بَأَ','بَبَ','أَأَ','أَبَأَ','بَأَبَ','بَبَأَ','أَبَبَ']:uniq([...shuf(rw).slice(0,4),...Array.from({length:12},()=>chain([a,b,...shuf(pool).slice(0,2)],2+(rnd()<.5?1:0)))]).slice(0,8);
+  const focus=[...ls,...ls,...ls,...pool];
+  S.push(relieStep(ab?['أَبَ','بَأَ','بَبَ','أَبَأَ']:Array.from({length:10},()=>chain(focus.slice(0,6),2+(rnd()<.4?1:0)))));
+  const rw=realWords(pool).filter(w=>lettersOf(w).some(c=>ls.some(i=>LT[i].c==c)));
+  S.push(formeStep(ab?['أَبَ','بَأَ','بَأَبَ']:[...shuf(rw),...Array.from({length:3},()=>chain([...ls,...pool.slice(-4)],2+(rnd()<.5?1:0)))]));
+  const lis=ab?['أَبَ','بَأَ','بَبَ','أَأَ','أَبَأَ','بَأَبَ','بَبَأَ','أَبَبَ']:uniq([...shuf(rw).slice(0,4),...Array.from({length:12},()=>chain([...ls,...ls,...shuf(pool).slice(0,2)],2+(rnd()<.5?1:0)))]).slice(0,8);
   S.push({k:'lire',items:lis,note:rw.length?'':'Ce sont des syllabes à enchaîner, comme dans la Qaida. Les vrais mots arrivent très vite.'});
  }
  else if(I.t=='R'){const pool=learned(n),w=weak(pool,p);
@@ -552,7 +555,7 @@ function build(n){
   S.push({k:'lire',items:uniq(Array.from({length:14},()=>chain(r,2+(rnd()<.4?1:0),vs))).slice(0,8)});
  }
  else if(I.t=='R3'||I.t=='RG'){const all=LT.map(l=>l.i),w=weak(all,p),vs=[F,D,K],g=I.t=='RG';
-  intro(`Séance ${n} : ${I.fr}`,g?'Grande révision avant le test final : les lettres, les 3 voyelles et des mots entiers.':'On mélange les 3 petites voyelles : <b class="fa">fatha</b> « a », <b class="da">damma</b> « ou » et <b class="ka">kasra</b> « i ».',g?'Séance 28. Grande révision avant le test final.':'Séance 24. On mélange les trois petites voyelles.',col('بَ بُ بِ'));
+  intro(`Séance ${n} : ${I.fr}`,g?'Grande révision avant le test final : les lettres, les 3 voyelles et des mots entiers.':'On mélange les 3 petites voyelles : <b class="fa">fatha</b> « a », <b class="da">damma</b> « ou » et <b class="ka">kasra</b> « i ».',g?`Séance ${n}. Grande révision avant le test final.`:`Séance ${n}. On mélange les trois petites voyelles.`,col('بَ بُ بِ'));
   const qs=w.slice(0,g?6:8).map(i=>Q.voy(i,vs,pick(vs)));
   if(g)WL.flat().slice(0,12).filter((_,k)=>k%3==0).forEach(x=>qs.push(Q.word(x[0],variants(x[0]))));
   S.push({k:'quiz',titre:'Écoute et trouve',qs});
@@ -567,11 +570,11 @@ function build(n){
   S.push({k:'lire',items:L.map(x=>x[0]),sens:L.map(x=>x[1])});
  }
  else if(I.t=='TEST'){const vs=[F,D,K];
-  intro('Séance 29 : le test final','10 questions pour montrer tout ce que tu sais. Cette fois, une seule réponse par question. Prends ton temps, il n\'y a pas de chrono.','Séance 29. C\'est le test final. Dix questions, une seule réponse par question. Prends ton temps.','اِقْرَأْ');
+  intro(`Séance ${n} : le test final`,'10 questions pour montrer tout ce que tu sais. Cette fois, une seule réponse par question. Prends ton temps, il n\'y a pas de chrono.',`Séance ${n}. C'est le test final. Dix questions, une seule réponse par question. Prends ton temps.`,'اِقْرَأْ');
   const qs=shuf(LT.map(l=>l.i)).slice(0,6).map(i=>Q.voy(i,vs,pick(vs)));shuf(WL.flat()).slice(0,4).forEach(x=>qs.push(Q.word(x[0],variants(x[0]))));
   S.push({k:'quiz',titre:'Test final',qs,test:true});
  }
- else{intro('Séance 30 : la grande fête !',`Tu as terminé les 30 séances. Tu sais lire les 28 lettres avec les 3 petites voyelles. Bravo, tu peux être très fier de toi !`,'Séance 30. Bravo ! Tu as terminé tout le chemin. C\'est la fête !','مَبْرُوك');S.push({k:'diplome'})}
+ else{intro(`Séance ${NS} : la grande fête !`,`Tu as terminé les ${NS} séances. Tu sais lire les 28 lettres avec les 3 petites voyelles. Bravo, tu peux être très fier de toi !`,`Séance ${NS}. Bravo ! Tu as terminé tout le chemin. C'est la fête !`,'مَبْرُوك');S.push({k:'diplome'})}
  S.push({k:'fin'});return S}
 
 /* ---------- déroulé d'une séance ---------- */
@@ -663,15 +666,15 @@ function seance(){
  if(k=='diplome'){const p=me();h=`<div class="dip" id="dip">${dipHtml(p)}</div><div style="text-align:center;margin-top:14px"><button class="btn alt" data-go="diplome">Voir le diplôme à imprimer</button></div>`;setTimeout(()=>say('Bravo '+p.nom+' ! Voici ton diplôme de petit lecteur.'),300)}
  if(k=='fin'){const p=me(),r=Z.tot?Z.good/Z.tot:1,n=r>=.8?3:r>=.5?2:1,T=Z.S.find(s=>s.test);
   const pass=!T||Z.good>=7;const first=!p.done[Z.n];p.done[Z.n]=Math.max(p.done[Z.n]||0,n);save();
-  if(first&&Z.n<30)db.flash=`Séance ${Z.n+1} débloquée : ${info(Z.n+1).fr} !`;
+  if(first&&Z.n<NS)db.flash=`Séance ${Z.n+1} débloquée : ${info(Z.n+1).fr} !`;
   h=`<div class="fin">${illFin(150)}
-  <h2>${Z.n==30?'Tu es un vrai lecteur !':T?(pass?'Test réussi, bravo !':'Test terminé, bravo pour tes efforts !'):'Bravo, séance '+Z.n+' terminée !'}</h2>
+  <h2>${Z.n==NS?'Tu es un vrai lecteur !':T?(pass?'Test réussi, bravo !':'Test terminé, bravo pour tes efforts !'):'Bravo, séance '+Z.n+' terminée !'}</h2>
   <div class="stars">${[0,1,2].map(i=>`<svg><use href="#${i<n?'i-etoile':'i-etoile0'}"/></svg>`).join('')}</div>
-  <p>${T?`Tu as ${Z.good} bonnes réponses sur ${Z.tot}. ${pass?'Le diplôme t\'attend à la séance 30 !':'Tu peux refaire la séance 28 pour réviser, puis retenter le test.'}`:Z.tot?`Tu as trouvé ${Z.good} réponses du premier coup sur ${Z.tot}.`:''}
-  ${Z.n<30?` Prochaine étape : <b>séance ${Z.n+1}, ${info(Z.n+1).fr}</b>.`:''}</p>
+  <p>${T?`Tu as ${Z.good} bonnes réponses sur ${Z.tot}. ${pass?`Le diplôme t'attend à la séance ${NS} !`:`Tu peux refaire la séance ${NRG} pour réviser, puis retenter le test.`}`:Z.tot?`Tu as trouvé ${Z.good} réponses du premier coup sur ${Z.tot}.`:''}
+  ${Z.n<NS?` Prochaine étape : <b>séance ${Z.n+1}, ${info(Z.n+1).fr}</b>.`:''}</p>
   ${Z.S.filter(s=>s.k=='video'&&VID[s.i]&&(VID[s.i].fiche||VID[s.i].coloriage)).map(s=>{const V=VID[s.i],L=LT[s.i];return `<div class="imprimer-fin"><h3>Pour le parent : les fiches de ${L.nom}</h3><p>Pour continuer loin de l'écran : la fiche d'écriture (tracer la lettre avec la fatha) et le coloriage.</p><div class="imprimer">${V.fiche?`<a class="btn" href="${V.fiche}" target="_blank" rel="noopener">Imprimer la fiche d'écriture</a>`:''}${V.coloriage?`<a class="btn" href="${V.coloriage}" target="_blank" rel="noopener">Imprimer le coloriage</a>`:''}</div></div>`}).join('')}
   <button class="btn" data-go="chemin">Retour à mon chemin ${ico('i-suiv')}</button></div>`;
-  setTimeout(()=>say(Z.n==30?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
+  setTimeout(()=>say(Z.n==NS?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
  $$('video').forEach(v=>{try{v.pause()}catch(e){}});
  $('#app').innerHTML=topS()+`<section class="card scene">${h}</section>`+navS(st);
  $$('canvas.pad').forEach(pad);
@@ -752,10 +755,10 @@ function trace(li,o={}){
    else{msg('Super ! Maintenant, le numéro '+(T.cur+1)+'.');if(o.demo!==false)setTimeout(demo,500)}}
   else msg('Presque ! Suis bien le chemin gris jusqu\'au bout.')};
  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);if(o.demoAll)setTimeout(()=>demo(true),600);else if(o.demo!==false)setTimeout(demo,600)}
-function demo(all,j){if(!T)return;j=j==null?T.cur:j;if(j>=T.S.length)return;const s=T.S[j],t0=performance.now(),dur=Math.max(500,s.len*9),id=demo.id=(all?(demo.id||0)+(j==T.cur?1:0):demo.id);T.dot.setAttribute('opacity',1);
- if(all){T.S.forEach((x,i)=>x.p.classList.toggle('montre',i==j));$$('.etapes li').forEach((li,i)=>li.classList.toggle('montre',i==j))}
- const f=t=>{const k=Math.min(1,(t-t0)/dur),q=s.p.getPointAtLength(s.len*k);T.dot.setAttribute('cx',q.x);T.dot.setAttribute('cy',q.y);
-  if(k<1)requestAnimationFrame(f);else if(all&&j+1<T.S.length)setTimeout(()=>demo(true,j+1),350);else setTimeout(()=>{T.dot.setAttribute('opacity',0);T.S.forEach(x=>x.p.classList.remove('montre'));$$('.etapes li').forEach(li=>li.classList.remove('montre'))},300)};requestAnimationFrame(f)}
+function demo(all,j){const T0=T;if(!T0||!T0.dot)return;j=j==null?T0.cur:j;if(j>=T0.S.length)return;const s=T0.S[j],t0=performance.now(),dur=Math.max(500,s.len*9),id=demo.id=(all?(demo.id||0)+(j==T0.cur?1:0):demo.id);T0.dot.setAttribute('opacity',1);
+ if(all){T0.S.forEach((x,i)=>x.p.classList.toggle('montre',i==j));$$('.etapes li').forEach((li,i)=>li.classList.toggle('montre',i==j))}
+ const f=t=>{const k=Math.min(1,(t-t0)/dur),q=s.p.getPointAtLength(s.len*k);T0.dot.setAttribute('cx',q.x);T0.dot.setAttribute('cy',q.y);
+  if(k<1)requestAnimationFrame(f);else if(all&&j+1<T0.S.length)setTimeout(()=>demo(true,j+1),350);else setTimeout(()=>{T0.dot.setAttribute('opacity',0);T0.S.forEach(x=>x.p.classList.remove('montre'));$$('.etapes li').forEach(li=>li.classList.remove('montre'))},300)};requestAnimationFrame(f)}
 
 /* ---------- tracé libre sur la lettre (toutes les lettres) ---------- */
 function traceCov(txt){
@@ -827,8 +830,8 @@ function parent(ok){
  $('#app').innerHTML=`${barre('Espace parent','accueil')}<section class="wrap" style="padding:20px 16px 40px">
  ${db.p.length?'':'<p>Aucun profil pour l\'instant. Créez-en un depuis l\'accueil.</p>'}
  ${db.p.map(p=>{const nd=Object.keys(p.done).length,seen=new Set(learned(Math.max(0,...Object.keys(p.done).map(Number))));
-  return `<div class="card pcard"><div style="display:flex;align-items:center;gap:14px">${avatar(p.av,'av big')}<div style="flex:1"><h2>${esc(p.nom)}</h2><span>${p.age} ans · ${nd} séance${nd>1?'s':''} sur 30 · ${stars(p)} étoiles</span></div></div>
-  <div class="barre-p"><i style="width:${nd/30*100}%"></i></div>
+  return `<div class="card pcard"><div style="display:flex;align-items:center;gap:14px">${avatar(p.av,'av big')}<div style="flex:1"><h2>${esc(p.nom)}</h2><span>${p.age} ans · ${nd} séance${nd>1?'s':''} sur ${NS} · ${stars(p)} étoiles</span></div></div>
+  <div class="barre-p"><i style="width:${nd/NS*100}%"></i></div>
   <h3>Les 28 lettres</h3><div class="chips ar">${LT.map(l=>{const e=p.err[l.i]||0,o=p.ok[l.i]||0,st=!seen.has(l.i)&&!e&&!o?'v':e>=2&&e>o/2?'r':o>=1?'m':'s';return `<span class="c-${st}" title="${l.nom}"><span>${col(syl(l.i))}</span></span>`}).join('')}</div>
   <p class="leg"><span class="c-m">maîtrisée</span> <span class="c-s">vue</span> <span class="c-r">à revoir</span> <span class="c-v">pas encore vue</span></p>
   <p>${(()=>{const r=LT.filter(l=>(p.err[l.i]||0)>=2&&(p.err[l.i]||0)>(p.ok[l.i]||0)/2).map(l=>l.nom);return r.length?'À revoir en priorité : <b>'+r.join(', ')+'</b>. Elles reviennent d\'elles-mêmes dans les révisions.':'Aucune lettre en difficulté pour l\'instant.'})()}</p>
