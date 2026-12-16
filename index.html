@@ -711,12 +711,12 @@ function seance(){
  if(k=='diplome'){const p=me();h=`<div class="dip" id="dip">${dipHtml(p)}</div><div style="text-align:center;margin-top:14px"><button class="btn alt" data-go="diplome">Voir le diplôme à imprimer</button></div>`;setTimeout(()=>say('Bravo '+p.nom+' ! Voici ton diplôme de petit lecteur.'),300)}
  if(k=='fin'){const p=me(),r=Z.tot?Z.good/Z.tot:1,n=r>=.8?3:r>=.5?2:1,T=Z.S.find(s=>s.test);
   const pass=!T||Z.good>=7;const first=!p.done[Z.n];p.done[Z.n]=Math.max(p.done[Z.n]||0,n);save();
-  if(first&&Z.n<NS)db.flash=`Séance ${Z.n+1} débloquée : ${info(Z.n+1).fr} !`;
+  if(first&&Z.n<NS)db.flash=`Séance ${Z.n+1} débloquée !`;
   h=`<div class="fin">${illFin(150)}
   <h2>${Z.n==NS?'Tu es un vrai lecteur !':T?(pass?'Test réussi, bravo !':'Test terminé, bravo pour tes efforts !'):'Bravo, séance '+Z.n+' terminée !'}</h2>
   <div class="stars">${[0,1,2].map(i=>`<svg><use href="#${i<n?'i-etoile':'i-etoile0'}"/></svg>`).join('')}</div>
   <p>${T?`Tu as ${Z.good} bonnes réponses sur ${Z.tot}. ${pass?`Le diplôme t'attend à la séance ${NS} !`:`Tu peux refaire la séance ${NRG} pour réviser, puis retenter le test.`}`:Z.tot?`Tu as trouvé ${Z.good} réponses du premier coup sur ${Z.tot}.`:''}
-  ${Z.n<NS?` Prochaine étape : <b>séance ${Z.n+1}, ${info(Z.n+1).fr}</b>.`:''}</p>
+  ${Z.n<NS?` Prochaine étape : <b>Séance ${Z.n+1}</b>.`:''}</p>
   ${Z.S.filter(s=>s.k=='video'&&VID[s.i]&&(VID[s.i].fiche||VID[s.i].coloriage)).map(s=>{const V=VID[s.i],L=LT[s.i];return `<div class="imprimer-fin"><h3>Pour l'adulte : les fiches à imprimer</h3><p>Pour continuer loin de l'écran : la fiche d'écriture et le coloriage.</p><div class="imprimer">${V.fiche?`<a class="btn" href="${V.fiche}" target="_blank" rel="noopener">Imprimer la fiche d'écriture</a>`:''}${V.coloriage?`<a class="btn" href="${V.coloriage}" target="_blank" rel="noopener">Imprimer le coloriage</a>`:''}</div></div>`}).join('')}
   <button class="btn" data-go="chemin">Retour à mon chemin ${ico('i-suiv')}</button></div>`;
   setTimeout(()=>say(Z.n==NS?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
@@ -930,7 +930,7 @@ document.addEventListener('click',e=>{
  if(d.say){say(d.t,d.say);return}
  if(d.prof){db.cur=d.prof;save();go('chemin');return}
  if(d.av!=null){nv.av=+d.av;$$('.avc').forEach(x=>x.classList.toggle('sel',x==b));return}
- if(d.s){const n=+d.s,p=me();if(!open_(p,n)){toast(`Séance ${n} : ${info(n).fr}. Elle s'ouvrira quand tu auras fini la séance ${n-1}.`);return}go('seance-'+n);return}
+ if(d.s){const n=+d.s,p=me();if(!open_(p,n)){toast(`Séance ${n}. Elle s'ouvrira quand tu auras fini la séance ${n-1}.`);return}go('seance-'+n);return}
  if(d.raz||d.del){const id=d.raz||d.del,p=db.p.find(x=>x.id==id);$('#confirm').innerHTML=`<div class="card pcard"><p><b>${d.raz?'Remettre à zéro':'Supprimer'} le profil de ${esc(p.nom)} ?</b> Cette action efface ses progrès.</p><button class="btn" data-ok="${d.raz?'raz':'del'}:${id}">Oui, confirmer</button> <button class="btn alt" data-ok="non">Annuler</button></div>`;$('#confirm').scrollIntoView({behavior:'smooth'});return}
  if(d.ok){if(d.ok!='non'){const[a,id]=d.ok.split(':');if(a=='raz'){const p=db.p.find(x=>x.id==id);p.done={};p.err={};p.ok={}}else{db.p=db.p.filter(x=>x.id!=id);if(db.cur==id)db.cur=null}save()}parent(true);return}
  if(!Z)return;const st=Z.S[Z.i];
