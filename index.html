@@ -394,7 +394,7 @@ const MOT={0:{ar:'أَرْنَب',fr:'le lapin',audio:'media/arnab.mp3',dit:'arn
 /* tracé animé + son de la lettre avec la fatha (voix de Randa) */
 /* forme de la lettre comme dans la vidéo, sous le tracé au doigt */
 const MODELE={0:"<g class=\"modele\" transform=\"translate(90.9 221.5) scale(0.1075 -0.1075)\"><path d=\"M111 926 238 1093Q233 936 240.0 762.0Q247 588 245.0 416.0Q243 244 211 94Q203 56 180.5 29.0Q158 2 126 -5Q130 171 126.5 296.0Q123 421 118.0 519.5Q113 618 110.0 713.0Q107 808 111 926Z\"/><path d=\"M93 1303Q69 1316 59.5 1334.5Q50 1353 50 1376Q50 1485 83.5 1539.0Q117 1593 172 1593Q233 1593 270 1534L257 1509Q246 1512 229 1512Q178 1512 129.0 1491.0Q80 1470 72 1434L76 1457Q80 1424 104.5 1409.0Q129 1394 167 1394Q197 1394 237 1403Z\"/><path d=\"M349 1416 285 1311Q231 1311 165.0 1299.5Q99 1288 29 1225L-6 1250Q62 1320 143.5 1368.0Q225 1416 349 1416Z\"/><path class=\"mf\" d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(20 640)\"/></g>"};
-const SON={0:{ar:'أَ',dit:'a',audio:'media/alif-a.mp3'}};
+const SON={0:{ar:'أَ',dit:'a',audio:'media/alif-a.mp3?v=2'}};
 const illImg=(i,cls='ill')=>ILL[i]?`<div class="${cls}">${ILL[i]}</div>`:'';
 const illOf=n=>{const s=info(n).ar||'';for(const ch of s){const i=LT.findIndex(l=>l.c==ch);if(ILL[i])return i}return -1};
 
