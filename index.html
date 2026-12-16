@@ -481,9 +481,9 @@ function accueil(){
  </div></section>
  <section class="wrap" style="padding:10px 16px 30px"><div class="infos">
   <div><h3>Pour les adultes</h3><p>Une séance débloque la suivante. Votre enfant gagne des étoiles, révise les lettres oubliées et reçoit un diplôme au bout des ${NS} séances.</p><button class="btn alt" data-go="parent">Espace adulte</button></div>
-  <div><h3>Sur papier aussi</h3><p>La fiche du alif accompagne la vidéo de la leçon. Les fiches A4 de la séance 1 reprennent aussi la grille et les exercices.</p><button class="btn alt" data-go="fiches">Fiches à imprimer</button></div>
+  <div><h3>Sur papier aussi</h3><p>Chaque séance a sa fiche d'écriture et son coloriage à imprimer, pour continuer loin de l'écran.</p><button class="btn alt" data-go="fiches">Fiches à imprimer</button></div>
  </div></section>
- <footer>Prototype : les sons viennent de la voix de l'appareil ; la version finale utilisera des enregistrements d'une vraie voix. Les progrès sont gardés dans ce navigateur.</footer>`}
+ <footer>Les progrès sont gardés dans ce navigateur.</footer>`}
 
 let nv={av:0};
 function nouveau(){
@@ -889,36 +889,13 @@ function parent(ok){
  <div class="card pcard"><h2>3 conseils pour accompagner</h2><ol><li>Gardez un moment fixe dans la journée : 10 minutes suffisent, la régularité compte plus que la durée.</li><li>Faites lire à voix haute et félicitez l'effort plutôt que la vitesse.</li><li>Une erreur n'est jamais grave : le site fait revenir les lettres difficiles dans les révisions.</li></ol></div>
  <div class="confirm" id="confirm"></div></section>`}
 
-/* ---------- fiches à imprimer (séance 1) ---------- */
-const FL=[{nom:'alif',img:'lapin',big:'أَ',strokes:STROKES[0]},{nom:'ba',img:'canard',big:'بَ',strokes:STROKES[1]}];
-const SYL1=['أَبَ','بَأَ','بَبَ','أَأَ','أَبَأَ','بَأَبَ','بَبَأَ','أَبَبَ'],RELIE1=['أَبَ','بَأَ','بَبَ','أَبَأَ'],RELIE1b=['بَبَ','أَبَأَ','أَبَ','بَأَ'];
-function guide(L,fond){return `<svg viewBox="0 0 220 240" class="gd"><defs><marker id="fl${L.nom}" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 1 12 5 0 9z" fill="#E63973"/></marker></defs>
- ${L.strokes.map(st=>`<path d="${st[0]}" fill="none" stroke="${fond}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
- ${L.strokes.map((st,i)=>{const P=document.createElementNS('http://www.w3.org/2000/svg','path');P.setAttribute('d',st[0]);$('#mesure').appendChild(P);const len=P.getTotalLength(),a=P.getPointAtLength(0);P.remove();
-  return (len>6?`<path d="${st[0]}" fill="none" stroke="#E63973" stroke-width="2.5" stroke-dasharray="7 5" transform="translate(${i==0?16:0} ${i==0?0:-16})" marker-end="url(#fl${L.nom})"/>`:'')+`<circle cx="${a.x+(i==0?18:20)}" cy="${a.y-(i==0?0:14)}" r="11" fill="#E63973"/><text x="${a.x+(i==0?18:20)}" y="${a.y-(i==0?0:14)+4.5}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Andika,Arial">${i+1}</text>`}).join('')}</svg>`}
-function feuilleLettre(L,n){
- return `<section class="feuille"><header><span class="ar titre">${col(L.big)}</span><svg viewBox="0 0 100 80" class="im"><use href="#${L.img}"/></svg>${guide(L,'#E2D6C8')}</header>
- <p class="lg">Je trace ${L.nom} en suivant les flèches, puis je remplis la grille de droite à gauche.</p>
- <div class="gr">${[0,1,2,3].map(j=>Array.from({length:8},(_,i)=>`<div class="ar ${j==0?(i==0?'m':'g'):j==1?'g2':''}">${j<2?col(L.big):''}</div>`).join('')).join('')}</div>
- <h3 class="sous"><span class="ar">${col('اِقْرَأْ وَاكْتُبْ')}</span><span class="fr">Je lis et j'écris</span></h3>
- <div class="lec">${(n?SYL1.slice(4):SYL1.slice(0,4)).map(w=>`<div><span class="ar">${col(w)}</span><i></i><i></i></div>`).join('')}</div>
- <div class="bas"><div class="dessin">Je dessine ${n?'un canard':'un lapin'}</div><div class="etoiles-p">${[0,1,2].map(()=>`<svg><use href="#i-etoile0"/></svg>`).join('')}<small>Je colorie mes étoiles</small></div></div>
- <footer>Séance 1 · ${L.nom} avec la fatha · fiche ${n+1}/3</footer></section>`}
-function feuilleExos(){
- return `<section class="feuille">
- <h3 class="sous"><span class="ar">${col('صِلْ بَيْنَ الْكَلِمَةِ وَالْكَلِمَةِ الْمُمَاثِلَةِ')}</span><span class="fr">Je relie les mots pareils</span></h3>
- <div class="rel">${RELIE1.map((w,i)=>`<span class="ar">${col(w)}</span><b></b><b></b><span class="ar">${col(RELIE1b[i])}</span>`).join('')}</div>
- <h3 class="sous"><span class="ar">${col('كَوِّنْ كَلِمَةً')}</span><span class="fr">Je forme un mot avec les lettres</span></h3>
- <div class="form">${[['بَ','أَ'],['أَ','بَ'],['أَ','بَ','بَ'],['بَ','أَ','بَ']].map(t=>`<div class="tu">${t.map(l=>`<span class="ar">${col(l)}</span>`).join('')}</div><div class="case"></div>`).join('')}</div>
- <h3 class="sous"><span class="ar">${col('اُكْتُبِ الْحَرْفَ الْأَوَّلَ')}</span><span class="fr">J'écris la première lettre de chaque image</span></h3>
- <div class="prem">${['lapin','canard','maison','lion'].map(m=>`<div><svg viewBox="0 0 100 80"><use href="#${m}"/></svg><div class="case"></div></div>`).join('')}</div>
- <footer>Séance 1 · exercices · fiche 3/3</footer></section>`}
-function fiches(){
- $('#app').innerHTML=`<div class="noprint">${barre('Fiches de la séance 1','accueil')}</div>
- <div class="noprint wrap" style="padding-top:14px"><div class="fiche-box" style="margin-top:0"><div><h3 style="margin:0 0 4px">Fiche du alif (leçon 1)</h3><p style="margin:0">Une page A4 : tracer le alif en suivant les flèches, puis remplir la grille.</p></div><a class="btn" href="media/fiche-alif.pdf" target="_blank" rel="noopener">Ouvrir et imprimer</a><a class="btn alt" href="media/fiche-alif.pdf" download>Télécharger</a></div></div>
- <p class="noprint wrap" style="padding-top:14px">Trois fiches A4 qui reprennent la séance 1 sur papier : alif, ba, puis les exercices. Pour les imprimer, utilisez le PDF joint au projet, ou ouvrez cette page dans un onglet et faites Ctrl+P (Cmd+P sur Mac).</p>
- <svg id="mesure" width="0" height="0" style="position:absolute"></svg><div id="fe"></div>`;
- $('#fe').innerHTML=feuilleLettre(FL[0],0)+feuilleLettre(FL[1],1)+feuilleExos()}
+/* ---------- fiches à imprimer : une rubrique par séance (VID.fiche / VID.coloriage) ---------- */
+function fichesSeances(){const r=[];for(let n=1;n<=NS;n++){const s=SES[n-1];if(!Array.isArray(s)||typeof s[0]!='number')continue;
+ s.forEach(i=>{const V=VID[i];if(V&&(V.fiche||V.coloriage))r.push({n,i,V})})}return r}
+function fiches(){const L=fichesSeances();
+ $('#app').innerHTML=`${barre('Fiches à imprimer','accueil')}
+ <section class="wrap" style="padding:14px 16px 40px"><p style="margin:0 0 6px">Pour l'adulte : chaque séance a sa fiche d'écriture et son coloriage, à imprimer en A4. Les fiches des séances suivantes s'ajoutent ici au fur et à mesure.</p>
+ ${L.map(({n,i,V})=>`<div class="imprimer-fin" style="max-width:640px"><h3>Séance ${n} <span class="ar" lang="ar" style="font-size:1.8em;line-height:0;margin-inline-start:8px;unicode-bidi:isolate;color:var(--choco)">${syl(i)}</span></h3><div class="imprimer">${V.fiche?`<a class="btn" href="${V.fiche}" target="_blank" rel="noopener">Imprimer la fiche d'écriture</a>`:''}${V.coloriage?`<a class="btn" href="${V.coloriage}" target="_blank" rel="noopener">Imprimer le coloriage</a>`:''}</div></div>`).join('')}</section>`}
 
 /* ---------- navigation ---------- */
 function route(){const h=location.hash.slice(1);
