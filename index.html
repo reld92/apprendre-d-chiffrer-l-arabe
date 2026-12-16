@@ -62,7 +62,8 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .sonsvg .sb{fill:none;stroke:#1565D8;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
 .sonsvg .sb.sf{stroke:#C0392B}
 .soncard.parle .motar{animation:hop .5s}
-.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:start}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:stretch}
+.cartes .motcard{justify-content:space-between}
 .cartes .motcard,.tracecard{flex-direction:column;gap:10px;background:#fff8ef;border:2px dashed var(--abricot);border-radius:6px 26px 6px 26px;padding:14px}
 .cartes .motsvg,.cartes .sonsvg{width:min(100%,250px)}
 .cartes .motbulle{min-width:0;padding:2px 24px 8px}
@@ -600,9 +601,9 @@ function seance(){
   h=`${cons('Écoute','Touche le lapin pour écouter le mot. Puis touche la lettre pour écouter le son.')}
   <div class="cartes">
   ${M?`<button class="motcard" data-mot="${i}" aria-label="Écoute le mot ${M.dit}"><span class="motsvg">${M.svg}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(M.ar)}</span><small>${ico('i-son')} Écoute le mot</small></span></button>`:''}
-  ${N&&STROKES[i]?`<button class="motcard soncard" data-son="${i}" aria-label="Écoute le son ${N.dit}"><span class="sonlettre ar" lang="ar">${col(N.ar)}</span><span class="motbulle"><small>${ico('i-son')} Écoute le son</small></span></button>`:''}
+  ${N&&STROKES[i]?`<button class="motcard soncard" data-son="${i}" aria-label="Écoute le son ${N.dit}"><span class="sonlettre ar" lang="ar">${N.ar}</span><span class="motbulle"><small>${ico('i-son')} Écoute le son</small></span></button>`:''}
   </div>
-  <p class="note" style="text-align:center">Touche autant de fois que tu veux, et répète à voix haute${M?` : <b>${M.dit}</b>`:''}${N?`, <b>${N.dit}</b>`:''}.</p>`}
+  <p class="note" style="text-align:center">Touche autant de fois que tu veux et répète à voix haute.</p>`}
  if(k=='tracer'){const i=st.i,L=LT[i],N=SON[i],r=st.rep||0,NB=5,lv=Math.min(r,4),ar=col(N?N.ar:L.c);
   const reps=`<div class="reps" aria-label="${Math.min(r,NB)} tracés sur ${NB}">${Array.from({length:NB},(_,k)=>`<span class="${k<r?'ok':k==r?'cur':''}">${k<r?ico('i-etoile'):k+1}</span>`).join('')}</div>`;
   const aide=['Regarde le modèle, puis trace par-dessus.','Trace en suivant le modèle.','Le modèle s\'efface : suis les pointillés.','Presque tout seul : le chemin est très léger.','Tout seul ! Pars du point rose.'][lv];
