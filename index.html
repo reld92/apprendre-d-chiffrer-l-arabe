@@ -83,7 +83,7 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .soncard.parle .sonlettre{animation:hop .5s}
 .tracecard.seul{justify-content:center}.trzone{display:flex;flex-direction:column;align-items:center;gap:10px}
 .btn.rond{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.btn.rond .ico{width:26px;height:26px;margin:0}
-#tr .demo .sb{fill:none;stroke:#1565D8;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}#tr .demo .sb.sf{stroke:#C0392B}
+#tr .demo .sb{fill:none;stroke:#1565D8;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}#tr .demo .sb.sf{stroke:#1565D8}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #tr .g.montre{stroke:#1565D8!important;opacity:.6!important}
 .tracecard .etapes{text-align:left;margin:0 auto 8px;max-width:300px}.tracecard .etapes li{font-size:16px}.etapes li.montre b{background:#1565D8}
@@ -94,7 +94,7 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .imprimer{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 .tracecard #tr{max-width:250px;border-style:solid;background:#fff}
 #tr .modele path{fill:#F6EBDD;stroke:#C9A27E;stroke-width:22;stroke-dasharray:60 40;stroke-linejoin:round}
-.tracecard .g{stroke-width:9;opacity:.55}.tracecard .g.fait{opacity:1;stroke:#1565D8}.tracecard .g.fait.vf{stroke:var(--fatha)}
+.tracecard .g{stroke-width:9;opacity:.55}.tracecard .g.fait{opacity:1;stroke:#1565D8}.tracecard .g.fait.vf{stroke:#1565D8}
 .trow{flex:1 0 100%;display:flex;direction:rtl;gap:10px;overflow-x:auto;padding:12px 4px 6px;scroll-snap-type:x proximity}
 .tcase{position:relative;flex:1 0 0;min-width:118px;scroll-snap-align:center}.tcase.cur{flex-grow:1.6;min-width:min(62vw,240px)}
 .tcase svg{display:block;width:100%;height:auto;background:#fff;border:3px dashed var(--abricot);border-radius:6px 22px 6px 22px}
@@ -613,7 +613,7 @@ function seance(){
   ${N&&STROKES[i]?`<button class="motcard soncard" data-son="${i}" aria-label="Écoute le son ${N.dit}"><span class="sonlettre ar" lang="ar">${N.ar}</span><span class="motbulle"><small>${ico('i-son')} Écoute le son</small></span></button>`:''}
   </div>
   <p class="note" style="text-align:center">Touche autant de fois que tu veux et répète à voix haute.</p>`}
- if(k=='tracer'){const i=st.i,L=LT[i],N=SON[i],r=st.rep||0,NB=5,lv=Math.min(r,4),ar=col(N?N.ar:L.c);
+ if(k=='tracer'){const i=st.i,L=LT[i],N=SON[i],r=st.rep||0,NB=5,lv=Math.min(r,4),ar=N?N.ar:L.c;
   const aide=['Regarde le crayon, puis trace par-dessus.','Trace en suivant le modèle.','Le modèle s\'efface : suis les pointillés.','Presque tout seul : le chemin est très léger.','Tout seul ! Pars du point rose.'][lv];
   const gs=(c)=>STROKES[i].map(t=>`<path class="g${c}${c&&t[2]?' vf':''}" d="${t[0]}"/>`).join('');
   const boite=k=>{const n=Math.min(k,4);
