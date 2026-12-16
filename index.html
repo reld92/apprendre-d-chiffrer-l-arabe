@@ -71,6 +71,9 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .tracetxt{flex:1;min-width:220px;max-width:380px;text-align:center}.tracetxt h3{margin:0 0 6px;font-size:22px}.tracetxt h3 .ar{font-size:1.6em;line-height:0}
 .motbulle small .ico{width:20px;height:20px;vertical-align:-4px}
 .imprimer a{text-decoration:none}
+.seule{display:flex;justify-content:center}.seule .motcard{flex-direction:column;gap:12px;width:auto;max-width:420px;background:#fff8ef;border:2px dashed var(--abricot);border-radius:6px 26px 6px 26px;padding:16px}
+.seule .motsvg,.seule .sonsvg{width:min(100%,320px)}
+.imprimer-fin{margin:18px auto;max-width:560px;background:var(--creme);border:2px dashed var(--abricot);border-radius:6px 22px 6px 22px;padding:14px 18px;text-align:center}.imprimer-fin h3{margin:0 0 4px}.imprimer-fin p{margin:0 0 10px;font-size:16px}.imprimer-fin .imprimer{margin-top:6px}
 .imprimer{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 .tracecard #tr{max-width:250px;border-style:solid;background:#fff}
 #tr .modele path{fill:#F6EBDD;stroke:#C9A27E;stroke-width:22;stroke-dasharray:60 40;stroke-linejoin:round}
@@ -492,7 +495,7 @@ function build(n){
  seed=n*7919+13;const I=info(n),p=me(),S=[];
  const intro=(titre,texte,voix,big)=>S.push({k:'intro',titre,texte,voix,big});
  if(I.t=='L'){const[a,b]=I.l,pool=learned(n),prev=learned(n-1);
-  const lec=i=>{if(VID[i])S.push({k:'video',i});if(MOT[i]||SON[i])S.push({k:'cartes',i})};
+  const lec=i=>{if(VID[i])S.push({k:'video',i});if(SON[i]&&STROKES[i])S.push({k:'ecoute',i});if(MODELE[i]&&STROKES[i])S.push({k:'tracer',i});if(MOT[i])S.push({k:'mot',i})};
   lec(a);
   if(!VID[a])intro(`Séance ${n} : ${I.fr}`,`Aujourd'hui, tu rencontres deux lettres : <b>${LT[a].nom}</b> et <b>${LT[b].nom}</b>. Avec la <b class="fa">fatha</b>, le petit trait rouge au-dessus, on ajoute le son « a ».`,`Séance ${n}. Aujourd'hui, tu vas apprendre deux lettres : ${LT[a].nom} et ${LT[b].nom}.`,syl(b)+' '+syl(a));
   if(prev.length){const sp=uniq([...(SES[n-2]&&Array.isArray(SES[n-2])&&typeof SES[n-2][0]=='number'?SES[n-2]:[]),...weak(prev,p).slice(0,3)]).slice(0,3);
@@ -573,15 +576,18 @@ function seance(){
  if(k=='video'){const V=VID[st.i];
   h=`${cons(V.titre,'Regarde la vidéo jusqu\'au bout, puis touche Suivant.')}
   <div class="video"><video controls playsinline preload="metadata" poster="${V.poster}" src="${V.src}"></video></div>`}
- if(k=='cartes'){const i=st.i,V=VID[i]||{},L=LT[i],M=MOT[i],N=SON[i];
-  h=`${cons('Entraîne-toi','Entraîne-toi. Touche le lapin pour écouter le mot, puis la lettre pour écouter le son. Ensuite, trace la lettre avec ton doigt.')}
-  <div class="cartes">
-  ${M?`<button class="motcard" data-mot="${i}" aria-label="Écoute le mot ${M.dit}"><span class="motsvg">${M.svg}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(M.ar)}</span><small>${ico('i-son')} Écoute le mot</small></span></button>`:''}
-  ${N&&STROKES[i]?`<button class="motcard soncard" data-son="${i}" aria-label="Écoute le son ${N.dit}"><span class="sonsvg">${sonSvg(i)}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(N.ar)}</span><small>${ico('i-son')} Écoute le son</small></span></button>`:''}
-  </div>
-  ${STROKES[i]&&MODELE[i]?`<div class="motcard tracecard"><svg id="tr" viewBox="0 0 220 240" aria-label="Zone de tracé : trace ${L.nom} avec la fatha avec ton doigt">${MODELE[i]}</svg>
-   <div class="tracetxt"><h3>Trace <span class="ar" lang="ar">${col(N?N.ar:L.c)}</span> avec ton doigt</h3><p style="margin:0">Commence au point rose numéro 1 et suis le chemin.</p><span class="tbtn"><button class="btn alt" data-act="demo">${ico('i-oeil')} Montre-moi</button><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></span><p class="msg" id="msg" aria-live="polite"></p></div></div>`:''}
-  ${V.fiche||V.coloriage?`<div class="imprimer">${V.fiche?`<a class="btn" href="${V.fiche}" target="_blank" rel="noopener">Imprimer la fiche d'écriture</a>`:''}${V.coloriage?`<a class="btn" href="${V.coloriage}" target="_blank" rel="noopener">Imprimer le coloriage</a>`:''}</div>`:''}`}
+ if(k=='ecoute'){const i=st.i,L=LT[i],N=SON[i];
+  h=`${cons('Écoute le son','Touche la lettre : regarde comment elle s\'écrit et écoute le son. Puis répète.')}
+  <div class="seule"><button class="motcard soncard" data-son="${i}" aria-label="Écoute le son ${N.dit}"><span class="sonsvg">${sonSvg(i)}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(N.ar)}</span><small>${ico('i-son')} Écoute le son</small></span></button></div>
+  <p class="note" style="text-align:center">Touche autant de fois que tu veux, puis répète à voix haute : <b>${N.dit}</b>.</p>`}
+ if(k=='tracer'){const i=st.i,L=LT[i],N=SON[i];
+  h=`${cons('Trace la lettre','Maintenant, à toi ! Trace la lettre avec ton doigt. Commence au point rose numéro un.')}
+  <div class="motcard tracecard"><svg id="tr" viewBox="0 0 220 240" aria-label="Zone de tracé : trace ${L.nom} avec la fatha avec ton doigt">${MODELE[i]}</svg>
+   <div class="tracetxt"><h3>Trace <span class="ar" lang="ar">${col(N?N.ar:L.c)}</span> avec ton doigt</h3><p style="margin:0">Commence au point rose numéro 1 et suis le chemin.</p><span class="tbtn"><button class="btn alt" data-act="demo">${ico('i-oeil')} Montre-moi</button><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></span><p class="msg" id="msg" aria-live="polite"></p></div></div>`}
+ if(k=='mot'){const i=st.i,M=MOT[i];
+  h=`${cons('Écoute le mot','Touche le lapin pour écouter le mot. Il commence par le son a. Puis répète.')}
+  <div class="seule"><button class="motcard" data-mot="${i}" aria-label="Écoute le mot ${M.dit}"><span class="motsvg">${M.svg}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(M.ar)}</span><small>${ico('i-son')} Écoute le mot</small></span></button></div>
+  <p class="note" style="text-align:center">Le mot commence par <span class="ar" lang="ar" style="font-size:1.5em">${col(SON[i]?SON[i].ar:'')}</span>. Répète à voix haute : <b>${M.dit}</b>.</p>`}
  if(k=='dec'){const L=LT[st.i],f=forms(st.i);
   h=`${cons('Voici '+L.nom+' avec la fatha','Voici '+L.nom+'. Écoute son nom, puis le son qu\'il fait avec la fatha.')}
   <div class="duo"><div class="grande ar">${col(syl(st.i))}</div>
@@ -643,13 +649,14 @@ function seance(){
   <div class="stars">${[0,1,2].map(i=>`<svg><use href="#${i<n?'i-etoile':'i-etoile0'}"/></svg>`).join('')}</div>
   <p>${T?`Tu as ${Z.good} bonnes réponses sur ${Z.tot}. ${pass?'Le diplôme t\'attend à la séance 30 !':'Tu peux refaire la séance 28 pour réviser, puis retenter le test.'}`:Z.tot?`Tu as trouvé ${Z.good} réponses du premier coup sur ${Z.tot}.`:''}
   ${Z.n<30?` Prochaine étape : <b>séance ${Z.n+1}, ${info(Z.n+1).fr}</b>.`:''}</p>
+  ${Z.S.filter(s=>s.k=='video'&&VID[s.i]&&(VID[s.i].fiche||VID[s.i].coloriage)).map(s=>{const V=VID[s.i],L=LT[s.i];return `<div class="imprimer-fin"><h3>Pour le parent : les fiches de ${L.nom}</h3><p>Pour continuer loin de l'écran : la fiche d'écriture (tracer la lettre avec la fatha) et le coloriage.</p><div class="imprimer">${V.fiche?`<a class="btn" href="${V.fiche}" target="_blank" rel="noopener">Imprimer la fiche d'écriture</a>`:''}${V.coloriage?`<a class="btn" href="${V.coloriage}" target="_blank" rel="noopener">Imprimer le coloriage</a>`:''}</div></div>`}).join('')}
   <button class="btn" data-go="chemin">Retour à mon chemin ${ico('i-suiv')}</button></div>`;
   setTimeout(()=>say(Z.n==30?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
  $$('video').forEach(v=>{try{v.pause()}catch(e){}});
  $('#app').innerHTML=topS()+`<section class="card scene">${h}</section>`+navS(st);
  $$('canvas.pad').forEach(pad);
  if(k=='trace')STROKES[st.i]?trace(st.i):traceCov(syl(st.i));
- if(k=='cartes'&&$('#tr'))trace(st.i);
+ if(k=='tracer'&&$('#tr'))trace(st.i);
  if(k=='relie')fils();
  if(k=='quiz'){const q=st.qs[Z.q];if(q&&(q.t=='son'||q.t=='mot2'))setTimeout(()=>say(q.s,'ar'),400);if(q&&q.t=='mot')setTimeout(()=>say(q.w,'ar'),400)}
  window.scrollTo(0,0)}
