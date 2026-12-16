@@ -109,6 +109,10 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .trou .case{fill:#fff;stroke:#E8A07A;stroke-width:2.5;stroke-dasharray:3 7;stroke-linecap:round}.trou text.reste{font-family:Lateef,'Traditional Arabic',serif;font-size:230px;fill:var(--choco)}
 .compl .tracetxt{flex-basis:100%;max-width:none}
 .trou #tr{max-width:none;margin:0;border:0;background:none}
+.choixmots{display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:16px;justify-content:center}
+.qm{flex-direction:column;gap:6px;background:#fff8ef;border:3px dashed var(--abricot);border-radius:6px 26px 6px 26px;padding:12px}
+.qm .motsvg{width:100%}.qm .qmar{font-size:clamp(44px,8vw,64px);line-height:1.3;color:var(--choco)}
+.qm.bon{border-style:solid;border-color:#4fae74;background:var(--menthe);animation:hop .5s}.qm.non{animation:shake .4s}
 .tbtn{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}.tbtn .btn{padding:8px 12px;font-size:15px;min-height:40px}
 .fiche-box{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;background:var(--creme);border:2px dashed var(--abricot);border-radius:6px 22px 6px 22px;padding:14px 18px}
 .fiche-box div{flex:1 1 220px}
@@ -414,6 +418,7 @@ const MOT={0:{ar:'أَرْنَب',fr:'le lapin',audio:'media/arnab.mp3',dit:'arn
 /* forme de la lettre comme dans la vidéo, sous le tracé au doigt */
 const MODELE={0:"<g class=\"modele\" transform=\"translate(90.9 221.5) scale(0.1075 -0.1075)\"><path d=\"M111 926 238 1093Q233 936 240.0 762.0Q247 588 245.0 416.0Q243 244 211 94Q203 56 180.5 29.0Q158 2 126 -5Q130 171 126.5 296.0Q123 421 118.0 519.5Q113 618 110.0 713.0Q107 808 111 926Z\"/><path d=\"M93 1303Q69 1316 59.5 1334.5Q50 1353 50 1376Q50 1485 83.5 1539.0Q117 1593 172 1593Q233 1593 270 1534L257 1509Q246 1512 229 1512Q178 1512 129.0 1491.0Q80 1470 72 1434L76 1457Q80 1424 104.5 1409.0Q129 1394 167 1394Q197 1394 237 1403Z\"/><path d=\"M349 1416 285 1311Q231 1311 165.0 1299.5Q99 1288 29 1225L-6 1250Q62 1320 143.5 1368.0Q225 1416 349 1416Z\"/><path class=\"mf\" d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(20 640)\"/></g>"};
 MOT[1]={ar:'بَقَرَة',fr:'la vache',audio:'media/baqara.mp3',dit:'baqara',svg:ILL[1].replace(/role="img"[^>]*?>/,'aria-hidden="true">')};
+const cmplItems=i=>(CMPL[i]||(MOT[i]?[{m:i}]:[])).map(x=>x.m!=null?MOT[x.m]:x);
 const SON={0:{ar:'أَ',dit:'a',audio:'media/alif-a.mp3?v=2'},1:{ar:'بَ',dit:'ba',audio:'media/ba-ba.mp3'}};
 const illImg=(i,cls='ill')=>ILL[i]?`<div class="${cls}">${ILL[i]}</div>`:'';
 const illOf=n=>{const s=info(n).ar||'';for(const ch of s){const i=LT.findIndex(l=>l.c==ch);if(ILL[i])return i}return -1};
@@ -533,7 +538,7 @@ function build(n){
  seed=n*7919+13;const I=info(n),p=me(),S=[];
  const intro=(titre,texte,voix,big)=>S.push({k:'intro',titre,texte,voix,big});
  if(I.t=='L'){const ls=I.l,a=ls[0],pool=learned(n),prev=learned(n-1),deux=ls.length>1;
-  const lec=i=>{if(VID[i])S.push({k:'video',i});if(MOT[i]||SON[i])S.push({k:'ecoute',i});if(MODELE[i]&&STROKES[i])S.push({k:'tracer',i});if(MOT[i]&&SON[i]&&MODELE[i]&&STROKES[i]&&MOT[i].ar.startsWith(SON[i].ar))S.push({k:'complete',i})};
+  const lec=i=>{if(VID[i])S.push({k:'video',i});if(MOT[i]||SON[i])S.push({k:'ecoute',i});if(MODELE[i]&&STROKES[i])S.push({k:'tracer',i});if(MOT[i]&&SON[i]&&MODELE[i]&&STROKES[i]&&MOT[i].ar.startsWith(SON[i].ar))S.push({k:'complete',i});if(cmplItems(i).filter(x=>x.audio).length>=2)S.push({k:'quelmot',i})};
   if(VID[a])lec(a);
   if(VID[a]&&!deux){S.push({k:'fin'});return S}
   intro(`Séance ${n} : ${I.fr}`,deux?`Aujourd'hui, tu rencontres deux lettres : <b>${LT[ls[0]].nom}</b> et <b>${LT[ls[1]].nom}</b>. Avec la <b class="fa">fatha</b>, le petit trait rouge au-dessus, on ajoute le son « a ».`:`Aujourd'hui, tu rencontres une nouvelle lettre : <b>${LT[a].nom}</b>. Avec la <b class="fa">fatha</b>, le petit trait rouge au-dessus, on ajoute le son « a ».`,deux?`Séance ${n}. Aujourd'hui, tu vas apprendre deux lettres : ${LT[ls[0]].nom} et ${LT[ls[1]].nom}.`:`Séance ${n}. Aujourd'hui, tu vas apprendre une nouvelle lettre : ${LT[a].nom}.`,ls.map(i=>syl(i)).reverse().join(' '));
@@ -635,6 +640,15 @@ function seance(){
   <div class="motcard tracecard"><div class="trow">${Array.from({length:NB},(_,k)=>boite(k)).join('')}</div>
   ${r<NB?`<div class="tracetxt"><h3>Tracé ${r+1} sur ${NB} : <span class="ar" lang="ar">${ar}</span></h3><p style="margin:0">${aide}</p><span class="tbtn"><button class="btn alt" data-act="demoall">${ico('i-oeil')} Montre-moi</button><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></span><p class="msg" id="msg" aria-live="polite"></p></div>`
   :`<div class="tracetxt"><h3>Bravo ! Tu as tracé <span class="ar" lang="ar">${ar}</span> ${NB} fois.</h3><p>Tu peux passer à la suite, ou recommencer.</p><span class="tbtn"><button class="btn alt" data-act="retrace">${ico('i-redo')} Recommencer les ${NB} tracés</button></span></div>`}</div>`}
+ if(k=='quelmot'){const its=cmplItems(st.i).filter(x=>x.audio),NB=6;
+  if(!st.seq){let q;do{q=shuf([...Array(NB)].map((_,k)=>k%its.length))}while(q.some((x,k)=>k>1&&x==q[k-1]&&x==q[k-2]));st.seq=q;st.q=0;st.ok=0}
+  const fini=st.q>=NB,cible=st.seq[st.q];
+  h=`${cons('Quel mot entends-tu ?','Écoute bien le mot, puis touche le bon dessin.')}
+  <div class="reps" aria-label="${Math.min(st.q,NB)} sur ${NB}">${st.seq.map((_,k)=>`<span class="${k<st.q?'ok':k==st.q?'cur':''}">${k<st.q?ico('i-etoile'):k+1}</span>`).join('')}</div>
+  ${fini?`<div class="motcard tracecard"><div class="tracetxt"><h3>Bravo ! Tu as reconnu tous les mots.</h3><span class="tbtn"><button class="btn alt" data-act="rejouerqm">${ico('i-redo')} Rejouer</button></span></div></div>`
+  :`<div style="text-align:center;margin:6px 0 12px"><button class="spk" style="width:76px;height:76px" data-act="qmson" aria-label="Réécouter le mot">${ico('i-son')}</button></div>
+  <div class="choixmots">${its.map((it,k)=>`<button class="motcard qm" data-qm="${k}" aria-label="${it.fr}"><span class="motsvg">${it.svg}</span><span class="ar qmar" lang="ar">${it.ar}</span></button>`).join('')}</div>
+  <p class="msg" id="msg" aria-live="polite" style="text-align:center"></p>`}`}
  if(k=='complete'){const i=st.i,L=LT[i],N=SON[i],its=(CMPL[i]||[{m:i}]).map(x=>x.m!=null?MOT[x.m]:x),j=st.j||0;
   const mot=(it,k)=>{const reste=it.ar.slice(N.ar.length),cur=k==j,fait=k<j;
    const svg=`<svg${cur?' id="tr"':''} class="niv2${fait?' fini':''}" viewBox="-200 0 370 275" ${cur?`aria-label="Mot à compléter : trace ${L.nom} avec la fatha avec ton doigt"`:'aria-hidden="true"'}>${fait?'':'<rect class="case" x="84" y="8" width="60" height="232" rx="16"/>'}<text class="reste" x="84" y="221.5" direction="rtl" lang="ar">${reste}</text>${MODELE[i]}${k>j?STROKES[i].map(t=>`<path class="g" d="${t[0]}"/>`).join(''):''}</svg>`;
@@ -710,6 +724,7 @@ function seance(){
  $('#app').innerHTML=topS()+`<section class="card scene">${h}</section>`+navS(st);
  $$('canvas.pad').forEach(pad);
  if(k=='trace')STROKES[st.i]?trace(st.i):traceCov(syl(st.i));
+ if(k=='quelmot'&&st.seq&&st.q<st.seq.length)setTimeout(qmJoue,450);
  if(k=='complete'&&$('#tr'))trace(st.i,{demo:false,demoAll:false,done:()=>{const its=(CMPL[st.i]||[{m:st.i}]).map(x=>x.m!=null?MOT[x.m]:x),M=its[st.j||0];st.j=(st.j||0)+1;setTimeout(()=>{if(Z&&Z.S[Z.i]===st)seance()},700);try{if(M.audio){if(motA)motA.pause();motA=new Audio(M.audio);motA.play().catch(()=>{})}else say(['Bravo !','Super !'][st.j%2])}catch(e){}}});
  if(k=='tracer'){const c=$('.tcase.cur')||$('.tcase:last-child');if(c)c.scrollIntoView({block:'nearest',inline:'center'})}
  if(k=='tracer'&&$('#tr')){const r=st.rep||0;if(r==0)setTimeout(crayonDemo,500);trace(st.i,{demo:false,demoAll:false,done:()=>{st.rep=r+1;const m=$('#msg');if(m)m.textContent=st.rep>=5?'Bravo ! Cinq fois !':'Bravo ! Encore '+(5-st.rep)+' fois.';say(st.rep>=5?'Bravo ! Tu as tracé la lettre cinq fois !':['Bravo !','Super !','Très bien !'][r%3]);setTimeout(()=>{if(Z&&Z.S[Z.i]===st)seance()},1100)}})}
@@ -747,6 +762,7 @@ function crayonDemo(){const svg=$('#tr');if(!svg||!Z||Z.S[Z.i].k!='tracer')retur
 function sonTrace(b,i){const M=SON[i];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();
  motA=new Audio(M.audio);motA.play().catch(()=>say(M.ar,'ar'));b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle')}
 let motA=null;
+function qmJoue(){const st=Z&&Z.S[Z.i];if(!st||st.k!='quelmot'||!st.seq||st.q>=st.seq.length)return;const it=cmplItems(st.i).filter(x=>x.audio)[st.seq[st.q]];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();motA=new Audio(it.audio);motA.play().catch(()=>{})}
 function motDit(b,M){try{speechSynthesis.cancel()}catch(e){}
  b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle');
  if(motA)motA.pause();motA=new Audio(M.audio);motA.play().catch(()=>say(M.ar,'ar'));
@@ -919,6 +935,9 @@ document.addEventListener('click',e=>{
  if(d.ok){if(d.ok!='non'){const[a,id]=d.ok.split(':');if(a=='raz'){const p=db.p.find(x=>x.id==id);p.done={};p.err={};p.ok={}}else{db.p=db.p.filter(x=>x.id!=id);if(db.cur==id)db.cur=null}save()}parent(true);return}
  if(!Z)return;const st=Z.S[Z.i];
  if(d.mot!=null){motDit(b,MOT[+d.mot]);return}
+ if(d.qm!=null){const st=Z.S[Z.i];if(st.bloque)return;const k=+d.qm;
+  if(k===st.seq[st.q]){st.bloque=true;b.classList.add('bon');$('#msg').textContent=['Bravo !','Oui, bien joué !','Super !'][st.q%3];setTimeout(()=>{st.bloque=false;st.q++;if(Z.S[Z.i]===st)seance()},900)}
+  else{b.classList.remove('non');void b.offsetWidth;b.classList.add('non');$('#msg').textContent='Pas tout à fait. Écoute encore !';setTimeout(qmJoue,500)}return}
  if(d.motc!=null){const st=Z.S[Z.i],it=(CMPL[st.i]||[{m:st.i}])[+d.motc];motDit(b,it.m!=null?MOT[it.m]:it);return}
  if(d.son!=null){sonTrace(b,+d.son);return}
  if(d.rep!=null){rep(b);return}
@@ -940,6 +959,8 @@ document.addEventListener('click',e=>{
  if(a=='demoall')crayonDemo();
  if(a=='retrace'){st.rep=0;seance();return}
  if(a=='recompl'){st.j=0;seance();return}
+ if(a=='qmson'){qmJoue();return}
+ if(a=='rejouerqm'){st.seq=null;seance();return}
  if(a=='reset'&&T&&T.upd){T.cur=0;T.upd();$('#msg').textContent='';demo()}
  if(a=='tcreset'&&T&&T.reset)T.reset();
  if(a=='efface'){const c=$('#grille');if(c&&c._clear)c._clear()}
