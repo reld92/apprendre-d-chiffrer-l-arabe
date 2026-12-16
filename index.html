@@ -62,12 +62,35 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .sonsvg .sb{fill:none;stroke:#1565D8;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
 .sonsvg .sb.sf{stroke:#C0392B}
 .soncard.parle .motar{animation:hop .5s}
-.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
-.cartes .motcard{flex-direction:column;gap:10px;background:#fff8ef;border:2px dashed var(--abricot);border-radius:6px 26px 6px 26px;padding:14px}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:start}
+.cartes .motcard,.tracecard{flex-direction:column;gap:10px;background:#fff8ef;border:2px dashed var(--abricot);border-radius:6px 26px 6px 26px;padding:14px}
 .cartes .motsvg,.cartes .sonsvg{width:min(100%,250px)}
 .cartes .motbulle{min-width:0;padding:2px 24px 8px}
 .cartes .motar{font-size:clamp(64px,10vw,96px)}
-.tracecard{cursor:default}
+.tracecard{cursor:default;flex-direction:row!important;flex-wrap:wrap;justify-content:center;margin-top:16px;gap:20px!important}
+.tracetxt{flex:1;min-width:220px;max-width:380px;text-align:center}.tracetxt h3{margin:0 0 6px;font-size:22px}.tracetxt h3 .ar{font-size:2.2em;line-height:0;vertical-align:-.15em}
+.motbulle small .ico{width:20px;height:20px;vertical-align:-4px}
+.imprimer a{text-decoration:none}
+.reps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 6px}
+.reps span{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:#fff;border:2px dashed var(--abricot);color:var(--brun2)}
+.reps span.cur{border-style:solid;background:var(--soleil);color:var(--choco)}
+.reps span.ok{border-style:solid;background:var(--menthe)}.reps span.ok .ico{width:24px;height:24px}
+#tr.niv2 .modele,#tr.niv3 .modele,#tr.niv4 .modele{display:none}
+#tr.niv2 .g:not(.fait){stroke-dasharray:1 16;stroke-width:7;opacity:1}
+#tr.niv3 .g:not(.fait){opacity:.18}
+.sonlettre{display:flex;align-items:center;justify-content:center;width:min(100%,250px);aspect-ratio:1;background:#fff;border:3px solid #EBD7BE;border-radius:28px;font-size:clamp(110px,20vw,170px);line-height:1}
+.soncard.parle .sonlettre{animation:hop .5s}
+.tracecard.seul{justify-content:center}.trzone{display:flex;flex-direction:column;align-items:center;gap:10px}
+.btn.rond{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.btn.rond .ico{width:26px;height:26px;margin:0}
+#tr .demo .sb{fill:none;stroke:#1565D8;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}#tr .demo .sb.sf{stroke:#C0392B}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#tr .g.montre{stroke:#1565D8!important;opacity:.6!important}
+.tracecard .etapes{text-align:left;margin:0 auto 8px;max-width:300px}.tracecard .etapes li{font-size:16px}.etapes li.montre b{background:#1565D8}
+#tr.niv4 .g:not(.fait){opacity:0}
+.seule{display:flex;justify-content:center}.seule .motcard{flex-direction:column;gap:12px;width:auto;max-width:420px;background:#fff8ef;border:2px dashed var(--abricot);border-radius:6px 26px 6px 26px;padding:16px}
+.seule .motsvg,.seule .sonsvg{width:min(100%,320px)}
+.imprimer-fin{margin:18px auto;max-width:560px;background:var(--creme);border:2px dashed var(--abricot);border-radius:6px 22px 6px 22px;padding:14px 18px;text-align:center}.imprimer-fin h3{margin:0 0 4px}.imprimer-fin p{margin:0 0 10px;font-size:16px}.imprimer-fin .imprimer{margin-top:6px}
+.imprimer{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 .tracecard #tr{max-width:250px;border-style:solid;background:#fff}
 #tr .modele path{fill:#F6EBDD;stroke:#C9A27E;stroke-width:22;stroke-dasharray:60 40;stroke-linejoin:round}
 .tracecard .g{stroke-width:9;opacity:.55}.tracecard .g.fait{opacity:1;stroke:#1565D8}.tracecard .g.fait.vf{stroke:var(--fatha)}
@@ -488,12 +511,13 @@ function build(n){
  seed=n*7919+13;const I=info(n),p=me(),S=[];
  const intro=(titre,texte,voix,big)=>S.push({k:'intro',titre,texte,voix,big});
  if(I.t=='L'){const[a,b]=I.l,pool=learned(n),prev=learned(n-1);
-  const lec=i=>{if(VID[i])S.push({k:'video',i});if(MOT[i]||SON[i])S.push({k:'cartes',i})};
+  const lec=i=>{if(VID[i])S.push({k:'video',i});if(MOT[i]||SON[i])S.push({k:'ecoute',i});if(MODELE[i]&&STROKES[i])S.push({k:'tracer',i})};
   lec(a);
-  intro(`Séance ${n} : ${I.fr}`,`Aujourd'hui, tu rencontres deux lettres : <b>${LT[a].nom}</b> et <b>${LT[b].nom}</b>. Avec la <b class="fa">fatha</b>, le petit trait rouge au-dessus, on ajoute le son « a ».`,`Séance ${n}. Aujourd'hui, tu vas apprendre deux lettres : ${LT[a].nom} et ${LT[b].nom}.`,syl(b)+' '+syl(a));
+  if(VID[a]){S.push({k:'fin'});return S}
+  if(!VID[a])intro(`Séance ${n} : ${I.fr}`,`Aujourd'hui, tu rencontres deux lettres : <b>${LT[a].nom}</b> et <b>${LT[b].nom}</b>. Avec la <b class="fa">fatha</b>, le petit trait rouge au-dessus, on ajoute le son « a ».`,`Séance ${n}. Aujourd'hui, tu vas apprendre deux lettres : ${LT[a].nom} et ${LT[b].nom}.`,syl(b)+' '+syl(a));
   if(prev.length){const sp=uniq([...(SES[n-2]&&Array.isArray(SES[n-2])&&typeof SES[n-2][0]=='number'?SES[n-2]:[]),...weak(prev,p).slice(0,3)]).slice(0,3);
    S.push({k:'quiz',titre:'Révision éclair',qs:sp.map(i=>Q.son(i,shuf(prev.filter(x=>x!=i)).slice(0,2)))})}
-  for(const i of[a,b]){if(i!=a)lec(i);S.push({k:'dec',i});if(!(MODELE[i]&&(MOT[i]||SON[i])))S.push({k:'trace',i});S.push({k:'grille',txt:syl(i)})}
+  for(const i of[a,b]){if(i!=a)lec(i);const ent=VID[i]&&(MOT[i]||SON[i]);if(!ent)S.push({k:'dec',i});if(!(MODELE[i]&&(MOT[i]||SON[i])))S.push({k:'trace',i});S.push({k:'grille',txt:syl(i)})}
   if(n==1)S.push({k:'mots1'});
   const oth=x=>shuf(pool.filter(y=>y!=x)).slice(0,2);
   const qs=n==1?[Q.son(1,[0]),Q.son(0,[1]),Q.cherche(1,[0,0]),Q.image(0,'lion','أَسَد','lion',[1]),Q.image(1,'maison','بَيْت','maison',[0]),Q.image(0,'lapin','أَرْنَب','lapin',[1]),Q.image(1,'canard','بَطَّة','canard',[0])]
@@ -569,17 +593,21 @@ function seance(){
  if(k=='video'){const V=VID[st.i];
   h=`${cons(V.titre,'Regarde la vidéo jusqu\'au bout, puis touche Suivant.')}
   <div class="video"><video controls playsinline preload="metadata" poster="${V.poster}" src="${V.src}"></video></div>`}
- if(k=='cartes'){const i=st.i,V=VID[i]||{},L=LT[i],M=MOT[i],N=SON[i];
-  h=`${cons('Touche les images','Touche le lapin pour entendre son nom. Puis touche la lettre pour voir le tracé et écouter le son.')}
+ if(k=='ecoute'){const i=st.i,L=LT[i],N=SON[i],M=MOT[i];
+  h=`${cons('Écoute','Touche le lapin pour écouter le mot. Puis touche la lettre pour écouter le son.')}
   <div class="cartes">
-  ${M?`<button class="motcard" data-mot="${i}" aria-label="Écouter le mot ${M.dit}, ${M.fr}"><span class="motsvg">${M.svg}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(M.ar)}</span><small>${M.fr}</small></span></button>`:''}
-  ${N&&STROKES[i]?`<button class="motcard soncard" data-son="${i}" aria-label="Voir le tracé de ${L.nom} et écouter le son ${N.dit}"><span class="sonsvg">${sonSvg(i)}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(N.ar)}</span><small>le son « ${N.dit} »</small></span></button>`:''}
-  ${STROKES[i]&&MODELE[i]?`<div class="motcard tracecard"><svg id="tr" viewBox="0 0 220 240" aria-label="Zone de tracé : trace ${col(N?N.ar:L.c)} avec ton doigt">${MODELE[i]}</svg>
-   <span class="motbulle"><small>Trace-le toi-même</small><span class="tbtn"><button class="btn alt" data-act="demo">${ico('i-oeil')} Montre-moi</button><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></span></span><p class="msg" id="msg" aria-live="polite"></p></div>`:''}
+  ${M?`<button class="motcard" data-mot="${i}" aria-label="Écoute le mot ${M.dit}"><span class="motsvg">${M.svg}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(M.ar)}</span><small>${ico('i-son')} Écoute le mot</small></span></button>`:''}
+  ${N&&STROKES[i]?`<button class="motcard soncard" data-son="${i}" aria-label="Écoute le son ${N.dit}"><span class="sonlettre ar" lang="ar">${col(N.ar)}</span><span class="motbulle"><small>${ico('i-son')} Écoute le son</small></span></button>`:''}
   </div>
-  <p class="note" style="text-align:center">Touche autant de fois que tu veux, et répète à voix haute${M?` : <b>${M.dit}</b>`:''}${N?`, <b>${N.dit}</b>`:''}.</p>
-  ${V.fiche||V.coloriage?`<div class="fiche-box"><div style="flex:1;min-width:200px"><h3 style="margin:0 0 4px">Mes fiches à imprimer</h3><p style="margin:0">La fiche d'écriture pour tracer ${L.nom}, et le coloriage.</p></div>
-  ${V.fiche?`<a class="btn" href="${V.fiche}" target="_blank" rel="noopener">Fiche d'écriture</a>`:''}${V.coloriage?`<a class="btn alt" href="${V.coloriage}" target="_blank" rel="noopener">Coloriage</a>`:''}</div>`:''}`}
+  <p class="note" style="text-align:center">Touche autant de fois que tu veux, et répète à voix haute${M?` : <b>${M.dit}</b>`:''}${N?`, <b>${N.dit}</b>`:''}.</p>`}
+ if(k=='tracer'){const i=st.i,L=LT[i],N=SON[i],r=st.rep||0,NB=5,lv=Math.min(r,4),ar=col(N?N.ar:L.c);
+  const reps=`<div class="reps" aria-label="${Math.min(r,NB)} tracés sur ${NB}">${Array.from({length:NB},(_,k)=>`<span class="${k<r?'ok':k==r?'cur':''}">${k<r?ico('i-etoile'):k+1}</span>`).join('')}</div>`;
+  const aide=['Regarde le modèle, puis trace par-dessus.','Trace en suivant le modèle.','Le modèle s\'efface : suis les pointillés.','Presque tout seul : le chemin est très léger.','Tout seul ! Pars du point rose.'][lv];
+  h=`${cons('Trace la lettre','Trace la lettre cinq fois avec ton doigt. Le modèle s\'efface petit à petit.')}
+  ${reps}
+  ${r<NB?`<div class="motcard tracecard"><svg id="tr" class="niv${lv}" viewBox="0 0 220 240" aria-label="Zone de tracé : trace ${L.nom} avec la fatha avec ton doigt">${MODELE[i]}</svg>
+   <div class="tracetxt"><h3>Tracé ${r+1} sur ${NB} : <span class="ar" lang="ar">${ar}</span></h3><p style="margin:0">${aide}</p><span class="tbtn"><button class="btn alt" data-act="demoall">${ico('i-oeil')} Montre-moi</button><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></span><p class="msg" id="msg" aria-live="polite"></p></div></div>`
+  :`<div class="motcard tracecard"><div class="tracetxt"><h3>Bravo ! Tu as tracé <span class="ar" lang="ar">${ar}</span> ${NB} fois.</h3><p>Tu peux passer à la suite, ou recommencer.</p><span class="tbtn"><button class="btn alt" data-act="retrace">${ico('i-redo')} Recommencer les ${NB} tracés</button></span></div></div>`}`}
  if(k=='dec'){const L=LT[st.i],f=forms(st.i);
   h=`${cons('Voici '+L.nom+' avec la fatha','Voici '+L.nom+'. Écoute son nom, puis le son qu\'il fait avec la fatha.')}
   <div class="duo"><div class="grande ar">${col(syl(st.i))}</div>
@@ -641,13 +669,14 @@ function seance(){
   <div class="stars">${[0,1,2].map(i=>`<svg><use href="#${i<n?'i-etoile':'i-etoile0'}"/></svg>`).join('')}</div>
   <p>${T?`Tu as ${Z.good} bonnes réponses sur ${Z.tot}. ${pass?'Le diplôme t\'attend à la séance 30 !':'Tu peux refaire la séance 28 pour réviser, puis retenter le test.'}`:Z.tot?`Tu as trouvé ${Z.good} réponses du premier coup sur ${Z.tot}.`:''}
   ${Z.n<30?` Prochaine étape : <b>séance ${Z.n+1}, ${info(Z.n+1).fr}</b>.`:''}</p>
+  ${Z.S.filter(s=>s.k=='video'&&VID[s.i]&&(VID[s.i].fiche||VID[s.i].coloriage)).map(s=>{const V=VID[s.i],L=LT[s.i];return `<div class="imprimer-fin"><h3>Pour le parent : les fiches de ${L.nom}</h3><p>Pour continuer loin de l'écran : la fiche d'écriture (tracer la lettre avec la fatha) et le coloriage.</p><div class="imprimer">${V.fiche?`<a class="btn" href="${V.fiche}" target="_blank" rel="noopener">Imprimer la fiche d'écriture</a>`:''}${V.coloriage?`<a class="btn" href="${V.coloriage}" target="_blank" rel="noopener">Imprimer le coloriage</a>`:''}</div></div>`}).join('')}
   <button class="btn" data-go="chemin">Retour à mon chemin ${ico('i-suiv')}</button></div>`;
   setTimeout(()=>say(Z.n==30?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
  $$('video').forEach(v=>{try{v.pause()}catch(e){}});
  $('#app').innerHTML=topS()+`<section class="card scene">${h}</section>`+navS(st);
  $$('canvas.pad').forEach(pad);
  if(k=='trace')STROKES[st.i]?trace(st.i):traceCov(syl(st.i));
- if(k=='cartes'&&$('#tr'))trace(st.i);
+ if(k=='tracer'&&$('#tr')){const r=st.rep||0;if(r==0)setTimeout(crayonDemo,500);trace(st.i,{demo:false,demoAll:false,done:()=>{st.rep=r+1;const m=$('#msg');if(m)m.textContent=st.rep>=5?'Bravo ! Cinq fois !':'Bravo ! Encore '+(5-st.rep)+' fois.';say(st.rep>=5?'Bravo ! Tu as tracé la lettre cinq fois !':['Bravo !','Super !','Très bien !'][r%3]);setTimeout(()=>{if(Z&&Z.S[Z.i]===st)seance()},1100)}})}
  if(k=='relie')fils();
  if(k=='quiz'){const q=st.qs[Z.q];if(q&&(q.t=='son'||q.t=='mot2'))setTimeout(()=>say(q.s,'ar'),400);if(q&&q.t=='mot')setTimeout(()=>say(q.w,'ar'),400)}
  window.scrollTo(0,0)}
@@ -667,18 +696,20 @@ function sonSvg(i){const ST=STROKES[i];
  return `<svg viewBox="0 0 220 240" aria-hidden="true"><path d="M14 222 H206" stroke="#F4A261" stroke-dasharray="6 6" stroke-width="1.5" fill="none" opacity=".6"/>
  ${ST.map(t=>`<path class="sg" d="${t[0]}"/>`).join('')}${ST.map((t,k)=>`<path class="sb${t[2]?' sf':''}" data-k="${k}" d="${t[0]}"/>`).join('')}
  <g class="crayon" opacity="0"><g transform="rotate(35)"><polygon points="0,0 -6,-14 6,-14" fill="#F6D7A7" stroke="#6B3E26" stroke-width="1.6" stroke-linejoin="round"/><polygon points="0,0 -2.2,-5 2.2,-5" fill="#6B3E26"/><rect x="-6" y="-58" width="12" height="44" rx="2" fill="#FFD166" stroke="#6B3E26" stroke-width="1.6"/><rect x="-6" y="-66" width="12" height="9" rx="3" fill="#F2A1B4" stroke="#6B3E26" stroke-width="1.6"/></g></g></svg>`}
-function sonTrace(b,i){const svg=b.querySelector('svg'),P=[...svg.querySelectorAll('.sb')],cr=svg.querySelector('.crayon'),M=SON[i];
- try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();
- const D=P.map(p=>p.getTotalLength()),T=P.map(p=>p.classList.contains('sf')?450:Math.max(500,D[P.indexOf(p)]*7));
+function crayonAnim(svg,fin){const P=[...svg.querySelectorAll('.sb')],cr=svg.querySelector('.crayon');
+ const D=P.map(p=>p.getTotalLength()),T=P.map((p,k)=>p.classList.contains('sf')?450:Math.max(500,D[k]*7));
  P.forEach((p,k)=>{p.style.strokeDasharray=D[k];p.style.strokeDashoffset=D[k]});
- const red=matchMedia('(prefers-reduced-motion: reduce)').matches;const id=(sonTrace.id||0)+1;sonTrace.id=id;
- const fin=()=>{P.forEach(p=>p.style.strokeDashoffset=0);cr.setAttribute('opacity',0);motA=new Audio(M.audio);motA.play().catch(()=>say(M.ar,'ar'));b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle')};
- if(red){fin();return}
- let k=0,t0=performance.now();cr.setAttribute('opacity',1);
- const step=now=>{if(sonTrace.id!==id)return;let u=(now-t0)/T[k];
-  if(u>=1){P[k].style.strokeDashoffset=0;k++;t0=now;if(k>=P.length){fin();return}u=0}
-  const e=u<.5?2*u*u:1-(-2*u+2)**2/2,p=P[k].getPointAtLength(D[k]*e);P[k].style.strokeDashoffset=D[k]*(1-e);cr.setAttribute('transform',`translate(${p.x} ${p.y})`);requestAnimationFrame(step)};
+ const id=(crayonAnim.id||0)+1;crayonAnim.id=id;let k=0,t0=performance.now();cr.setAttribute('opacity',1);
+ const step=now=>{if(crayonAnim.id!==id)return;let u=(now-t0)/T[k];
+  if(u>=1){P[k].style.strokeDashoffset=0;k++;t0=now;if(k>=P.length){cr.setAttribute('opacity',0);fin&&fin();return}u=0}
+  const e=u<.5?2*u*u:1-(-2*u+2)**2/2,q=P[k].getPointAtLength(D[k]*e);P[k].style.strokeDashoffset=D[k]*(1-e);cr.setAttribute('transform',`translate(${q.x} ${q.y})`);requestAnimationFrame(step)};
  requestAnimationFrame(step)}
+function crayonDemo(){const svg=$('#tr');if(!svg||!Z)return;const i=Z.S[Z.i].i;let g=svg.querySelector('.demo');if(g)g.remove();
+ g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','demo');
+ g.innerHTML=STROKES[i].map(t=>`<path class="sb${t[2]?' sf':''}" d="${t[0]}"/>`).join('')+sonSvg(i).match(/<g class="crayon"[\s\S]*?<\/g><\/g>/)[0];
+ svg.appendChild(g);crayonAnim(g,()=>setTimeout(()=>{g.style.transition='opacity .6s';g.style.opacity=0;setTimeout(()=>g.remove(),700)},700))}
+function sonTrace(b,i){const M=SON[i];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();
+ motA=new Audio(M.audio);motA.play().catch(()=>say(M.ar,'ar'));b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle')}
 let motA=null;
 function motDit(b,M){try{speechSynthesis.cancel()}catch(e){}
  b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle');
@@ -694,7 +725,7 @@ function rep(b){const st=Z.S[Z.i],q=st.qs[Z.q],i=+b.dataset.rep;
 
 /* ---------- tracé fléché (séance 1) ---------- */
 let T=null;
-function trace(li){
+function trace(li,o={}){
  const svg=$('#tr'),NS='http://www.w3.org/2000/svg',L=LT[li],ST=STROKES[li];
  const mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
  mk('path',{d:'M14 200 H206',stroke:'#F4A261','stroke-dasharray':'6 6','stroke-width':1.5,fill:'none',opacity:.6});
@@ -716,13 +747,15 @@ function trace(li){
   while(T.idx<s.pts.length&&d(p,s.pts[T.idx])<R)T.idx++});
  const end=()=>{if(!T.drawing)return;T.drawing=false;const s=S[T.cur];T.ink.remove();
   if(T.idx>=s.pts.length){T.cur++;upd();
+   if(T.cur>=S.length&&o.done){o.done();return}
    if(T.cur>=S.length){msg('Bravo ! Tu as tracé '+L.nom+' avec la fatha.');say('Bravo ! Tu as bien tracé '+L.nom+'.');$('#next').focus()}
-   else{msg('Super ! Maintenant, le numéro '+(T.cur+1)+'.');setTimeout(demo,500)}}
+   else{msg('Super ! Maintenant, le numéro '+(T.cur+1)+'.');if(o.demo!==false)setTimeout(demo,500)}}
   else msg('Presque ! Suis bien le chemin gris jusqu\'au bout.')};
- svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);setTimeout(demo,600)}
-function demo(){if(!T||T.cur>=T.S.length)return;const s=T.S[T.cur],t0=performance.now(),dur=Math.max(500,s.len*9);T.dot.setAttribute('opacity',1);
+ svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);if(o.demoAll)setTimeout(()=>demo(true),600);else if(o.demo!==false)setTimeout(demo,600)}
+function demo(all,j){if(!T)return;j=j==null?T.cur:j;if(j>=T.S.length)return;const s=T.S[j],t0=performance.now(),dur=Math.max(500,s.len*9),id=demo.id=(all?(demo.id||0)+(j==T.cur?1:0):demo.id);T.dot.setAttribute('opacity',1);
+ if(all){T.S.forEach((x,i)=>x.p.classList.toggle('montre',i==j));$$('.etapes li').forEach((li,i)=>li.classList.toggle('montre',i==j))}
  const f=t=>{const k=Math.min(1,(t-t0)/dur),q=s.p.getPointAtLength(s.len*k);T.dot.setAttribute('cx',q.x);T.dot.setAttribute('cy',q.y);
-  if(k<1)requestAnimationFrame(f);else setTimeout(()=>T.dot.setAttribute('opacity',0),300)};requestAnimationFrame(f)}
+  if(k<1)requestAnimationFrame(f);else if(all&&j+1<T.S.length)setTimeout(()=>demo(true,j+1),350);else setTimeout(()=>{T.dot.setAttribute('opacity',0);T.S.forEach(x=>x.p.classList.remove('montre'));$$('.etapes li').forEach(li=>li.classList.remove('montre'))},300)};requestAnimationFrame(f)}
 
 /* ---------- tracé libre sur la lettre (toutes les lettres) ---------- */
 function traceCov(txt){
@@ -867,6 +900,8 @@ document.addEventListener('click',e=>{
  if(a=='next'){Z.i=Math.min(Z.S.length-1,Z.i+1);Z.q=0;Z.first=true;seance()}
  if(a=='prev'){Z.i=Math.max(0,Z.i-1);Z.q=0;seance()}
  if(a=='demo')demo();
+ if(a=='demoall')crayonDemo();
+ if(a=='retrace'){st.rep=0;seance();return}
  if(a=='reset'&&T&&T.upd){T.cur=0;T.upd();$('#msg').textContent='';demo()}
  if(a=='tcreset'&&T&&T.reset)T.reset();
  if(a=='efface'){const c=$('#grille');if(c&&c._clear)c._clear()}
