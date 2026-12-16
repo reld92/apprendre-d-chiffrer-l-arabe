@@ -78,6 +78,12 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 #tr.niv2 .modele,#tr.niv3 .modele,#tr.niv4 .modele{display:none}
 #tr.niv2 .g:not(.fait){stroke-dasharray:1 16;stroke-width:7;opacity:1}
 #tr.niv3 .g:not(.fait){opacity:.18}
+.sonlettre{display:flex;align-items:center;justify-content:center;width:min(100%,250px);aspect-ratio:1;background:#fff;border:3px solid #EBD7BE;border-radius:28px;font-size:clamp(110px,20vw,170px);line-height:1}
+.soncard.parle .sonlettre{animation:hop .5s}
+.tracecard.seul{justify-content:center}.trzone{display:flex;flex-direction:column;align-items:center;gap:10px}
+.btn.rond{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.btn.rond .ico{width:26px;height:26px;margin:0}
+#tr .demo .sb{fill:none;stroke:#1565D8;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}#tr .demo .sb.sf{stroke:#C0392B}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #tr .g.montre{stroke:#1565D8!important;opacity:.6!important}
 .tracecard .etapes{text-align:left;margin:0 auto 8px;max-width:300px}.tracecard .etapes li{font-size:16px}.etapes li.montre b{background:#1565D8}
 #tr.niv4 .g:not(.fait){opacity:0}
@@ -591,7 +597,7 @@ function seance(){
   h=`${cons('Écoute','Touche le lapin pour écouter le mot. Puis touche la lettre pour écouter le son.')}
   <div class="cartes">
   ${M?`<button class="motcard" data-mot="${i}" aria-label="Écoute le mot ${M.dit}"><span class="motsvg">${M.svg}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(M.ar)}</span><small>${ico('i-son')} Écoute le mot</small></span></button>`:''}
-  ${N&&STROKES[i]?`<button class="motcard soncard" data-son="${i}" aria-label="Écoute le son ${N.dit}"><span class="sonsvg">${sonSvg(i)}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(N.ar)}</span><small>${ico('i-son')} Écoute le son</small></span></button>`:''}
+  ${N&&STROKES[i]?`<button class="motcard soncard" data-son="${i}" aria-label="Écoute le son ${N.dit}"><span class="sonlettre ar" lang="ar">${col(N.ar)}</span><span class="motbulle"><small>${ico('i-son')} Écoute le son</small></span></button>`:''}
   </div>
   <p class="note" style="text-align:center">Touche autant de fois que tu veux, et répète à voix haute${M?` : <b>${M.dit}</b>`:''}${N?`, <b>${N.dit}</b>`:''}.</p>`}
  if(k=='tracer'){const i=st.i,L=LT[i],N=SON[i],r=st.rep||0,NB=5,lv=Math.min(r,4),ar=col(N?N.ar:L.c);
@@ -600,7 +606,7 @@ function seance(){
   h=`${cons('Trace la lettre','Trace la lettre cinq fois avec ton doigt. Le modèle s\'efface petit à petit.')}
   ${reps}
   ${r<NB?`<div class="motcard tracecard"><svg id="tr" class="niv${lv}" viewBox="0 0 220 240" aria-label="Zone de tracé : trace ${L.nom} avec la fatha avec ton doigt">${MODELE[i]}</svg>
-   <div class="tracetxt"><h3>Tracé ${r+1} sur ${NB} : <span class="ar" lang="ar">${ar}</span></h3><p style="margin:0 0 8px">${aide}</p><ol class="etapes">${STROKES[i].map((t,k)=>`<li id="et${k}"><b>${k+1}</b>${['Le trait du alif, de haut en bas','La hamza','La fatha'][k]||t[1]}</li>`).join('')}</ol><span class="tbtn"><button class="btn alt" data-act="demoall">${ico('i-oeil')} Montre-moi</button><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></span><p class="msg" id="msg" aria-live="polite"></p></div></div>`
+   <div class="tracetxt"><h3>Tracé ${r+1} sur ${NB} : <span class="ar" lang="ar">${ar}</span></h3><p style="margin:0">${aide}</p><span class="tbtn"><button class="btn alt" data-act="demoall">${ico('i-oeil')} Montre-moi</button><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></span><p class="msg" id="msg" aria-live="polite"></p></div></div>`
   :`<div class="motcard tracecard"><div class="tracetxt"><h3>Bravo ! Tu as tracé <span class="ar" lang="ar">${ar}</span> ${NB} fois.</h3><p>Tu peux passer à la suite, ou recommencer.</p><span class="tbtn"><button class="btn alt" data-act="retrace">${ico('i-redo')} Recommencer les ${NB} tracés</button></span></div></div>`}`}
  if(k=='dec'){const L=LT[st.i],f=forms(st.i);
   h=`${cons('Voici '+L.nom+' avec la fatha','Voici '+L.nom+'. Écoute son nom, puis le son qu\'il fait avec la fatha.')}
@@ -670,7 +676,7 @@ function seance(){
  $('#app').innerHTML=topS()+`<section class="card scene">${h}</section>`+navS(st);
  $$('canvas.pad').forEach(pad);
  if(k=='trace')STROKES[st.i]?trace(st.i):traceCov(syl(st.i));
- if(k=='tracer'&&$('#tr')){const r=st.rep||0;trace(st.i,{demo:false,demoAll:r==0,done:()=>{st.rep=r+1;const m=$('#msg');if(m)m.textContent=st.rep>=5?'Bravo ! Cinq fois !':'Bravo ! Encore '+(5-st.rep)+' fois.';say(st.rep>=5?'Bravo ! Tu as tracé la lettre cinq fois !':['Bravo !','Super !','Très bien !'][r%3]);setTimeout(()=>{if(Z&&Z.S[Z.i]===st)seance()},1100)}})}
+ if(k=='tracer'&&$('#tr')){const r=st.rep||0;if(r==0)setTimeout(crayonDemo,500);trace(st.i,{demo:false,demoAll:false,done:()=>{st.rep=r+1;const m=$('#msg');if(m)m.textContent=st.rep>=5?'Bravo ! Cinq fois !':'Bravo ! Encore '+(5-st.rep)+' fois.';say(st.rep>=5?'Bravo ! Tu as tracé la lettre cinq fois !':['Bravo !','Super !','Très bien !'][r%3]);setTimeout(()=>{if(Z&&Z.S[Z.i]===st)seance()},1100)}})}
  if(k=='relie')fils();
  if(k=='quiz'){const q=st.qs[Z.q];if(q&&(q.t=='son'||q.t=='mot2'))setTimeout(()=>say(q.s,'ar'),400);if(q&&q.t=='mot')setTimeout(()=>say(q.w,'ar'),400)}
  window.scrollTo(0,0)}
@@ -690,18 +696,20 @@ function sonSvg(i){const ST=STROKES[i];
  return `<svg viewBox="0 0 220 240" aria-hidden="true"><path d="M14 222 H206" stroke="#F4A261" stroke-dasharray="6 6" stroke-width="1.5" fill="none" opacity=".6"/>
  ${ST.map(t=>`<path class="sg" d="${t[0]}"/>`).join('')}${ST.map((t,k)=>`<path class="sb${t[2]?' sf':''}" data-k="${k}" d="${t[0]}"/>`).join('')}
  <g class="crayon" opacity="0"><g transform="rotate(35)"><polygon points="0,0 -6,-14 6,-14" fill="#F6D7A7" stroke="#6B3E26" stroke-width="1.6" stroke-linejoin="round"/><polygon points="0,0 -2.2,-5 2.2,-5" fill="#6B3E26"/><rect x="-6" y="-58" width="12" height="44" rx="2" fill="#FFD166" stroke="#6B3E26" stroke-width="1.6"/><rect x="-6" y="-66" width="12" height="9" rx="3" fill="#F2A1B4" stroke="#6B3E26" stroke-width="1.6"/></g></g></svg>`}
-function sonTrace(b,i){const svg=b.querySelector('svg'),P=[...svg.querySelectorAll('.sb')],cr=svg.querySelector('.crayon'),M=SON[i];
- try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();
- const D=P.map(p=>p.getTotalLength()),T=P.map(p=>p.classList.contains('sf')?450:Math.max(500,D[P.indexOf(p)]*7));
+function crayonAnim(svg,fin){const P=[...svg.querySelectorAll('.sb')],cr=svg.querySelector('.crayon');
+ const D=P.map(p=>p.getTotalLength()),T=P.map((p,k)=>p.classList.contains('sf')?450:Math.max(500,D[k]*7));
  P.forEach((p,k)=>{p.style.strokeDasharray=D[k];p.style.strokeDashoffset=D[k]});
- const red=matchMedia('(prefers-reduced-motion: reduce)').matches;const id=(sonTrace.id||0)+1;sonTrace.id=id;
- const fin=()=>{P.forEach(p=>p.style.strokeDashoffset=0);cr.setAttribute('opacity',0);motA=new Audio(M.audio);motA.play().catch(()=>say(M.ar,'ar'));b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle')};
- if(red){fin();return}
- let k=0,t0=performance.now();cr.setAttribute('opacity',1);
- const step=now=>{if(sonTrace.id!==id)return;let u=(now-t0)/T[k];
-  if(u>=1){P[k].style.strokeDashoffset=0;k++;t0=now;if(k>=P.length){fin();return}u=0}
-  const e=u<.5?2*u*u:1-(-2*u+2)**2/2,p=P[k].getPointAtLength(D[k]*e);P[k].style.strokeDashoffset=D[k]*(1-e);cr.setAttribute('transform',`translate(${p.x} ${p.y})`);requestAnimationFrame(step)};
+ const id=(crayonAnim.id||0)+1;crayonAnim.id=id;let k=0,t0=performance.now();cr.setAttribute('opacity',1);
+ const step=now=>{if(crayonAnim.id!==id)return;let u=(now-t0)/T[k];
+  if(u>=1){P[k].style.strokeDashoffset=0;k++;t0=now;if(k>=P.length){cr.setAttribute('opacity',0);fin&&fin();return}u=0}
+  const e=u<.5?2*u*u:1-(-2*u+2)**2/2,q=P[k].getPointAtLength(D[k]*e);P[k].style.strokeDashoffset=D[k]*(1-e);cr.setAttribute('transform',`translate(${q.x} ${q.y})`);requestAnimationFrame(step)};
  requestAnimationFrame(step)}
+function crayonDemo(){const svg=$('#tr');if(!svg||!Z)return;const i=Z.S[Z.i].i;let g=svg.querySelector('.demo');if(g)g.remove();
+ g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','demo');
+ g.innerHTML=STROKES[i].map(t=>`<path class="sb${t[2]?' sf':''}" d="${t[0]}"/>`).join('')+sonSvg(i).match(/<g class="crayon"[\s\S]*?<\/g><\/g>/)[0];
+ svg.appendChild(g);crayonAnim(g,()=>setTimeout(()=>{g.style.transition='opacity .6s';g.style.opacity=0;setTimeout(()=>g.remove(),700)},700))}
+function sonTrace(b,i){const M=SON[i];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();
+ motA=new Audio(M.audio);motA.play().catch(()=>say(M.ar,'ar'));b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle')}
 let motA=null;
 function motDit(b,M){try{speechSynthesis.cancel()}catch(e){}
  b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle');
@@ -892,7 +900,7 @@ document.addEventListener('click',e=>{
  if(a=='next'){Z.i=Math.min(Z.S.length-1,Z.i+1);Z.q=0;Z.first=true;seance()}
  if(a=='prev'){Z.i=Math.max(0,Z.i-1);Z.q=0;seance()}
  if(a=='demo')demo();
- if(a=='demoall')demo(true);
+ if(a=='demoall')crayonDemo();
  if(a=='retrace'){st.rep=0;seance();return}
  if(a=='reset'&&T&&T.upd){T.cur=0;T.upd();$('#msg').textContent='';demo()}
  if(a=='tcreset'&&T&&T.reset)T.reset();
