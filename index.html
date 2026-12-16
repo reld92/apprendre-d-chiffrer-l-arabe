@@ -62,12 +62,16 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .sonsvg .sb{fill:none;stroke:#1565D8;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
 .sonsvg .sb.sf{stroke:#C0392B}
 .soncard.parle .motar{animation:hop .5s}
-.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
-.cartes .motcard{flex-direction:column;gap:10px;background:#fff8ef;border:2px dashed var(--abricot);border-radius:6px 26px 6px 26px;padding:14px}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:start}
+.cartes .motcard,.tracecard{flex-direction:column;gap:10px;background:#fff8ef;border:2px dashed var(--abricot);border-radius:6px 26px 6px 26px;padding:14px}
 .cartes .motsvg,.cartes .sonsvg{width:min(100%,250px)}
 .cartes .motbulle{min-width:0;padding:2px 24px 8px}
 .cartes .motar{font-size:clamp(64px,10vw,96px)}
-.tracecard{cursor:default}
+.tracecard{cursor:default;flex-direction:row!important;flex-wrap:wrap;justify-content:center;margin-top:16px;gap:20px!important}
+.tracetxt{flex:1;min-width:220px;max-width:380px;text-align:center}.tracetxt h3{margin:0 0 6px;font-size:22px}.tracetxt h3 .ar{font-size:1.6em;line-height:0}
+.motbulle small .ico{width:20px;height:20px;vertical-align:-4px}
+.imprimer a{text-decoration:none}
+.imprimer{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 .tracecard #tr{max-width:250px;border-style:solid;background:#fff}
 #tr .modele path{fill:#F6EBDD;stroke:#C9A27E;stroke-width:22;stroke-dasharray:60 40;stroke-linejoin:round}
 .tracecard .g{stroke-width:9;opacity:.55}.tracecard .g.fait{opacity:1;stroke:#1565D8}.tracecard .g.fait.vf{stroke:var(--fatha)}
@@ -570,16 +574,14 @@ function seance(){
   h=`${cons(V.titre,'Regarde la vidéo jusqu\'au bout, puis touche Suivant.')}
   <div class="video"><video controls playsinline preload="metadata" poster="${V.poster}" src="${V.src}"></video></div>`}
  if(k=='cartes'){const i=st.i,V=VID[i]||{},L=LT[i],M=MOT[i],N=SON[i];
-  h=`${cons('Touche les images','Touche le lapin pour entendre son nom. Puis touche la lettre pour voir le tracé et écouter le son.')}
+  h=`${cons('Entraîne-toi','Entraîne-toi. Touche le lapin pour écouter le mot, puis la lettre pour écouter le son. Ensuite, trace la lettre avec ton doigt.')}
   <div class="cartes">
-  ${M?`<button class="motcard" data-mot="${i}" aria-label="Écouter le mot ${M.dit}, ${M.fr}"><span class="motsvg">${M.svg}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(M.ar)}</span><small>${M.fr}</small></span></button>`:''}
-  ${N&&STROKES[i]?`<button class="motcard soncard" data-son="${i}" aria-label="Voir le tracé de ${L.nom} et écouter le son ${N.dit}"><span class="sonsvg">${sonSvg(i)}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(N.ar)}</span><small>le son « ${N.dit} »</small></span></button>`:''}
-  ${STROKES[i]&&MODELE[i]?`<div class="motcard tracecard"><svg id="tr" viewBox="0 0 220 240" aria-label="Zone de tracé : trace ${col(N?N.ar:L.c)} avec ton doigt">${MODELE[i]}</svg>
-   <span class="motbulle"><small>Trace-le toi-même</small><span class="tbtn"><button class="btn alt" data-act="demo">${ico('i-oeil')} Montre-moi</button><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></span></span><p class="msg" id="msg" aria-live="polite"></p></div>`:''}
+  ${M?`<button class="motcard" data-mot="${i}" aria-label="Écoute le mot ${M.dit}"><span class="motsvg">${M.svg}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(M.ar)}</span><small>${ico('i-son')} Écoute le mot</small></span></button>`:''}
+  ${N&&STROKES[i]?`<button class="motcard soncard" data-son="${i}" aria-label="Écoute le son ${N.dit}"><span class="sonsvg">${sonSvg(i)}</span><span class="motbulle"><span class="ar motar" lang="ar">${col(N.ar)}</span><small>${ico('i-son')} Écoute le son</small></span></button>`:''}
   </div>
-  <p class="note" style="text-align:center">Touche autant de fois que tu veux, et répète à voix haute${M?` : <b>${M.dit}</b>`:''}${N?`, <b>${N.dit}</b>`:''}.</p>
-  ${V.fiche||V.coloriage?`<div class="fiche-box"><div style="flex:1;min-width:200px"><h3 style="margin:0 0 4px">Mes fiches à imprimer</h3><p style="margin:0">La fiche d'écriture pour tracer ${L.nom}, et le coloriage.</p></div>
-  ${V.fiche?`<a class="btn" href="${V.fiche}" target="_blank" rel="noopener">Fiche d'écriture</a>`:''}${V.coloriage?`<a class="btn alt" href="${V.coloriage}" target="_blank" rel="noopener">Coloriage</a>`:''}</div>`:''}`}
+  ${STROKES[i]&&MODELE[i]?`<div class="motcard tracecard"><svg id="tr" viewBox="0 0 220 240" aria-label="Zone de tracé : trace ${L.nom} avec la fatha avec ton doigt">${MODELE[i]}</svg>
+   <div class="tracetxt"><h3>Trace <span class="ar" lang="ar">${col(N?N.ar:L.c)}</span> avec ton doigt</h3><p style="margin:0">Commence au point rose numéro 1 et suis le chemin.</p><span class="tbtn"><button class="btn alt" data-act="demo">${ico('i-oeil')} Montre-moi</button><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></span><p class="msg" id="msg" aria-live="polite"></p></div></div>`:''}
+  ${V.fiche||V.coloriage?`<div class="imprimer">${V.fiche?`<a class="btn" href="${V.fiche}" target="_blank" rel="noopener">Imprimer la fiche d'écriture</a>`:''}${V.coloriage?`<a class="btn" href="${V.coloriage}" target="_blank" rel="noopener">Imprimer le coloriage</a>`:''}</div>`:''}`}
  if(k=='dec'){const L=LT[st.i],f=forms(st.i);
   h=`${cons('Voici '+L.nom+' avec la fatha','Voici '+L.nom+'. Écoute son nom, puis le son qu\'il fait avec la fatha.')}
   <div class="duo"><div class="grande ar">${col(syl(st.i))}</div>
