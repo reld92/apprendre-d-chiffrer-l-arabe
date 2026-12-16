@@ -494,10 +494,10 @@ function build(n){
  if(I.t=='L'){const[a,b]=I.l,pool=learned(n),prev=learned(n-1);
   const lec=i=>{if(VID[i])S.push({k:'video',i});if(MOT[i]||SON[i])S.push({k:'cartes',i})};
   lec(a);
-  intro(`Séance ${n} : ${I.fr}`,`Aujourd'hui, tu rencontres deux lettres : <b>${LT[a].nom}</b> et <b>${LT[b].nom}</b>. Avec la <b class="fa">fatha</b>, le petit trait rouge au-dessus, on ajoute le son « a ».`,`Séance ${n}. Aujourd'hui, tu vas apprendre deux lettres : ${LT[a].nom} et ${LT[b].nom}.`,syl(b)+' '+syl(a));
+  if(!VID[a])intro(`Séance ${n} : ${I.fr}`,`Aujourd'hui, tu rencontres deux lettres : <b>${LT[a].nom}</b> et <b>${LT[b].nom}</b>. Avec la <b class="fa">fatha</b>, le petit trait rouge au-dessus, on ajoute le son « a ».`,`Séance ${n}. Aujourd'hui, tu vas apprendre deux lettres : ${LT[a].nom} et ${LT[b].nom}.`,syl(b)+' '+syl(a));
   if(prev.length){const sp=uniq([...(SES[n-2]&&Array.isArray(SES[n-2])&&typeof SES[n-2][0]=='number'?SES[n-2]:[]),...weak(prev,p).slice(0,3)]).slice(0,3);
    S.push({k:'quiz',titre:'Révision éclair',qs:sp.map(i=>Q.son(i,shuf(prev.filter(x=>x!=i)).slice(0,2)))})}
-  for(const i of[a,b]){if(i!=a)lec(i);S.push({k:'dec',i});if(!(MODELE[i]&&(MOT[i]||SON[i])))S.push({k:'trace',i});S.push({k:'grille',txt:syl(i)})}
+  for(const i of[a,b]){if(i!=a)lec(i);const ent=VID[i]&&(MOT[i]||SON[i]);if(!ent)S.push({k:'dec',i});if(!(MODELE[i]&&(MOT[i]||SON[i])))S.push({k:'trace',i});S.push({k:'grille',txt:syl(i)})}
   if(n==1)S.push({k:'mots1'});
   const oth=x=>shuf(pool.filter(y=>y!=x)).slice(0,2);
   const qs=n==1?[Q.son(1,[0]),Q.son(0,[1]),Q.cherche(1,[0,0]),Q.image(0,'lion','أَسَد','lion',[1]),Q.image(1,'maison','بَيْت','maison',[0]),Q.image(0,'lapin','أَرْنَب','lapin',[1]),Q.image(1,'canard','بَطَّة','canard',[0])]
