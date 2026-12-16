@@ -37,7 +37,7 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .hero p{font-size:19px;max-width:30em;margin:14px 0 20px}
 .hero h1{color:var(--choco)}
 .hero-ill{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:380px;width:100%;justify-self:center;padding-bottom:24px}
-.hero-ill button{padding:0;border:3px solid var(--choco);border-radius:6px 22px 6px 22px;overflow:hidden;background:none;line-height:0}
+.hero-ill>span{display:block;padding:0;border:3px solid var(--choco);border-radius:6px 22px 6px 22px;overflow:hidden;background:none;line-height:0}
 .hero-ill svg{width:100%;height:auto;display:block}
 .ill svg{width:100%;height:auto;display:block;border-radius:6px 22px 6px 22px;border:3px solid var(--choco)}
 .video video{width:100%;max-height:70vh;display:block;border-radius:6px 22px 6px 22px;background:#000}
@@ -457,7 +457,7 @@ function accueil(){
    <h1>Je lis l'arabe en ${NS} séances</h1>
    <p>Dix minutes par jour, à ton rythme. On écoute, on trace avec le doigt, on joue, et à la fin tu sais lire tout seul les mots avec les petites voyelles.</p>
    <ul class="chiffres"><li><b>28</b>lettres</li><li><b>3</b>petites voyelles</li><li><b>10 min</b>par séance</li></ul>
-  </div><div class="hero-ill">${[0,1,2,3].map(i=>`<button data-say="ar" data-t="${ILLMOT[i][0]}" aria-label="Écouter : ${ILLMOT[i][1]}">${ILL[i]}</button>`).join('')}</div></div></section>
+  </div><div class="hero-ill">${[0,1,2,3].map(i=>`<span role="img" aria-label="${ILLMOT[i][1]}">${ILL[i]}</span>`).join('')}</div></div></section>
  <section class="wrap" style="padding:28px 16px 10px"><div class="card qui">
   <h2>${db.p.length?'Qui apprend aujourd\'hui ?':'Bienvenue !'}</h2>
   ${db.p.length?'':'<p>Pour commencer, un adulte crée le profil de l\'enfant. Cela prend 30 secondes.</p>'}
@@ -465,7 +465,7 @@ function accueil(){
    ${db.p.length<3?`<button class="profil plus" data-go="nouveau"><span class="av big" style="background:var(--vanille)"><b style="font-size:46px;color:var(--corail)">+</b></span><b>${db.p.length?'Ajouter un enfant':'Créer le profil'}</b><small>3 profils au plus</small></button>`:''}</div>
  </div></section>
  <section class="wrap" style="padding:10px 16px 30px"><div class="infos">
-  <div><h3>Pour les parents</h3><p>Une séance débloque la suivante. Votre enfant gagne des étoiles, révise les lettres oubliées et reçoit un diplôme au bout des ${NS} séances.</p><button class="btn alt" data-go="parent">Espace parent</button></div>
+  <div><h3>Pour les adultes</h3><p>Une séance débloque la suivante. Votre enfant gagne des étoiles, révise les lettres oubliées et reçoit un diplôme au bout des ${NS} séances.</p><button class="btn alt" data-go="parent">Espace adulte</button></div>
   <div><h3>Sur papier aussi</h3><p>La fiche du alif accompagne la vidéo de la leçon. Les fiches A4 de la séance 1 reprennent aussi la grille et les exercices.</p><button class="btn alt" data-go="fiches">Fiches à imprimer</button></div>
  </div></section>
  <footer>Prototype : les sons viennent de la voix de l'appareil ; la version finale utilisera des enregistrements d'une vraie voix. Les progrès sont gardés dans ce navigateur.</footer>`}
@@ -500,7 +500,7 @@ function chemin(){
   ${rows.map((h,r)=>`<div class="ligne ${r%2?'l':'r'}${r==rows.length-1?' der':''}">${h}</div>`).join('')}
   <div class="phases"><span><i class="p0"></i>Les 28 lettres avec la fatha</span><span><i class="p1"></i>La damma</span><span><i class="p2"></i>La kasra</span><span><i class="p3"></i>Les mots et la fête</span><span><i class="pr"></i>Révision</span></div>
  </div></div></section>
- <footer><button class="lien" data-go="parent">Espace parent</button> · <button class="lien" data-go="accueil">Changer d'élève</button></footer>`;
+ <footer><button class="lien" data-go="parent">Espace adulte</button> · <button class="lien" data-go="accueil">Changer d'élève</button></footer>`;
  if(db.flash){toast(db.flash);db.flash=null}}
 
 /* ---------- construction des séances ---------- */
@@ -685,7 +685,7 @@ function seance(){
   <div class="stars">${[0,1,2].map(i=>`<svg><use href="#${i<n?'i-etoile':'i-etoile0'}"/></svg>`).join('')}</div>
   <p>${T?`Tu as ${Z.good} bonnes réponses sur ${Z.tot}. ${pass?`Le diplôme t'attend à la séance ${NS} !`:`Tu peux refaire la séance ${NRG} pour réviser, puis retenter le test.`}`:Z.tot?`Tu as trouvé ${Z.good} réponses du premier coup sur ${Z.tot}.`:''}
   ${Z.n<NS?` Prochaine étape : <b>séance ${Z.n+1}, ${info(Z.n+1).fr}</b>.`:''}</p>
-  ${Z.S.filter(s=>s.k=='video'&&VID[s.i]&&(VID[s.i].fiche||VID[s.i].coloriage)).map(s=>{const V=VID[s.i],L=LT[s.i];return `<div class="imprimer-fin"><h3>Pour le parent : les fiches à imprimer</h3><p>Pour continuer loin de l'écran : la fiche d'écriture (tracer la lettre avec la fatha) et le coloriage.</p><div class="imprimer">${V.fiche?`<a class="btn" href="${V.fiche}" target="_blank" rel="noopener">Imprimer la fiche d'écriture</a>`:''}${V.coloriage?`<a class="btn" href="${V.coloriage}" target="_blank" rel="noopener">Imprimer le coloriage</a>`:''}</div></div>`}).join('')}
+  ${Z.S.filter(s=>s.k=='video'&&VID[s.i]&&(VID[s.i].fiche||VID[s.i].coloriage)).map(s=>{const V=VID[s.i],L=LT[s.i];return `<div class="imprimer-fin"><h3>Pour l'adulte : les fiches à imprimer</h3><p>Pour continuer loin de l'écran : la fiche d'écriture (tracer la lettre avec la fatha) et le coloriage.</p><div class="imprimer">${V.fiche?`<a class="btn" href="${V.fiche}" target="_blank" rel="noopener">Imprimer la fiche d'écriture</a>`:''}${V.coloriage?`<a class="btn" href="${V.coloriage}" target="_blank" rel="noopener">Imprimer le coloriage</a>`:''}</div></div>`}).join('')}
   <button class="btn" data-go="chemin">Retour à mon chemin ${ico('i-suiv')}</button></div>`;
   setTimeout(()=>say(Z.n==NS?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
  $$('video').forEach(v=>{try{v.pause()}catch(e){}});
@@ -839,9 +839,9 @@ function diplome(){const p=me();if(!p){go('accueil');return}
 let gate=null;
 function parent(ok){
  if(!ok){const a=2+Math.floor(Math.random()*7),b=3+Math.floor(Math.random()*6);gate=a+b;
-  $('#app').innerHTML=`${barre('Espace parent','accueil')}<section class="wrap" style="padding:24px 16px"><form class="card form-prof" id="gf"><h2>Réservé aux adultes</h2><label for="g">Combien font ${a} + ${b} ?</label><input id="g" inputmode="numeric" autocomplete="off"><button class="btn" type="submit">Entrer</button><p class="msg" id="msg"></p></form></section>`;
+  $('#app').innerHTML=`${barre('Espace adulte','accueil')}<section class="wrap" style="padding:24px 16px"><form class="card form-prof" id="gf"><h2>Réservé aux adultes</h2><label for="g">Combien font ${a} + ${b} ?</label><input id="g" inputmode="numeric" autocomplete="off"><button class="btn" type="submit">Entrer</button><p class="msg" id="msg"></p></form></section>`;
   $('#gf').addEventListener('submit',e=>{e.preventDefault();if(+$('#g').value==gate)parent(true);else $('#msg').textContent='Ce n\'est pas la bonne réponse.'});return}
- $('#app').innerHTML=`${barre('Espace parent','accueil')}<section class="wrap" style="padding:20px 16px 40px">
+ $('#app').innerHTML=`${barre('Espace adulte','accueil')}<section class="wrap" style="padding:20px 16px 40px">
  ${db.p.length?'':'<p>Aucun profil pour l\'instant. Créez-en un depuis l\'accueil.</p>'}
  ${db.p.map(p=>{const nd=Object.keys(p.done).length,seen=new Set(learned(Math.max(0,...Object.keys(p.done).map(Number))));
   return `<div class="card pcard"><div style="display:flex;align-items:center;gap:14px">${avatar(p.av,'av big')}<div style="flex:1"><h2>${esc(p.nom)}</h2><span>${p.age} ans · ${nd} séance${nd>1?'s':''} sur ${NS} · ${stars(p)} étoiles</span></div></div>
