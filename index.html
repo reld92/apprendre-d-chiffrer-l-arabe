@@ -514,7 +514,7 @@ function chemin(){
   <div><p style="margin:0 0 4px">${Object.keys(p.done).length>=NS?'Tu as fini tout le chemin, bravo !':'Ta séance du jour'}</p><h2>Séance ${nx}</h2></div>
   <button class="btn" data-s="${nx}">${p.done[nx]?'Rejouer':'Jouer'} ${ico('i-suiv')}</button></div></section>
  <section class="parcours" style="padding-top:12px"><div class="wrap"><div class="card">
-  <h2>Mon chemin</h2><p class="sens">On avance de droite à gauche, comme quand on lit l'arabe.</p>
+  <h2>Mon chemin</h2><p class="sens">On commence par la droite, comme en arabe.</p>
   ${rows.map((h,r)=>{const m=Math.min(5,NS-r*5),v=5-m;return `<div class="ligne ${r%2?'l':'r'}${r==rows.length-1?' der':''}"${v?` style="--vide:${v}"`:''}>${h}${'<span class="pierre vide" aria-hidden="true"></span>'.repeat(v)}</div>`}).join('')}
   <div class="phases"><span><i class="p0"></i>Les 28 lettres avec la fatha</span><span><i class="p1"></i>La damma</span><span><i class="p2"></i>La kasra</span><span><i class="p3"></i>Les mots et la fête</span><span><i class="pr"></i>Révision</span></div>
  </div></div></section>
