@@ -354,7 +354,11 @@ const NJ='اأإآدذرزوؤة',bleu1=s=>{const m=s.match(/^.[\u064B-\u0652]*/
 const col=s=>s.replace(/[َُِ]/g,m=>`<span class="${m==F?'fa':m==D?'da':'ka'}">${m}</span>`);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ico=(n,c='ico')=>`<svg class="${c}" aria-hidden="true"><use href="#${n}"/></svg>`;
-const spk=(lang,t,sm)=>`<button class="spk${sm?' sm':''}" data-say="${lang}" data-t="${t}" aria-label="Écouter">${ico('i-son')}</button>`;
+const spk=(lang,t,sm,au)=>`<button class="spk${sm?' sm':''}" data-say="${lang}" data-t="${t}"${au?` data-audio="${au}"`:''} aria-label="Écouter">${ico('i-son')}</button>`;
+/* consignes lues par Randa (une par type d'écran) */
+const CONS={ecoute:'media/consigne-ecoute-repete.mp3',tracer:'media/consigne-trace-lettre.mp3',complete:'media/consigne-complete-mots.mp3',quelmot:'media/consigne-quel-mot.mp3',fin:'media/consigne-bravo.mp3'};
+let consA=null;
+function joueCons(au,ensuite){try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();const a=new Audio(au);consA=a;if(ensuite)a.onended=()=>{if(consA===a)ensuite()};a.play().catch(()=>{if(ensuite)ensuite()})}
 
 /* ---------- voix ---------- */
 let voix=[];
@@ -363,6 +367,7 @@ loadV();try{speechSynthesis.onvoiceschanged=()=>{loadV();checkAr()}}catch(e){}
 function checkAr(){if(voix.length&&!voix.some(v=>/^ar/i.test(v.lang)))$('#avis').classList.add('on')}
 setTimeout(checkAr,1500);
 function say(t,lang='fr'){
+ try{if(consA)consA.pause()}catch(e){}
  try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);
   u.lang=lang=='ar'?'ar-SA':'fr-FR';const v=voix.find(v=>v.lang.toLowerCase().startsWith(lang));if(v)u.voice=v;
   u.rate=lang=='ar'?.7:.95;u.pitch=1.1;s.speak(u)}catch(e){}
@@ -618,7 +623,7 @@ function topS(){return `<div class="top"><button class="home" data-go="chemin" a
  <div class="dots" aria-label="Étape ${Z.i+1} sur ${Z.S.length}">${Z.S.map((_,i)=>`<i class="${i<Z.i?'ok':i==Z.i?'cur':''}"></i>`).join('')}</div>
  <div class="etoiles">${ico('i-etoile')}<span>${Z.good}</span></div></div>`}
 function navS(st){const last=Z.i==Z.S.length-1;return `<div class="nav">${Z.i?`<button class="btn alt" data-act="prev">${ico('i-prec')} Retour</button>`:'<span></span>'}${last?'':`<button class="btn" data-act="next" id="next">${st.k=='intro'?'On commence':'Suivant'} ${ico('i-suiv')}</button>`}</div>`}
-const cons=(t,txt)=>`<div class="consigne">${spk('fr',txt||t)}<h2>${t}</h2></div>`;
+const cons=(t,txt,au)=>`<div class="consigne">${spk('fr',txt||t,0,au)}<h2>${t}</h2></div>`;
 const decI=()=>{const d=Z.S.find(s=>s.k=='dec');return d&&ILL[d.i]?d.i:-1};
 const illFin=w=>decI()>=0?`<div class="ill" style="width:${w}px;max-width:100%;margin:0 auto">${ILL[decI()]}</div>`:`<svg viewBox="0 0 24 24" style="width:${Math.round(w*.6)}px;display:block;margin:0 auto"><use href="#i-etoile"/></svg>`;
 
@@ -630,7 +635,7 @@ function seance(){
   h=`${cons(V.titre,'Regarde la vidéo jusqu\'au bout, puis touche Suivant.')}
   <div class="video"><video controls playsinline preload="metadata" poster="${V.poster}" src="${V.src}"></video></div>`}
  if(k=='ecoute'){const i=st.i,L=LT[i],N=SON[i],M=MOT[i];
-  h=`${cons('Écoute et répète',M?'Touche le dessin pour écouter le mot. Puis touche la lettre pour écouter le son.':'Touche la lettre pour écouter le son.')}
+  h=`${cons('Écoute et répète',M?'Touche le dessin pour écouter le mot. Puis touche la lettre pour écouter le son.':'Touche la lettre pour écouter le son.',CONS.ecoute)}
   <div class="cartes">
   ${M?`<button class="motcard" data-mot="${i}" aria-label="Écoute le mot ${M.dit}"><span class="motsvg">${M.svg}</span><span class="motbulle"><span class="ar motar" lang="ar">${bleu1(M.ar)}<i class="base" aria-hidden="true"></i></span><small>${ico('i-son')} Écoute le mot</small></span></button>`:''}
   ${N&&STROKES[i]?`<button class="motcard soncard" data-son="${i}" aria-label="Écoute le son ${N.dit}"><span class="sonlettre ar" lang="ar">${N.ar}</span><span class="motbulle"><small>${ico('i-son')} Écoute le son</small></span></button>`:''}
@@ -644,14 +649,14 @@ function seance(){
    if(k==r)return `<div class="tcase cur"><span class="tnum">${k+1}</span><svg id="tr" class="niv${n}" viewBox="0 0 220 240" aria-label="Case ${k+1} : trace ${L.nom} avec la fatha avec ton doigt">${LG}${MODELE[i]}</svg></div>`;
    if(k<r)return `<div class="tcase ok"><span class="tnum">${ico('i-etoile')}</span><svg viewBox="0 0 220 240" aria-hidden="true">${LG}${gs(' fait')}</svg></div>`;
    return `<div class="tcase futur"><span class="tnum">${k+1}</span><svg class="niv${n}" viewBox="0 0 220 240" aria-hidden="true">${LG}${n<2?MODELE[i]:''}${n<4?gs(''):''}</svg></div>`};
-  h=`${cons('Trace la lettre','Trace la lettre cinq fois avec ton doigt, de la droite vers la gauche. Pose-la bien sur la ligne, comme le modèle. La première fois, regarde d\'abord le crayon.')}
+  h=`${cons('Trace la lettre','Trace la lettre cinq fois avec ton doigt, de la droite vers la gauche. Pose-la bien sur la ligne, comme le modèle. La première fois, regarde d\'abord le crayon.',CONS.tracer)}
   <div class="motcard tracecard"><div class="trow">${Array.from({length:NB},(_,k)=>boite(k)).join('')}</div>
   ${r<NB?`<div class="tracetxt"><h3>Tracé ${r+1} sur ${NB} : <span class="ar" lang="ar">${ar}</span></h3><p style="margin:0">${aide}</p><p class="surligne">Pose bien la lettre sur la ligne.</p><span class="tbtn"><button class="btn alt" data-act="demoall">${ico('i-oeil')} Montre-moi</button><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></span><p class="msg" id="msg" aria-live="polite"></p></div>`
   :`<div class="tracetxt"><h3>Bravo ! Tu as tracé <span class="ar" lang="ar">${ar}</span> ${NB} fois.</h3><p>Tu peux passer à la suite, ou recommencer.</p><span class="tbtn"><button class="btn alt" data-act="retrace">${ico('i-redo')} Recommencer les ${NB} tracés</button></span></div>`}</div>`}
  if(k=='quelmot'){const its=cmplItems(st.i).filter(x=>x.audio),NB=6;
   if(!st.seq){let q;do{q=shuf([...Array(NB)].map((_,k)=>k%its.length))}while(q.some((x,k)=>k>1&&x==q[k-1]&&x==q[k-2]));st.seq=q;st.q=0;st.ok=0}
   const fini=st.q>=NB,cible=st.seq[st.q];
-  h=`${cons('Quel mot entends-tu ?','Écoute bien le mot, puis touche le bon dessin.')}
+  h=`${cons('Quel mot entends-tu ?','Écoute bien le mot, puis touche le bon dessin.',CONS.quelmot)}
   <div class="reps" aria-label="${Math.min(st.q,NB)} sur ${NB}">${st.seq.map((_,k)=>`<span class="${k<st.q?'ok':k==st.q?'cur':''}">${k<st.q?ico('i-etoile'):k+1}</span>`).join('')}</div>
   ${fini?`<div class="motcard tracecard"><div class="tracetxt"><h3>Bravo ! Tu as reconnu tous les mots.</h3><span class="tbtn"><button class="btn alt" data-act="rejouerqm">${ico('i-redo')} Rejouer</button></span></div></div>`
   :`<div style="text-align:center;margin:6px 0 12px"><button class="spk" style="width:76px;height:76px" data-act="qmson" aria-label="Réécouter le mot">${ico('i-son')}</button></div>
@@ -661,7 +666,7 @@ function seance(){
   const mot=(it,k)=>{const reste=it.ar.slice(N.ar.length),cur=k==j,fait=k<j;
    const svg=`<svg${cur?' id="tr"':''} class="niv2${fait?' fini':''}" viewBox="-200 0 370 275" ${cur?`aria-label="Mot à compléter : trace ${L.nom} avec la fatha avec ton doigt"`:'aria-hidden="true"'}>${fait?'':'<rect class="case" x="84" y="8" width="60" height="232" rx="16"/>'}<line class="ligecr" x1="-190" x2="162" y1="221.5" y2="221.5"/><text class="reste" x="84" y="221.5" direction="rtl" lang="ar">${reste}</text>${MODELE[i]}${k>j?STROKES[i].map(t=>`<path class="g" d="${t[0]}"/>`).join(''):''}</svg>`;
    return `<div class="crow${k>j?' futur':''}${cur?' cur':''}"><span class="motsvg">${it.svg}</span><div class="trou">${svg}</div><span class="spkslot">${fait&&it.audio?`<button class="spk" data-motc="${k}" aria-label="Écoute le mot">${ico('i-son')}</button>`:''}</span></div>`};
-  h=`${cons('Complète les mots','Regarde les dessins. Il manque la première lettre de chaque mot. Trace-la avec ton doigt dans la case.')}
+  h=`${cons('Complète les mots','Regarde les dessins. Il manque la première lettre de chaque mot. Trace-la avec ton doigt dans la case.',CONS.complete)}
   <div class="motcard tracecard compl">${its.map(mot).join('')}
   <div class="tracetxt">${j>=its.length?`<h3>Bravo ! Tu as complété les mots.</h3><span class="tbtn"><button class="btn alt" data-act="recompl">${ico('i-redo')} Recommencer</button></span>`:`<p style="margin:0">Suis les pointillés, en partant du point rose.</p><span class="tbtn"><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></span>`}<p class="msg" id="msg" aria-live="polite"></p></div></div>`}
  if(k=='dec'){const L=LT[st.i],f=forms(st.i);
@@ -727,13 +732,16 @@ function seance(){
   ${Z.n<NS?` Prochaine étape : <b>Séance ${Z.n+1}</b>.`:''}</p>
   ${Z.S.filter(s=>s.k=='video'&&!s.v&&VID[s.i]&&(VID[s.i].fiche||VID[s.i].coloriage)).map(s=>{const V=VID[s.i],L=LT[s.i];return `<div class="imprimer-fin"><h3>Pour l'adulte : les fiches à imprimer</h3><p>Pour continuer loin de l'écran : la fiche d'écriture et le coloriage.</p><div class="imprimer">${V.fiche?`<a class="btn" href="${V.fiche}" target="_blank" rel="noopener">Imprimer la fiche d'écriture</a>`:''}${V.coloriage?`<a class="btn" href="${V.coloriage}" target="_blank" rel="noopener">Imprimer le coloriage</a>`:''}</div></div>`}).join('')}
   <button class="btn" data-go="chemin">Retour à mon chemin ${ico('i-suiv')}</button></div>`;
-  setTimeout(()=>say(Z.n==NS?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
+  const fiches=Z.S.some(s=>s.k=='video'&&!s.v&&VID[s.i]&&(VID[s.i].fiche||VID[s.i].coloriage));
+  if(fiches&&!T&&Z.n<NS){h=h.replace('<div class="fin">',`<div class="fin"><div style="text-align:right"><button class="spk" data-audio="${CONS.fin}" aria-label="Écouter">${ico('i-son')}</button></div>`);st.auto=CONS.fin}
+  else setTimeout(()=>say(Z.n==NS?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
  $$('video').forEach(v=>{try{v.pause()}catch(e){}});
  $('#app').innerHTML=topS()+`<section class="card scene">${h}</section>`+navS(st);
+ {const au=st.auto||($('.consigne [data-audio]')||{}).dataset?.audio;if(au&&!st.dit){st.dit=1;const qm=k=='quelmot';if(qm)st.qmApres=1;setTimeout(()=>{if(Z&&Z.S[Z.i]===st)joueCons(au,qm?()=>setTimeout(qmJoue,300):null)},350)}}
  $$('canvas.pad').forEach(pad);
  if(k=='trace')STROKES[st.i]?trace(st.i):traceCov(syl(st.i));
- if(k=='quelmot'&&st.seq&&st.q<st.seq.length)setTimeout(qmJoue,450);
- if(k=='complete'&&$('#tr'))trace(st.i,{demo:false,demoAll:false,done:()=>{const its=(CMPL[st.i]||[{m:st.i}]).map(x=>x.m!=null?MOT[x.m]:x),M=its[st.j||0];st.j=(st.j||0)+1;setTimeout(()=>{if(Z&&Z.S[Z.i]===st)seance()},700);try{if(M.audio){if(motA)motA.pause();motA=new Audio(M.audio);motA.play().catch(()=>{})}else say(['Bravo !','Super !'][st.j%2])}catch(e){}}});
+ if(k=='quelmot'&&st.seq&&st.q<st.seq.length){if(st.qmApres)st.qmApres=0;else setTimeout(qmJoue,450)}
+ if(k=='complete'&&$('#tr'))trace(st.i,{demo:false,demoAll:false,done:()=>{const its=(CMPL[st.i]||[{m:st.i}]).map(x=>x.m!=null?MOT[x.m]:x),M=its[st.j||0];st.j=(st.j||0)+1;setTimeout(()=>{if(Z&&Z.S[Z.i]===st)seance()},700);try{if(M.audio){if(motA)motA.pause();if(consA)consA.pause();motA=new Audio(M.audio);motA.play().catch(()=>{})}else say(['Bravo !','Super !'][st.j%2])}catch(e){}}});
  if(k=='tracer'){const c=$('.tcase.cur')||$('.tcase:last-child');if(c)c.scrollIntoView({block:'nearest',inline:'center'})}
  if(k=='tracer'&&$('#tr')){const r=st.rep||0;if(r==0)setTimeout(crayonDemo,500);trace(st.i,{demo:false,demoAll:false,done:()=>{st.rep=r+1;const m=$('#msg');if(m)m.textContent=st.rep>=5?'Bravo ! Cinq fois !':'Bravo ! Encore '+(5-st.rep)+' fois.';say(st.rep>=5?'Bravo ! Tu as tracé la lettre cinq fois !':['Bravo !','Super !','Très bien !'][r%3]);setTimeout(()=>{if(Z&&Z.S[Z.i]===st)seance()},1100)}})}
  if(k=='relie')fils();
@@ -767,13 +775,13 @@ function crayonDemo(){const svg=$('#tr');if(!svg||!Z||Z.S[Z.i].k!='tracer')retur
  g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','demo');
  g.innerHTML=STROKES[i].map(t=>`<path class="sb${t[2]?' sf':''}" d="${t[0]}"/>`).join('')+sonSvg(i).match(/<g class="crayon"[\s\S]*?<\/g><\/g>/)[0];
  svg.appendChild(g);crayonAnim(g,()=>setTimeout(()=>{g.style.transition='opacity .6s';g.style.opacity=0;setTimeout(()=>g.remove(),700)},700))}
-function sonTrace(b,i){const M=SON[i];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();
+function sonTrace(b,i){const M=SON[i];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();
  motA=new Audio(M.audio);motA.play().catch(()=>say(M.ar,'ar'));b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle')}
 let motA=null;
-function qmJoue(){const st=Z&&Z.S[Z.i];if(!st||st.k!='quelmot'||!st.seq||st.q>=st.seq.length)return;const it=cmplItems(st.i).filter(x=>x.audio)[st.seq[st.q]];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();motA=new Audio(it.audio);motA.play().catch(()=>{})}
+function qmJoue(){const st=Z&&Z.S[Z.i];if(!st||st.k!='quelmot'||!st.seq||st.q>=st.seq.length)return;const it=cmplItems(st.i).filter(x=>x.audio)[st.seq[st.q]];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();motA=new Audio(it.audio);motA.play().catch(()=>{})}
 function motDit(b,M){try{speechSynthesis.cancel()}catch(e){}
  b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle');
- if(motA)motA.pause();motA=new Audio(M.audio);motA.play().catch(()=>say(M.ar,'ar'));
+ if(motA)motA.pause();if(consA)consA.pause();motA=new Audio(M.audio);motA.play().catch(()=>say(M.ar,'ar'));
  clearTimeout(motDit.t);motDit.t=setTimeout(()=>b.classList.remove('parle'),1600)}
 function rep(b){const st=Z.S[Z.i],q=st.qs[Z.q],i=+b.dataset.rep;
  if(st.test){Z.tot++;if(i==q.ok)Z.good++;track(q.L,i==q.ok);b.classList.add('choisi');$$('[data-rep]').forEach(x=>x.disabled=true);setTimeout(()=>{Z.q++;seance()},600);return}
@@ -913,6 +921,7 @@ function route(){const h=location.hash.slice(1);
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
  if(d.go){go(d.go);return}
+ if(d.audio){joueCons(d.audio);return}
  if(d.say){say(d.t,d.say);return}
  if(d.prof){db.cur=d.prof;save();go('chemin');return}
  if(d.av!=null){nv.av=+d.av;$$('.avc').forEach(x=>x.classList.toggle('sel',x==b));return}
