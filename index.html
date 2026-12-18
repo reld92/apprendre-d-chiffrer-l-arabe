@@ -648,7 +648,7 @@ function seance(){
  if(k=='lisl'){const L=LIRE[st.i];
   if(!st.seq){let s;do{s=[];for(let n=0;n<6;n++)s.push(L[n%L.length]);for(let n=s.length-1;n>0;n--){const m=Math.floor(Math.random()*(n+1));[s[n],s[m]]=[s[m],s[n]]}}while(s.some((x,n)=>n>1&&x==s[n-1]&&x==s[n-2]));st.seq=s}
   const c=st.cur||0,row=(a,b)=>`<div class="lrow">${a==0?'<span class="ldep" aria-hidden="true">←</span>':''}${st.seq.slice(a,b).map((x,n)=>`<div class="lcell${a+n==c?' cur':''}${a+n<c?' lu':''}"><button class="ar lbtn" lang="ar" data-lisok="${a+n}" aria-label="${a+n==c?'J\'ai lu cette lettre':'Lettre'}">${SON[x].ar}</button><button class="spk" data-lire="${a+n}" aria-label="Écoute">${ico('i-son')}</button></div>`).join('')}</div>`;
-  h=`${cons('Lis les lettres une par une, en commençant par la droite.',0,CONS.lisl)}
+  h=`${cons('Lis les sons un par un, en commençant par la droite.',0,CONS.lisl)}
   <div class="lire" dir="ltr">${row(0,6)}</div>
   <p class="note" style="text-align:center">${c>=6?'Bravo, tu as tout lu !':'Lis la lettre entourée, puis touche-la pour passer à la suivante. Si tu as besoin d\'aide, appuie sur l\'écouteur.'}</p>
   <button class="btn alt lreset" data-lisreset="1">↻ Recommencer</button>`}
