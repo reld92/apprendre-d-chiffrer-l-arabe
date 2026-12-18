@@ -51,6 +51,15 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .motbulle{position:relative;display:flex;flex-direction:column;align-items:center;background:#fff;border:4px solid var(--abricot);border-radius:28px;padding:6px 34px 12px;min-width:200px}
 .motbulle small{font-size:20px;font-weight:800;color:var(--brun2)}
 .l1{color:#1565D8}
+.lire{display:grid;gap:26px;margin:44px auto 10px;max-width:860px}
+.lrow{display:flex;flex-direction:row-reverse;justify-content:space-between;gap:8px;border-bottom:4px solid #E8A07A;padding:0 6px 6px;position:relative}
+.lcell{display:flex;flex-direction:column;align-items:center;gap:2px}
+.lcell .ar{font-size:clamp(54px,10vw,92px);line-height:1.15;color:var(--choco);background:none;border:4px solid transparent;border-radius:22px;padding:0 10px;cursor:pointer;font-family:inherit}
+.lcell.cur .ar{border-color:#F4A261;background:#FFF3E2}
+.lcell.lu .ar{opacity:.4}
+.lcell.parle .ar{animation:hop .5s}
+.lcell .spk{width:40px;height:40px;box-shadow:0 2px 0 #5ba6c6}.lcell .spk svg{width:20px;height:20px}
+.ldep{position:absolute;right:-6px;top:-30px;font-size:26px;color:#C8553D;font-weight:800}
 .motar{position:relative}.base{display:inline-block;width:0;height:0}.base::after{content:"";position:absolute;left:-12px;right:-12px;border-top:4px solid #E8A07A;border-radius:2px;pointer-events:none}
 .ligecr{stroke:#E8A07A;stroke-width:3;stroke-linecap:round}
 .motar{font-size:clamp(80px,15vw,130px);line-height:1.25}
@@ -431,6 +440,7 @@ const MOT={0:{ar:'أَرْنَب',fr:'le lapin',audio:'media/arnab.mp3',dit:'arn
 const MODELE={0:"<g class=\"modele\" transform=\"translate(90.9 221.5) scale(0.1075 -0.1075)\"><path d=\"M111 926 238 1093Q233 936 240.0 762.0Q247 588 245.0 416.0Q243 244 211 94Q203 56 180.5 29.0Q158 2 126 -5Q130 171 126.5 296.0Q123 421 118.0 519.5Q113 618 110.0 713.0Q107 808 111 926Z\"/><path d=\"M93 1303Q69 1316 59.5 1334.5Q50 1353 50 1376Q50 1485 83.5 1539.0Q117 1593 172 1593Q233 1593 270 1534L257 1509Q246 1512 229 1512Q178 1512 129.0 1491.0Q80 1470 72 1434L76 1457Q80 1424 104.5 1409.0Q129 1394 167 1394Q197 1394 237 1403Z\"/><path d=\"M349 1416 285 1311Q231 1311 165.0 1299.5Q99 1288 29 1225L-6 1250Q62 1320 143.5 1368.0Q225 1416 349 1416Z\"/><path class=\"mf\" d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(20 640)\"/></g>",1:"<g class=\"modele\" transform=\"translate(32 181) scale(0.13 -0.13)\"><path d=\"M168 525Q146 485 135.0 447.5Q124 410 124 381Q124 329 181.5 298.0Q239 267 337.5 253.5Q436 240 557 240Q650 240 759.5 250.0Q869 260 964.0 282.5Q1059 305 1109 342L1100 325Q1100 372 1056.5 405.5Q1013 439 961 463L1055 709Q1107 661 1135.5 594.0Q1164 527 1164 426Q1164 375 1154.5 305.0Q1145 235 1128 193Q1102 126 1007.0 79.5Q912 33 776.5 9.0Q641 -15 493 -15Q361 -15 259.0 14.5Q157 44 98.5 107.5Q40 171 40 275Q40 342 76.5 417.5Q113 493 154 532Z\"/><path d=\"M604 -135Q674 -182 719 -250L604 -364Q559 -299 490 -250Z\"/><path class=\"mf\" d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(470 -350)\"/></g>"};
 MOT[1]={ar:'بَقَرَة',fr:'la vache',audio:'media/baqara.mp3',dit:'baqara',svg:ILL[1].replace(/role="img"[^>]*?>/,'aria-hidden="true">')};
 const cmplItems=i=>(CMPL[i]||(MOT[i]?[{m:i}]:[])).map(x=>x.m!=null?MOT[x.m]:x);
+const LIRE={1:[0,1]}; // lecture : indices de SON mélangés (leçon 2 : أَ et بَ)
 const SON={0:{ar:'أَ',dit:'a',audio:'media/alif-a.mp3?v=2'},1:{ar:'بَ',dit:'ba',audio:'media/ba-ba.mp3'}};
 const illImg=(i,cls='ill')=>ILL[i]?`<div class="${cls}">${ILL[i]}</div>`:'';
 const illOf=n=>{const s=info(n).ar||'';for(const ch of s){const i=LT.findIndex(l=>l.c==ch);if(ILL[i])return i}return -1};
@@ -550,7 +560,7 @@ function build(n){
  seed=n*7919+13;const I=info(n),p=me(),S=[];
  const intro=(titre,texte,voix,big)=>S.push({k:'intro',titre,texte,voix,big});
  if(I.t=='L'){const ls=I.l,a=ls[0],pool=learned(n),prev=learned(n-1),deux=ls.length>1;
-  const lec=i=>{if(VID[i])S.push({k:'video',i});if(MOT[i]||SON[i])S.push({k:'ecoute',i});if(MODELE[i]&&STROKES[i])S.push({k:'tracer',i});if(VID2[i])S.push({k:'video',i,v:2});if(CMPL[i]&&MOT[i]&&SON[i]&&MODELE[i]&&STROKES[i]&&MOT[i].ar.startsWith(SON[i].ar))S.push({k:'complete',i});if(cmplItems(i).filter(x=>x.audio).length>=2)S.push({k:'quelmot',i})};
+  const lec=i=>{if(VID[i])S.push({k:'video',i});if(MOT[i]||SON[i])S.push({k:'ecoute',i});if(MODELE[i]&&STROKES[i])S.push({k:'tracer',i});if(VID2[i])S.push({k:'video',i,v:2});if(LIRE[i]&&LIRE[i].every(x=>SON[x]))S.push({k:'lisl',i});if(CMPL[i]&&MOT[i]&&SON[i]&&MODELE[i]&&STROKES[i]&&MOT[i].ar.startsWith(SON[i].ar))S.push({k:'complete',i});if(cmplItems(i).filter(x=>x.audio).length>=2)S.push({k:'quelmot',i})};
   if(VID[a])lec(a);
   if(VID[a]&&!deux){S.push({k:'fin'});return S}
   intro(`Séance ${n}`,deux?`Aujourd'hui, tu rencontres deux lettres : <b class="ar" lang="ar" style="font-size:1.4em;line-height:0;unicode-bidi:isolate">${syl(ls[0])}</b> et <b class="ar" lang="ar" style="font-size:1.4em;line-height:0;unicode-bidi:isolate">${syl(ls[1])}</b>. Le petit trait au-dessus, la <b>fatha</b>, donne le son « a ».`:`Aujourd'hui, tu rencontres une nouvelle lettre : <b class="ar" lang="ar" style="font-size:1.4em;line-height:0;unicode-bidi:isolate">${syl(a)}</b>. Le petit trait au-dessus, la <b>fatha</b>, donne le son « a ».`,deux?`Séance ${n}. Aujourd'hui, tu vas apprendre deux lettres : ${LT[ls[0]].nom} et ${LT[ls[1]].nom}.`:`Séance ${n}. Aujourd'hui, tu vas apprendre une nouvelle lettre : ${LT[a].nom}.`,ls.map(i=>syl(i)).reverse().join(' '));
@@ -634,6 +644,12 @@ function seance(){
  if(k=='video'){const V=st.v==2?VID2[st.i]:VID[st.i];
   h=`${cons(V.titre,'Regarde la vidéo jusqu\'au bout, puis touche Suivant.')}
   <div class="video"><video controls playsinline preload="metadata" poster="${V.poster}" src="${V.src}"></video></div>`}
+ if(k=='lisl'){const L=LIRE[st.i];
+  if(!st.seq){let s;do{s=[];for(let n=0;n<6;n++)s.push(L[n%L.length]);for(let n=s.length-1;n>0;n--){const m=Math.floor(Math.random()*(n+1));[s[n],s[m]]=[s[m],s[n]]}}while(s.some((x,n)=>n>1&&x==s[n-1]&&x==s[n-2]));st.seq=s}
+  const c=st.cur||0,row=(a,b)=>`<div class="lrow">${a==0?'<span class="ldep" aria-hidden="true">←</span>':''}${st.seq.slice(a,b).map((x,n)=>`<div class="lcell${a+n==c?' cur':''}${a+n<c?' lu':''}"><button class="ar lbtn" lang="ar" data-lisok="${a+n}" aria-label="${a+n==c?'J\'ai lu cette lettre':'Lettre'}">${SON[x].ar}</button><button class="spk" data-lire="${a+n}" aria-label="Écoute">${ico('i-son')}</button></div>`).join('')}</div>`;
+  h=`<div class="consigne"><h2>Lis les lettres une par une, en commençant par la droite.</h2></div>
+  <div class="lire" dir="ltr">${row(0,6)}</div>
+  <p class="note" style="text-align:center">${c>=6?'Bravo, tu as tout lu !':'Lis la lettre entourée, puis touche-la pour passer à la suivante. Si tu as besoin d\'aide, appuie sur l\'écouteur.'}</p>`}
  if(k=='ecoute'){const i=st.i,L=LT[i],N=SON[i],M=MOT[i];
   h=`${cons('Écoute et répète',M?'Touche le dessin pour écouter le mot. Puis touche la lettre pour écouter le son.':'Touche la lettre pour écouter le son.',CONS.ecoute)}
   <div class="cartes">
@@ -935,6 +951,8 @@ document.addEventListener('click',e=>{
   else{b.classList.remove('non');void b.offsetWidth;b.classList.add('non');$('#msg').textContent='Pas tout à fait. Écoute encore !';setTimeout(qmJoue,500)}return}
  if(d.motc!=null){const st=Z.S[Z.i],it=(CMPL[st.i]||[{m:st.i}])[+d.motc];motDit(b,it.m!=null?MOT[it.m]:it);return}
  if(d.son!=null){sonTrace(b,+d.son);return}
+ if(d.lisok!=null){const st=Z.S[Z.i];if(+d.lisok==(st.cur||0)){st.cur=(st.cur||0)+1;seance()}return}
+ if(d.lire!=null){const st=Z.S[Z.i],N=SON[st.seq[+d.lire]];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();motA=new Audio(N.audio);motA.play().catch(()=>{});const c=b.closest('.lcell');c.classList.remove('parle');void c.offsetWidth;c.classList.add('parle');return}
  if(d.rep!=null){rep(b);return}
  if(d.ra!=null){const i=+d.ra;if(st.ok.includes(i))return;st.sel=i;say(st.a[i],'ar');$$('[data-ra]').forEach(x=>x.classList.toggle('sel',x==b));$('#msg').textContent='Maintenant, touche le même mot à gauche.';return}
  if(d.rb!=null){const w=st.b[+d.rb],i=st.a.indexOf(w);if(st.ok.includes(i))return;
