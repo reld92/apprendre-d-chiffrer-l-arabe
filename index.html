@@ -51,6 +51,8 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .motbulle{position:relative;display:flex;flex-direction:column;align-items:center;background:#fff;border:4px solid var(--abricot);border-radius:28px;padding:6px 34px 12px;min-width:200px}
 .motbulle small{font-size:20px;font-weight:800;color:var(--brun2)}
 .l1{color:#1565D8}
+.motar{position:relative}.base{display:inline-block;width:0;height:0}.base::after{content:"";position:absolute;left:-12px;right:-12px;border-top:4px solid #E8A07A;border-radius:2px;pointer-events:none}
+.ligecr{stroke:#E8A07A;stroke-width:3;stroke-linecap:round}
 .motar{font-size:clamp(80px,15vw,130px);line-height:1.25}
 .motcard.parle .motar{animation:ecrire 1s ease-out}
 @keyframes lapinsaute{30%{transform:translateY(-6%)}60%{transform:translateY(0)}75%{transform:translateY(-2%)}}
@@ -108,6 +110,7 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .tracecard.compl{flex-direction:column!important;flex-wrap:nowrap;align-items:stretch}.crow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}.crow .motsvg{width:clamp(130px,24vw,210px);flex:none}.crow .trou{flex:1 1 220px;max-width:340px}.spkslot{width:60px;flex:none;display:flex;justify-content:center}.crow.futur{opacity:.55}.crow.futur .modele{display:none}.crow.futur .g{stroke-dasharray:1 16;stroke-width:7}.crow.cur .motsvg{box-shadow:0 0 0 4px var(--soleil)}
 #tr.fini .modele path,.fini .modele path{fill:var(--choco)!important;stroke:none!important}.trou svg{display:block;width:100%;height:auto}.trou svg>path:not(.g){display:none}
 .trou .case{fill:#fff;stroke:#E8A07A;stroke-width:2.5;stroke-dasharray:3 7;stroke-linecap:round}.trou text.reste{font-family:Lateef,'Traditional Arabic',serif;font-size:230px;fill:var(--choco)}
+.surligne{margin:4px 0 0;font-weight:700;color:var(--brun2)}
 .compl .tracetxt{flex-basis:100%;max-width:none}
 .trou #tr{max-width:none;margin:0;border:0;background:none}
 .choixmots{display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:16px;justify-content:center}
@@ -412,7 +415,7 @@ const ILL={"0": "<svg viewBox=\"0 0 240 200\" role=\"img\" aria-label=\"Un lapin
 const ILLMOT={0:['أَرْنَب','le lapin'],1:['بَقَرَة','la vache'],2:['تَمْر','les dattes'],3:['ثَعْلَب','le renard']};
 /* vidéos des leçons (une par lettre) et fiche à imprimer qui va avec */
 const VID2={0:{src:'media/lecon-1-alif-2.mp4',poster:'media/lecon-1-alif-2.jpg',titre:'Leçon 1 (suite)'}};
-const VID={0:{src:'media/lecon-1-alif.mp4?v=5',poster:'media/lecon-1-alif.jpg?v=5',fiche:'media/fiche-alif.pdf?v=2',coloriage:'media/fiche-alif-coloriage.pdf?v=2',titre:`Leçon 1 : <span class="ar" lang="ar" style="font-size:1.5em;line-height:0">${col('أَ')}</span>`},
+const VID={0:{src:'media/lecon-1-alif.mp4?v=6',poster:'media/lecon-1-alif.jpg?v=6',fiche:'media/fiche-alif.pdf?v=3',coloriage:'media/fiche-alif-coloriage.pdf?v=2',titre:`Leçon 1 : <span class="ar" lang="ar" style="font-size:1.5em;line-height:0">${col('أَ')}</span>`},
  1:{src:'media/lecon-2-ba.mp4?v=2',poster:'media/lecon-2-ba.jpg',fiche:'media/fiche-ba.pdf',coloriage:'media/fiche-ba-coloriage.pdf',titre:`Leçon 2 : <span class="ar" lang="ar" style="font-size:1.5em;line-height:0">${col('بَ')}</span>`}};
 /* mot illustré cliquable après la vidéo : l'élève touche le lapin et entend la voix de Randa */
 const LION="<svg viewBox=\"0 0 240 200\" aria-hidden=\"true\"><rect width=\"240\" height=\"200\" fill=\"#FBEBCF\"/>\n<ellipse cx=\"122\" cy=\"186\" rx=\"92\" ry=\"7\" fill=\"#EADCC6\"/>\n<g stroke=\"#6B3E26\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M164 156 q34 -4 38 -38\" fill=\"none\" stroke-width=\"5\"/>\n<path d=\"M198 120 q4 -14 14 -12 q2 10 -8 16 q-6 2 -6 -4z\" fill=\"#C4652A\"/>\n<ellipse cx=\"124\" cy=\"150\" rx=\"46\" ry=\"32\" fill=\"#F2C27B\"/>\n<ellipse cx=\"100\" cy=\"182\" rx=\"15\" ry=\"6\" fill=\"#F2C27B\"/><ellipse cx=\"140\" cy=\"182\" rx=\"15\" ry=\"6\" fill=\"#F2C27B\"/>\n<path d=\"M148.0 78.0 Q162.4 92.2 143.2 98.8 Q150.0 117.9 129.9 115.5 Q127.8 135.7 110.7 124.8 Q100.0 142.0 89.3 124.8 Q72.2 135.7 70.1 115.5 Q50.0 117.9 56.8 98.8 Q37.6 92.2 52.0 78.0 Q37.6 63.8 56.8 57.2 Q50.0 38.1 70.1 40.5 Q72.2 20.3 89.3 31.2 Q100.0 14.0 110.7 31.2 Q127.8 20.3 129.9 40.5 Q150.0 38.1 143.2 57.2 Q162.4 63.8 148.0 78.0Z\" fill=\"#D9822B\"/>\n<circle cx=\"70\" cy=\"50\" r=\"10\" fill=\"#F2C27B\"/><circle cx=\"130\" cy=\"50\" r=\"10\" fill=\"#F2C27B\"/>\n<circle cx=\"100\" cy=\"78\" r=\"34\" fill=\"#F2C27B\"/>\n<ellipse cx=\"100\" cy=\"94\" rx=\"15\" ry=\"11\" fill=\"#FFF3DC\"/>\n</g>\n<circle cx=\"70\" cy=\"50\" r=\"4.5\" fill=\"#E8A57A\"/><circle cx=\"130\" cy=\"50\" r=\"4.5\" fill=\"#E8A57A\"/>\n<circle cx=\"88\" cy=\"74\" r=\"3.6\" fill=\"#6B3E26\"/><circle cx=\"112\" cy=\"74\" r=\"3.6\" fill=\"#6B3E26\"/>\n<circle cx=\"89\" cy=\"73\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"113\" cy=\"73\" r=\"1.2\" fill=\"#fff\"/>\n<path d=\"M95 87 h10 l-5 5z\" fill=\"#6B3E26\" stroke=\"#6B3E26\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<path d=\"M100 92 v4 M100 96 q-5 4 -9 0 M100 96 q5 4 9 0\" stroke=\"#6B3E26\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/>\n<circle cx=\"78\" cy=\"88\" r=\"5\" fill=\"#F4A07A\" opacity=\".6\"/><circle cx=\"122\" cy=\"88\" r=\"5\" fill=\"#F4A07A\" opacity=\".6\"/>\n</svg>\n";
@@ -629,20 +632,21 @@ function seance(){
  if(k=='ecoute'){const i=st.i,L=LT[i],N=SON[i],M=MOT[i];
   h=`${cons('Écoute et répète',M?'Touche le dessin pour écouter le mot. Puis touche la lettre pour écouter le son.':'Touche la lettre pour écouter le son.')}
   <div class="cartes">
-  ${M?`<button class="motcard" data-mot="${i}" aria-label="Écoute le mot ${M.dit}"><span class="motsvg">${M.svg}</span><span class="motbulle"><span class="ar motar" lang="ar">${bleu1(M.ar)}</span><small>${ico('i-son')} Écoute le mot</small></span></button>`:''}
+  ${M?`<button class="motcard" data-mot="${i}" aria-label="Écoute le mot ${M.dit}"><span class="motsvg">${M.svg}</span><span class="motbulle"><span class="ar motar" lang="ar">${bleu1(M.ar)}<i class="base" aria-hidden="true"></i></span><small>${ico('i-son')} Écoute le mot</small></span></button>`:''}
   ${N&&STROKES[i]?`<button class="motcard soncard" data-son="${i}" aria-label="Écoute le son ${N.dit}"><span class="sonlettre ar" lang="ar">${N.ar}</span><span class="motbulle"><small>${ico('i-son')} Écoute le son</small></span></button>`:''}
   </div>
   <p class="note" style="text-align:center">Touche autant de fois que tu veux et répète à voix haute.</p>`}
  if(k=='tracer'){const i=st.i,L=LT[i],N=SON[i],r=st.rep||0,NB=5,lv=Math.min(r,4),ar=N?N.ar:L.c;
   const aide=['Regarde le crayon, puis trace par-dessus.','Trace en suivant le modèle.','Le modèle s\'efface : suis les pointillés.','Presque tout seul : le chemin est très léger.','Tout seul ! Pars du point rose.'][lv];
   const gs=(c)=>STROKES[i].map(t=>`<path class="g${c}${c&&t[2]?' vf':''}" d="${t[0]}"/>`).join('');
+  const LG=`<line class="ligecr" x1="12" x2="208" y1="${baseY(i)}" y2="${baseY(i)}"/>`;
   const boite=k=>{const n=Math.min(k,4);
-   if(k==r)return `<div class="tcase cur"><span class="tnum">${k+1}</span><svg id="tr" class="niv${n}" viewBox="0 0 220 240" aria-label="Case ${k+1} : trace ${L.nom} avec la fatha avec ton doigt">${MODELE[i]}</svg></div>`;
-   if(k<r)return `<div class="tcase ok"><span class="tnum">${ico('i-etoile')}</span><svg viewBox="0 0 220 240" aria-hidden="true">${gs(' fait')}</svg></div>`;
-   return `<div class="tcase futur"><span class="tnum">${k+1}</span><svg class="niv${n}" viewBox="0 0 220 240" aria-hidden="true">${n<2?MODELE[i]:''}${n<4?gs(''):''}</svg></div>`};
-  h=`${cons('Trace la lettre','Trace la lettre cinq fois avec ton doigt, de la droite vers la gauche. La première fois, regarde d\'abord le crayon.')}
+   if(k==r)return `<div class="tcase cur"><span class="tnum">${k+1}</span><svg id="tr" class="niv${n}" viewBox="0 0 220 240" aria-label="Case ${k+1} : trace ${L.nom} avec la fatha avec ton doigt">${LG}${MODELE[i]}</svg></div>`;
+   if(k<r)return `<div class="tcase ok"><span class="tnum">${ico('i-etoile')}</span><svg viewBox="0 0 220 240" aria-hidden="true">${LG}${gs(' fait')}</svg></div>`;
+   return `<div class="tcase futur"><span class="tnum">${k+1}</span><svg class="niv${n}" viewBox="0 0 220 240" aria-hidden="true">${LG}${n<2?MODELE[i]:''}${n<4?gs(''):''}</svg></div>`};
+  h=`${cons('Trace la lettre','Trace la lettre cinq fois avec ton doigt, de la droite vers la gauche. Pose-la bien sur la ligne, comme le modèle. La première fois, regarde d\'abord le crayon.')}
   <div class="motcard tracecard"><div class="trow">${Array.from({length:NB},(_,k)=>boite(k)).join('')}</div>
-  ${r<NB?`<div class="tracetxt"><h3>Tracé ${r+1} sur ${NB} : <span class="ar" lang="ar">${ar}</span></h3><p style="margin:0">${aide}</p><span class="tbtn"><button class="btn alt" data-act="demoall">${ico('i-oeil')} Montre-moi</button><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></span><p class="msg" id="msg" aria-live="polite"></p></div>`
+  ${r<NB?`<div class="tracetxt"><h3>Tracé ${r+1} sur ${NB} : <span class="ar" lang="ar">${ar}</span></h3><p style="margin:0">${aide}</p><p class="surligne">Pose bien la lettre sur la ligne.</p><span class="tbtn"><button class="btn alt" data-act="demoall">${ico('i-oeil')} Montre-moi</button><button class="btn alt" data-act="reset">${ico('i-redo')} Recommencer</button></span><p class="msg" id="msg" aria-live="polite"></p></div>`
   :`<div class="tracetxt"><h3>Bravo ! Tu as tracé <span class="ar" lang="ar">${ar}</span> ${NB} fois.</h3><p>Tu peux passer à la suite, ou recommencer.</p><span class="tbtn"><button class="btn alt" data-act="retrace">${ico('i-redo')} Recommencer les ${NB} tracés</button></span></div>`}</div>`}
  if(k=='quelmot'){const its=cmplItems(st.i).filter(x=>x.audio),NB=6;
   if(!st.seq){let q;do{q=shuf([...Array(NB)].map((_,k)=>k%its.length))}while(q.some((x,k)=>k>1&&x==q[k-1]&&x==q[k-2]));st.seq=q;st.q=0;st.ok=0}
@@ -655,7 +659,7 @@ function seance(){
   <p class="msg" id="msg" aria-live="polite" style="text-align:center"></p>`}`}
  if(k=='complete'){const i=st.i,L=LT[i],N=SON[i],its=(CMPL[i]||[{m:i}]).map(x=>x.m!=null?MOT[x.m]:x),j=st.j||0;
   const mot=(it,k)=>{const reste=it.ar.slice(N.ar.length),cur=k==j,fait=k<j;
-   const svg=`<svg${cur?' id="tr"':''} class="niv2${fait?' fini':''}" viewBox="-200 0 370 275" ${cur?`aria-label="Mot à compléter : trace ${L.nom} avec la fatha avec ton doigt"`:'aria-hidden="true"'}>${fait?'':'<rect class="case" x="84" y="8" width="60" height="232" rx="16"/>'}<text class="reste" x="84" y="221.5" direction="rtl" lang="ar">${reste}</text>${MODELE[i]}${k>j?STROKES[i].map(t=>`<path class="g" d="${t[0]}"/>`).join(''):''}</svg>`;
+   const svg=`<svg${cur?' id="tr"':''} class="niv2${fait?' fini':''}" viewBox="-200 0 370 275" ${cur?`aria-label="Mot à compléter : trace ${L.nom} avec la fatha avec ton doigt"`:'aria-hidden="true"'}>${fait?'':'<rect class="case" x="84" y="8" width="60" height="232" rx="16"/>'}<line class="ligecr" x1="-190" x2="162" y1="221.5" y2="221.5"/><text class="reste" x="84" y="221.5" direction="rtl" lang="ar">${reste}</text>${MODELE[i]}${k>j?STROKES[i].map(t=>`<path class="g" d="${t[0]}"/>`).join(''):''}</svg>`;
    return `<div class="crow${k>j?' futur':''}${cur?' cur':''}"><span class="motsvg">${it.svg}</span><div class="trou">${svg}</div><span class="spkslot">${fait&&it.audio?`<button class="spk" data-motc="${k}" aria-label="Écoute le mot">${ico('i-son')}</button>`:''}</span></div>`};
   h=`${cons('Complète les mots','Regarde les dessins. Il manque la première lettre de chaque mot. Trace-la avec ton doigt dans la case.')}
   <div class="motcard tracecard compl">${its.map(mot).join('')}
@@ -781,10 +785,11 @@ function rep(b){const st=Z.S[Z.i],q=st.qs[Z.q],i=+b.dataset.rep;
 
 /* ---------- tracé fléché (séance 1) ---------- */
 let T=null;
+const baseY=i=>{const m=/translate\(([\d.-]+) ([\d.-]+)\)/.exec(MODELE[i]||'');return m?+m[2]:200};
 function trace(li,o={}){
  const svg=$('#tr'),NS='http://www.w3.org/2000/svg',L=LT[li],ST=STROKES[li];
  const mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
- mk('path',{d:'M14 200 H206',stroke:'#F4A261','stroke-dasharray':'6 6','stroke-width':1.5,fill:'none',opacity:.6});
+ if(!svg.querySelector('.ligecr'))mk('path',{d:'M14 200 H206',stroke:'#F4A261','stroke-dasharray':'6 6','stroke-width':1.5,fill:'none',opacity:.6});
  const S=ST.map(s=>{const p=mk('path',{d:s[0],class:'g'});const len=p.getTotalLength();const K=Math.max(2,Math.round(len/10));
   const pts=[];for(let j=0;j<=K;j++){const q=p.getPointAtLength(len*j/K);pts.push([q.x,q.y])}return{p,pts,len,f:s[2]}});
  const marks=S.map((s,i)=>{const g=document.createElementNS(NS,'g');const[x,y]=s.pts[0];
