@@ -51,7 +51,7 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .motbulle{position:relative;display:flex;flex-direction:column;align-items:center;background:#fff;border:4px solid var(--abricot);border-radius:28px;padding:6px 34px 12px;min-width:200px}
 .motbulle small{font-size:20px;font-weight:800;color:var(--brun2)}
 .l1{color:#1565D8}
-.lire{display:grid;gap:26px;margin:56px auto 18px;max-width:980px}
+.lire{display:grid;gap:34px;margin:50px auto 18px;max-width:980px}
 .lrow{display:flex;flex-direction:row-reverse;justify-content:space-between;gap:8px;border-bottom:4px solid #E8A07A;padding:0 6px 6px;position:relative}
 .lcell{display:flex;flex-direction:column;align-items:center;gap:2px}
 .lcell .ar{font-size:clamp(64px,13vw,128px);line-height:1.15;color:var(--choco);background:none;border:4px solid transparent;border-radius:22px;padding:0 10px;cursor:pointer;font-family:inherit}
@@ -652,11 +652,11 @@ function seance(){
   h=`${cons(V.titre,'Regarde la vidéo jusqu\'au bout, puis touche Suivant.')}
   <div class="video"><video controls playsinline preload="metadata" poster="${V.poster}" src="${V.src}"></video></div>`}
  if(k=='lisl'){const L=LIRE[st.i];
-  if(!st.seq){let s;do{s=[];for(let n=0;n<6;n++)s.push(L[n%L.length]);for(let n=s.length-1;n>0;n--){const m=Math.floor(Math.random()*(n+1));[s[n],s[m]]=[s[m],s[n]]}}while(s.some((x,n)=>n>1&&x==s[n-1]&&x==s[n-2]));st.seq=s}
+  if(!st.seq){let s;do{s=[];for(let n=0;n<12;n++)s.push(L[n%L.length]);for(let n=s.length-1;n>0;n--){const m=Math.floor(Math.random()*(n+1));[s[n],s[m]]=[s[m],s[n]]}}while(s.some((x,n)=>n>1&&x==s[n-1]&&x==s[n-2]));st.seq=s}
   const c=st.cur||0,row=(a,b)=>`<div class="lrow">${a==0?'<span class="ldep" aria-hidden="true">←</span>':''}${st.seq.slice(a,b).map((x,n)=>`<div class="lcell${a+n==c?' cur':''}${a+n<c?' lu':''}"><button class="ar lbtn" lang="ar" data-lisok="${a+n}" aria-label="${a+n==c?'J\'ai lu cette lettre':'Lettre'}">${SON[x].ar}</button><button class="spk" data-lire="${a+n}" aria-label="Écoute">${ico('i-son')}</button></div>`).join('')}</div>`;
   h=`${cons('Lis les sons un par un, en commençant par la droite.',0,CONS.lisl)}
-  <div class="lire" dir="ltr">${row(0,6)}</div>
-  <p class="note" style="text-align:center">${c>=6?'Bravo, tu as tout lu !':'Lis la lettre entourée, puis touche-la pour passer à la suivante. Si tu as besoin d\'aide, appuie sur l\'écouteur.'}</p>
+  <div class="lire" dir="ltr">${row(0,6)}${row(6,12)}</div>
+  <p class="note" style="text-align:center">${c>=12?'Bravo, tu as tout lu !':'Lis la lettre entourée, puis touche-la pour passer à la suivante. Si tu as besoin d\'aide, appuie sur l\'écouteur.'}</p>
   <button class="btn alt lreset" data-lisreset="1">↻ Recommencer</button>`}
  if(k=='ecoute'){const i=st.i,L=LT[i],N=SON[i],M=MOT[i];
   h=`${cons('Écoute et répète',M?'Touche le dessin pour écouter le mot. Puis touche la lettre pour écouter le son.':'Touche la lettre pour écouter le son.',CONS.ecoute)}
