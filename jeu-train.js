@@ -16,7 +16,7 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,3,3],fin}={}){
  /* la carte : la voie serpente du bas vers le haut */
  const VOIE='M352 262H100C28 262 28 172 100 172H300C372 172 372 82 300 82H64';
  const maison=(k)=>`<g stroke="${BR}" stroke-width="2.5" stroke-linejoin="round"><rect x="-13" y="-20" width="26" height="20" fill="#FFF6E9"/><path d="M-18 -19L0 -36L18 -19Z" fill="${COUL[k%4]}"/><path d="M-4 0V-11H4V0" fill="${BR}"/></g>`;
- el.innerHTML=`<div class="jt"><div class="jt-tete">${sons.consigne?`<button class="jt-spk" aria-label="Écouter la consigne">${HP}</button>`:''}<h2>Écoute, puis mets les lettres dans les wagons, en commençant par la droite. Quand tu as fini, touche «\u00a0J'ai\u00a0fini\u00a0».</h2></div>
+ el.innerHTML=`<div class="jt"><div class="jt-tete">${sons.consigne?`<button class="jt-spk" aria-label="Écouter la consigne">${HP}</button>`:''}<h2>Écoute, puis mets les lettres dans les wagons, en commençant par la droite. <span>Pour enlever une lettre, touche son wagon. Quand tu as fini, touche «\u00a0J'ai\u00a0fini\u00a0».</span></h2></div>
  <div class="jt-scene"><svg viewBox="0 0 400 300" aria-hidden="true">
   <g class="jt-gare" style="display:none"><rect x="-900" y="-300" width="2200" height="900" fill="#BFE6F5"/>${nuage(70,48,1)}${nuage(300,34,.8)}${nuage(-160,60,1.1)}${nuage(560,54,1)}
    <path d="M-900 220Q-500 150 -160 206T160 196T480 204T900 190T1300 206V600H-900Z" fill="#A9DBA0"/><path d="M-900 252H1300V600H-900Z" fill="#8CCB86"/>${arbre(-90,226,1.1)}${arbre(-200,232,.9)}${arbre(470,228,1)}${arbre(560,234,1.2)}
@@ -74,9 +74,9 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,3,3],fin}={}){
  function dessine(){ok.disabled=etat!='attend'||mis.includes(null);const v=etat=='attend'?mis.indexOf(null):-1;$$('.jt-train .jt-w').forEach((w,i)=>{const t=w.querySelector('.jt-t'),aide=rate>=2&&mis[i]==null;
    t.textContent=mis[i]!=null?lettres[mis[i]].ar:aide?lettres[suite[i]].ar:'';t.classList.toggle('aide',aide);w.classList.toggle('vide',i==v);w.classList.toggle('plein',mis[i]!=null)})}
  function met(l,i){if(etat!='attend')return;if(i==null||mis[i]!=null)i=mis.indexOf(null);if(i<0)return;
-  mis[i]=l;bruit(420,240,.12,.16);msg.classList.remove('oui');msg.classList.toggle('info',!g);msg.textContent=g?'':'Pour enlever une lettre, touche-la.';if(!jt.classList.contains('parle')){tais();dis(lettres[l].audio)}
+  mis[i]=l;bruit(420,240,.12,.16);msg.textContent='';if(!jt.classList.contains('parle')){tais();dis(lettres[l].audio)}
   dessine()}
- function fini(){if(etat!='attend'||mis.includes(null)||tire)return;etat='verifie';dessine();tais();msg.classList.remove('info');verifie()}
+ function fini(){if(etat!='attend'||mis.includes(null)||tire)return;etat='verifie';dessine();tais();verifie()}
  function enleve(i){if(etat!='attend'||mis[i]==null)return;mis[i]=null;msg.textContent='';bruit(240,420,.12,.12);dessine()}
  function verifie(){const faux=mis.map((x,i)=>x!==suite[i]?i:-1).filter(i=>i>=0);
   if(!faux.length){msg.classList.add('oui');msg.textContent=['Bravo !','Super !','Oui, bien joué !'][g%3];train.classList.add('juste');
