@@ -1,9 +1,9 @@
 /* Jeu « Lance les balles ! » : l'enfant entend un son et lance les balles pour rendre ses points à la lettre.
    JeuBalles(el, {sons:{ba,ta,essaie,consigne}, tours:8, fin:()=>{}}) ; retourne {arrete()}
-   Avec sons.tha (leçon 4) : 3 lettres. Le jeu ne juge RIEN avant que l'enfant touche « J'ai fini » (demande de Randa) : toute balle reste où il la lance,
+   Avec sons.tha (leçon 4) : 3 lettres. Le jeu ne juge RIEN avant que l'enfant touche le bouton vert (demande de Randa) : toute balle reste où il la lance,
    en haut comme en bas ; il touche une balle posée pour l'enlever.
    Une balle se lance d'un geste, se dépose, ou part quand on touche au-dessus / en dessous de la lettre.
-   Clavier : flèche haut, flèche bas, Retour arrière (enlever), Entrée (« J'ai fini »). Aucune voix de synthèse : seulement les fichiers de `sons`. */
+   Clavier : flèche haut, flèche bas, Retour arrière (enlever), Entrée (le bouton vert). Aucune voix de synthèse : seulement les fichiers de `sons`. */
 function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
  const LETTRES=['ba','ta','tha'].filter(k=>sons[k]);
  const NS='http://www.w3.org/2000/svg';
@@ -24,10 +24,11 @@ function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
  const mini=k=>`<svg viewBox="20 18 265 324" aria-hidden="true"><g class="jb-bleu">${corps}${PLACES[k].map(point).join('')}${fatha(k)}</g></svg>`;
  const balle=c=>`<circle r="${R}" fill="${c}" stroke="#6B3E26" stroke-width="3"/><path d="M${-R+3} -5Q0 6 ${R-3} -5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><ellipse cx="-7" cy="-11" rx="5" ry="3" fill="#fff" opacity=".8" transform="rotate(-30 -7 -11)"/>`;
  const zone=(n,y,h=0)=>['jb-zone','jb-bord'].map(c=>`<rect class="${c}" data-z="${n}" x="42" y="${y-37-h}" width="220" height="${74+h}" rx="37"/>`).join(''); // h : zone du haut plus grande pour 3 balles
+ const GO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500v13l10.500 -6.500z" fill="#fff" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/></svg>'; // « j'ai fini », sans mot à lire ; pas de coche, elle veut dire « c'est juste »
+ const ENCORE='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M39.500 17A17.500 17.500 0 1 0 41.500 24" fill="none" stroke="#6B3E26" stroke-width="4" stroke-linecap="round"/><path d="M42.500 7.500V18.500H31.500z" fill="#6B3E26" stroke="#6B3E26" stroke-width="2" stroke-linejoin="round"/><path d="M14 20.500h5l6.500-5v17l-6.500-5h-5z" fill="#6B3E26"/><path d="M29.500 20a5.500 5.500 0 0 1 0 8" fill="none" stroke="#6B3E26" stroke-width="2.800" stroke-linecap="round"/></svg>'; // haut-parleur dans une flèche qui tourne : réécouter
  const HP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#6B3E26"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#6B3E26" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
- el.innerHTML=`<div class="jb jb3"><div class="jb-tete">${sons.consigne?`<button class="jb-spk" aria-label="Écouter la consigne">${HP}</button>`:""}<h2>Écoute, puis lance les balles pour faire les points de la lettre. Quand tu as fini, touche «\u00a0J'ai\u00a0fini\u00a0».</h2></div>
- <ol class="jb-suite"></ol>
- <div class="jb-scene" tabindex="0" role="application" aria-label="Lance la balle au-dessus ou en dessous de la lettre. Flèche haut ou flèche bas au clavier."><svg viewBox="0 0 400 400" aria-hidden="true">
+ el.innerHTML=`<div class="jb jb3"><div class="jb-tete">${sons.consigne?`<button class="jb-spk" aria-label="Écouter la consigne">${HP}</button>`:""}<ol class="jb-suite"></ol></div>
+ <div class="jb-jeu"><div class="jb-scene" tabindex="0" role="application" aria-label="Lance la balle au-dessus ou en dessous de la lettre. Flèche haut ou flèche bas au clavier."><svg viewBox="0 0 400 400" aria-hidden="true">
   <path d="M-900 340Q-500 300 -200 338T200 366T600 340T1300 350V500H-900Z" fill="#A9DBA0"/><path d="M-900 378Q-300 352 100 382T1300 376V500H-900Z" fill="#8CCB86"/>
   ${zone('haut',146,34)}${zone('bas',322)}
   <path d="M22 ${LY+2}H282" stroke="#E8A07A" stroke-width="4" stroke-linecap="round"/>
@@ -36,7 +37,7 @@ function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
   <path d="M306 244Q340 226 374 244" stroke="#6B3E26" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M306 244Q340 226 374 244" stroke="#FFD166" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M340 238V420" stroke="#6B3E26" stroke-width="8"/>
   <g class="jb-traj"></g><g class="jb-act"></g><g class="jb-main" opacity="0"><path d="M0 0c-4-9-13-7-11 2l9 27c-6-5-13-3-11 3l15 21c3 5 7 7 13 7h11c9 0 14-6 15-14l2-22c0-7-9-8-10-2-1-8-10-9-12-2-1-7-10-8-12-1z" fill="#FFF6E9" stroke="#6B3E26" stroke-width="3" stroke-linejoin="round"/></g><g class="jb-pluie"></g>
  </svg><svg class="jb-coche" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="jb-voile"><button class="jb-btn">Jouer</button></div></div>
- <div class="jb-bas"><button class="jb-rep" disabled>${HP}Répète</button><button class="jb-ok" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>J'ai fini</button></div><p class="jb-msg" aria-live="polite"></p></div>`;
+ <div class="jb-bas"><button class="jb-rep" disabled aria-label="Répète">${ENCORE}</button><button class="jb-ok" disabled aria-label="J'ai fini">${GO}</button></div><p class="jb-msg" aria-live="polite"></p></div><p class="jb-cons"><b>Consigne\u00a0:</b> Écoute, puis lance les balles pour faire les points de la lettre. Pour enlever une balle, touche-la. <span><i class="jb-re">${ENCORE}</i> réécouter</span> <span><i class="jb-go">${GO}</i> j'ai fini</span></p></div>`;
  const $=s=>el.querySelector(s),scene=$('.jb-scene'),svg=$('.jb-scene>svg'),lettre=$('.jb-lettre'),pose=$('.jb-pose'),act=$('.jb-act'),main=$('.jb-main'),msg=$('.jb-msg'),voile=$('.jb-voile'),btn=$('.jb-btn'),ok=$('.jb-ok');
  let suite=[],n=0,pos=0,rate=0,etat='arret',nb=0,mises=[],tire=null,mort=false,geste=0,expliquee=false; // etat : arret, consigne, attend, vol, fini
 
@@ -69,7 +70,7 @@ function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
   tSon=dans(12000,()=>{if(etat=='attend'&&!tire){sonTour();veille()}})}
  function montre(id){const va=(b,suite)=>anime(1100,u=>{if(id!==geste)return;const e=u*u*(3-2*u);main.setAttribute('opacity',u<.85?1:0);bouge(main,DEP.x+(b.x-DEP.x)*e,DEP.y+(b.y-DEP.y)*e)},()=>id===geste&&suite&&dans(250,()=>id===geste&&suite()));
   va({x:230,y:130},()=>va({x:230,y:300}))}
- /* « J'ai fini » : possible dès qu'une balle est posée, juste ou non ; il bat si l'enfant attend, jamais pour dire que c'est bon */
+ /* le bouton vert : possible dès qu'une balle est posée, juste ou non ; il bat si l'enfant attend, jamais pour dire que c'est bon */
  const bouton=()=>{ok.disabled=!(etat=='attend'&&nb>0);ok.classList.remove('bat')};
  function indice(){bouton();const k=suite[n],libres=()=>PLACES[k].filter((_,i)=>!mises.some(b=>b.z==COTE[k]&&b.i==i));
   $('.jb-ind').innerHTML=rate>=2&&etat!='fini'&&etat!='arret'?libres().map(p=>`<circle class="jb-aide" cx="${p.x}" cy="${p.y}" r="${R}"/>`).join(''):''}
@@ -80,21 +81,21 @@ function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
  function depart(){suite=melange();n=0;$('.jb-pluie').innerHTML='';voile.hidden=true;$('.jb-rep').disabled=false;scene.focus({preventScroll:true});tour(true)}
  function tour(premier){nb=0;mises=[];rate=0;etat='attend';pose.classList.remove('jb-bleu');$('.jb-fat').style.transform='';$('.jb-pts').innerHTML='';$('.jb-coche').classList.remove('on');msg.textContent='';msg.classList.remove('oui');classe();indice();progres();reserve();
   if(premier&&sons.consigne&&!expliquee){expliquee=true;etat='consigne';consigne();dans(9000,()=>etat=='consigne'&&commence())}else dans(350,sonTour);veille()}
- /* la première fois, on ne peut lancer (et le son à trouver ne part) qu'après la consigne ; « Répète » la saute */
+ /* la première fois, on ne peut lancer (et le son à trouver ne part) qu'après la consigne ; le bouton jaune la saute */
  function commence(){if(etat=='consigne')etat='attend';if(etat=='attend'){sonTour();veille()}}
  function consigne(){dis(sons.consigne,()=>dans(300,commence))}
  function lance(z,de){if(etat!='attend')return;etat='vol';bouton();vise();veille();bruit(300,720,.16,.09);
   poseBalle(z,de)}
  function gagne(){const k=suite[n];act.style.display='none';etat='fini';indice();veille();classe('touche');dans(320,()=>{ // les balles deviennent les vrais points de la lettre
    $('.jb-pts').innerHTML=PLACES[k].map(point).join('');$('.jb-fat').style.transform=k=='tha'?'':`translateY(${HF}px)`;pose.classList.add('jb-bleu');classe('saute');$('.jb-coche').classList.add('on');bruit(520,1040,.25,.12);
-   msg.classList.remove('info');msg.classList.add('oui');msg.textContent=['Bravo !','Oui, bien joué !','Super !'][n%3];
+   msg.classList.add('oui');msg.textContent=['Bravo !','Oui, bien joué !','Super !'][n%3];
    n++;progres();dans(1700,()=>n<suite.length?tour():final())})}
- /* ---- poser, enlever, puis « J'ai fini » ---- */
+ /* ---- poser, enlever, puis le bouton vert ---- */
  const dessine=()=>{nb=mises.length;$('.jb-pts').innerHTML=mises.map(b=>`<g transform="translate(${b.x} ${b.y})">${balle(b.c)}</g>`).join('')};
  function poseBalle(z,de){const i=POSES[z].findIndex((_,i)=>!mises.some(b=>b.z==z&&b.i==i));
   if(i<0){retour(de);return} // plus de place de ce côté : la balle revient, sans rien dire
   const p=POSES[z][i];arc(act,de,p,30,430,()=>{mises.push({z,i,...p,c:coul()});pos++;dessine();bruit(520,180,.14,.22);classe('touche');act.style.display='none';
-   msg.classList.remove('oui');msg.classList.toggle('info',n==0);msg.textContent=n==0?'Pour enlever une balle, touche-la.':'';
+   msg.classList.remove('oui');msg.textContent='';
    dans(260,()=>{reserve();etat='attend';indice();veille()})})}
  function enleve(b){if(etat!='attend'||!b)return;mises=mises.filter(x=>x!==b);dessine();msg.textContent='';bruit(420,220,.12,.12);etat='vol';bouton();
   const g=document.createElementNS(NS,'g');g.innerHTML=balle(b.c);$('.jb-pluie').append(g);
@@ -103,7 +104,7 @@ function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
   if(nb==PLACES[k].length&&mises.every(b=>b.z==COTE[k])){gagne();return}
   etat='vol';bouton();veille();faux(); // ce n'est pas bon : on le dit, puis les balles retombent et on recommence
   dans(700,()=>{const gs=[...$('.jb-pts').children],l=mises;anime(450,u=>gs.forEach((g,i)=>bouge(g,l[i].x,l[i].y+(430-l[i].y)*u*u,200*u)),()=>{mises=[];dessine();etat='attend';indice();veille()})})}
- function faux(){rate++;bruit(240,90,.25,.22);classe('non');msg.classList.remove('oui','info');msg.textContent='Essaie encore\u00a0!';
+ function faux(){rate++;bruit(240,90,.25,.22);classe('non');msg.classList.remove('oui');msg.textContent='Essaie encore\u00a0!';
   const ici=n;dis(sons.essaie,()=>{if(n===ici&&etat!='fini'&&etat!='arret')dans(250,()=>n===ici&&etat!='fini'&&sonTour())})}
  function retour(de){etat='vol';vise();bruit(260,200,.1,.1);arc(act,de,DEP,18,260,()=>{etat='attend';bouton();veille()})}
  function final(){etat='arret';bouton();$('.jb-rep').disabled=true;veille();act.style.display='none';msg.textContent='Bravo ! La lettre a retrouvé tous ses points.';msg.classList.add('oui');
