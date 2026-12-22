@@ -6,7 +6,7 @@
 <title>Je lis l'arabe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lateef:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="jeu-balles.css?v=1">
+<link rel="stylesheet" href="jeu-balles.css?v=2">
 <style>
 /* Lateef avec les 2 points du ta bien écartés (licence OFL, voir media/monalifba-licence.txt) */
 @font-face{font-family:MonAlifBa;font-weight:400;font-display:swap;src:url(media/monalifba-400.woff2?v=3) format("woff2")}
@@ -383,7 +383,7 @@ footer{text-align:center;font-size:14px;color:var(--brun2);padding:0 16px 30px}
 <main id="app"><p style="padding:30px;text-align:center">Chargement…</p></main>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="jeu-balles.js?v=3"></script>
+<script src="jeu-balles.js?v=4"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -515,8 +515,8 @@ const hasard=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Ma
 const tirage=(nb,n)=>{let q;do{q=hasard([...Array(nb)].map((_,k)=>k%n))}while(q.some((x,k)=>k&&x==q[k-1])||q.every((x,k)=>x==q[k%n]));return q};
 /* « Amène la lettre jusqu'au bon dessin » : indices de SON proposés ; les dessins sont ceux de REVI (dernier exercice avant les fiches) */
 const PLACE={1:[0,1],2:[0,1,2],3:[0,1,2,3]};
-/* jeu « Lance les balles ! » (jeu-balles.js) : ba ou ta, en dernier exercice ; consigne lue par Randa : CONS.balles */
-const BALLES={2:{ba:1,ta:2}};let jeuB=null;
+/* jeu « Lance les balles ! » (jeu-balles.js) : ba ou ta (et tha en leçon 4), en dernier exercice ; consigne lue par Randa : CONS.balles */
+const BALLES={2:{ba:1,ta:2},3:{ba:1,ta:2,tha:3}};let jeuB=null;
 const LIRE={1:[0,1],2:[0,1,2],3:[0,1,2,3]}; // lecture : indices de SON mélangés (toutes les lettres déjà vues)
 const SON={0:{ar:'أَ',dit:'a',audio:'media/alif-a.mp3?v=2'},1:{ar:'بَ',dit:'ba',audio:'media/ba-ba.mp3'},2:{ar:'تَ',dit:'ta',audio:'media/ta-ta.mp3'},3:{ar:'ثَ',dit:'tha',audio:'media/tha-tha.mp3?v=2'}};
 const illImg=(i,cls='ill')=>ILL[i]?`<div class="${cls}">${ILL[i]}</div>`:'';
@@ -847,7 +847,7 @@ function seance(){
   else setTimeout(()=>say(Z.n==NS?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
  $$('video').forEach(v=>{try{v.pause()}catch(e){}});
  $('#app').innerHTML=topS()+`<section class="card scene">${h}</section>`+navS(st);
- if(k=='balles'){const B=BALLES[st.i];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();jeuB=JeuBalles($('#jeub'),{sons:{ba:SON[B.ba].audio,ta:SON[B.ta].audio,essaie:CONS.essaie,consigne:CONS.balles}})}
+ if(k=='balles'){const B=BALLES[st.i];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();jeuB=JeuBalles($('#jeub'),{sons:{ba:SON[B.ba].audio,ta:SON[B.ta].audio,tha:B.tha&&SON[B.tha].audio,essaie:CONS.essaie,consigne:CONS.balles}})}
  {const au=st.auto||($('.consigne [data-audio]')||{}).dataset?.audio;if(au&&!st.dit){st.dit=1;const qm=k=='quelmot';if(qm)st.qmApres=1;setTimeout(()=>{if(Z&&Z.S[Z.i]===st)joueCons(au,qm?()=>qmDans(300):null)},350)}}
  $$('canvas.pad').forEach(pad);
  if(k=='trace')STROKES[st.i]?trace(st.i):traceCov(syl(st.i));

@@ -9,6 +9,17 @@
 .jb-rep svg{width:36px;height:36px}
 .jb-rep:active{transform:translateY(3px);box-shadow:0 1px 0 #5ba6c6}
 .jb-rep:disabled{opacity:.45;cursor:default}
+/* leçon 4 : « J'ai fini » à côté de « Répète » */
+.jb-bas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;direction:ltr}
+.jb3 .jb-bas{margin-top:6px}
+.jb-ok{display:inline-flex;align-items:center;gap:8px;min-height:60px;margin-top:6px;border:0;border-radius:30px;padding:8px 26px 8px 18px;font:700 22px Andika,'Segoe UI',Arial,sans-serif;color:#fff;background:#1F7A45;box-shadow:0 4px 0 #14552f;cursor:pointer}
+.jb-ok svg{width:32px;height:32px}
+.jb-ok:active{transform:translateY(3px);box-shadow:0 1px 0 #14552f}
+.jb-ok:disabled{opacity:.35;cursor:default}
+.jb-ok.bat{animation:jb-pouls .9s infinite}
+.jb3 .jb-tete h2{font-size:clamp(18px,4.4vw,24px)}
+.jb3 .jb-suite li{width:34px;height:34px}.jb3 .jb-suite{gap:5px}
+.jb3 .jb-scene>svg:first-child{max-height:50vh;max-height:50dvh}
 .jb-rep.dit{animation:jb-pouls .5s 2}
 .jb button:focus-visible,.jb-scene:focus-visible{outline:4px solid #E63973;outline-offset:3px}
 .jb-suite{display:flex;direction:rtl;justify-content:center;gap:6px;margin:0 0 10px;padding:0;list-style:none}
@@ -50,4 +61,4 @@
 @keyframes jb-coche{from{transform:scale(0)}70%{transform:scale(1.2)}}
 @media(prefers-reduced-motion:reduce){.jb *{animation:none!important}}
 /* téléphone couché : tout tient sans défiler */
-@media(max-height:500px){.jb{position:relative}.jb-tete{gap:10px;margin-bottom:4px}.jb-tete h2{font-size:18px}.jb-spk{width:46px;height:46px}.jb-spk svg{width:26px;height:26px}.jb-suite{margin-bottom:5px}.jb-suite li{width:28px;height:28px;border-radius:9px}.jb-suite svg{width:22px;height:22px}.jb-scene>svg:first-child{max-height:calc(100vh - 122px);max-height:calc(100dvh - 122px)}.jb-voile.fin{align-items:center}.jb-msg{position:absolute;right:16px;bottom:12px;margin:0;min-height:0;font-size:18px;max-width:150px;pointer-events:none}.jb-rep{position:absolute;left:16px;bottom:14px;margin:0;min-height:52px;font-size:18px;padding:6px 18px 6px 12px}.jb-rep svg{width:28px;height:28px}}
+@media(max-height:500px){.jb{position:relative}.jb-tete{gap:10px;margin-bottom:4px}.jb-tete h2{font-size:18px}.jb-spk{width:46px;height:46px}.jb-spk svg{width:26px;height:26px}.jb-suite{margin-bottom:5px}.jb-suite li{width:28px;height:28px;border-radius:9px}.jb-suite svg{width:22px;height:22px}.jb-scene>svg:first-child{max-height:calc(100vh - 122px);max-height:calc(100dvh - 122px)}.jb-voile.fin{align-items:center}.jb-msg{position:absolute;right:16px;bottom:12px;margin:0;min-height:0;font-size:18px;max-width:150px;pointer-events:none}.jb-rep{position:absolute;left:16px;bottom:14px;margin:0;min-height:52px;font-size:18px;padding:6px 18px 6px 12px}.jb-rep svg{width:28px;height:28px}.jb3 .jb-tete h2{font-size:15px}.jb3 .jb-suite li{width:26px;height:26px}.jb-ok{position:absolute;right:16px;bottom:14px;margin:0;min-height:52px;font-size:18px;padding:6px 16px 6px 12px}.jb3 .jb-msg{right:auto;left:16px;bottom:76px;max-width:120px}.jb3 .jb-scene>svg:first-child{max-height:calc(100vh - 122px);max-height:calc(100dvh - 122px)}}
