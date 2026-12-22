@@ -378,7 +378,7 @@ footer{text-align:center;font-size:14px;color:var(--brun2);padding:0 16px 30px}
 <main id="app"><p style="padding:30px;text-align:center">Chargement…</p></main>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="jeu-balles.js?v=1"></script>
+<script src="jeu-balles.js?v=2"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -389,7 +389,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ico=(n,c='ico')=>`<svg class="${c}" aria-hidden="true"><use href="#${n}"/></svg>`;
 const spk=(lang,t,sm,au)=>`<button class="spk${sm?' sm':''}" data-say="${lang}" data-t="${t}"${au?` data-audio="${au}"`:''} aria-label="Écouter">${ico('i-son')}</button>`;
 /* consignes lues par Randa (une par type d'écran) */
-const CONS={ecoute:'media/consigne-ecoute-repete.mp3',tracer:'media/consigne-trace-lettre.mp3',complete:'media/consigne-complete-mots.mp3',quelmot:'media/consigne-quel-mot.mp3',fin:'media/consigne-bravo.mp3',lisl:'media/consigne-lis-lettres.mp3',essaie:'media/consigne-essaie-encore.mp3',place:'media/consigne-amene-lettre.mp3'};
+const CONS={ecoute:'media/consigne-ecoute-repete.mp3',tracer:'media/consigne-trace-lettre.mp3',complete:'media/consigne-complete-mots.mp3',quelmot:'media/consigne-quel-mot.mp3',fin:'media/consigne-bravo.mp3',lisl:'media/consigne-lis-lettres.mp3',essaie:'media/consigne-essaie-encore.mp3',place:'media/consigne-amene-lettre.mp3',balles:'media/consigne-lance-balles.mp3'};
 let consA=null;
 function joueCons(au,ensuite){try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();const a=new Audio(au);consA=a;if(ensuite)a.onended=()=>{if(consA===a)ensuite()};a.play().catch(()=>{if(ensuite&&consA===a)ensuite()})}
 
@@ -500,7 +500,7 @@ const hasard=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Ma
 const tirage=(nb,n)=>{let q;do{q=hasard([...Array(nb)].map((_,k)=>k%n))}while(q.some((x,k)=>k&&x==q[k-1])||q.every((x,k)=>x==q[k%n]));return q};
 /* « Amène la lettre jusqu'au bon dessin » : indices de SON proposés ; les dessins sont ceux de REVI (dernier exercice avant les fiches) */
 const PLACE={1:[0,1],2:[0,1,2]};
-/* jeu « Lance les balles ! » (jeu-balles.js) : ba ou ta, en dernier exercice ; ajouter consigne:… quand Randa l'aura enregistrée */
+/* jeu « Lance les balles ! » (jeu-balles.js) : ba ou ta, en dernier exercice ; consigne lue par Randa : CONS.balles */
 const BALLES={2:{ba:1,ta:2}};let jeuB=null;
 const LIRE={1:[0,1],2:[0,1,2]}; // lecture : indices de SON mélangés (leçon 2 : أَ et بَ ; leçon 3 : أَ, بَ et تَ)
 const SON={0:{ar:'أَ',dit:'a',audio:'media/alif-a.mp3?v=2'},1:{ar:'بَ',dit:'ba',audio:'media/ba-ba.mp3'},2:{ar:'تَ',dit:'ta',audio:'media/ta-ta.mp3'}};
