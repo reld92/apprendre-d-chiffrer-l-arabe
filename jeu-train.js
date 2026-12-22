@@ -1,11 +1,13 @@
 /* Jeu « Le petit train » : un parcours de gare en gare. À chaque gare, l'enfant entend une suite de sons
-   et met les lettres dans les wagons, de droite à gauche. Il touche « J'ai fini » : si le train est bien chargé, il repart.
-   Rien n'est jugé avant « J'ai fini » ; une lettre posée se touche pour être enlevée.
+   et met les lettres dans les wagons, de droite à gauche. Il touche le bouton vert : si le train est bien chargé, il repart.
+   Rien n'est jugé avant le bouton vert ; une lettre posée se touche pour être enlevée.
    JeuTrain(el, {lettres:[{ar,nom,audio}], sons:{essaie,consigne}, gares:[2,2,3,3,3,3], fin}) ; retourne {arrete()}
    Une lettre se glisse sur un wagon, ou se touche (elle va dans le prochain wagon vide). Aucune voix de synthèse. */
 function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,3,3],fin}={}){
  const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,BR='#6B3E26';
  const COUL=['#3DB489','#F4823A','#9B6BD3','#3D8FD1'],RAIL=262,PAS=76; // RAIL : hauteur des roues ; PAS : longueur d'un wagon
+ const GO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500v13l10.500 -6.500z" fill="#fff" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/></svg>'; // « j'ai fini », sans mot à lire ; pas de coche, elle veut dire « c'est juste »
+ const ENCORE='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M39.500 17A17.500 17.500 0 1 0 41.500 24" fill="none" stroke="#6B3E26" stroke-width="4" stroke-linecap="round"/><path d="M42.500 7.500V18.500H31.500z" fill="#6B3E26" stroke="#6B3E26" stroke-width="2" stroke-linejoin="round"/><path d="M14 20.500h5l6.500-5v17l-6.500-5h-5z" fill="#6B3E26"/><path d="M29.500 20a5.500 5.500 0 0 1 0 8" fill="none" stroke="#6B3E26" stroke-width="2.800" stroke-linecap="round"/></svg>'; // haut-parleur dans une flèche qui tourne : réécouter
  const HP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#6B3E26"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#6B3E26" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
  const roue=(x,r)=>`<g transform="translate(${x} ${-r})"><g class="jt-roue"><circle r="${r}" fill="#FFF6E9" stroke="${BR}" stroke-width="4"/><path d="M${-r} 0H${r}M0 ${-r}V${r}" stroke="${BR}" stroke-width="2.5"/></g></g>`;
  /* la locomotive est à droite : le premier wagon à lire est juste derrière elle */
@@ -16,7 +18,7 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,3,3],fin}={}){
  /* la carte : la voie serpente du bas vers le haut */
  const VOIE='M352 262H100C28 262 28 172 100 172H300C372 172 372 82 300 82H64';
  const maison=(k)=>`<g stroke="${BR}" stroke-width="2.5" stroke-linejoin="round"><rect x="-13" y="-20" width="26" height="20" fill="#FFF6E9"/><path d="M-18 -19L0 -36L18 -19Z" fill="${COUL[k%4]}"/><path d="M-4 0V-11H4V0" fill="${BR}"/></g>`;
- el.innerHTML=`<div class="jt"><div class="jt-tete">${sons.consigne?`<button class="jt-spk" aria-label="Écouter la consigne">${HP}</button>`:''}<h2>Écoute, puis mets les lettres dans les wagons, en commençant par la droite. <span>Pour enlever une lettre, touche son wagon. Quand tu as fini, touche «\u00a0J'ai\u00a0fini\u00a0».</span></h2></div>
+ el.innerHTML=`<div class="jt"><div class="jt-tete">${sons.consigne?`<button class="jt-spk" aria-label="Écouter la consigne">${HP}</button>`:''}</div>
  <div class="jt-scene"><svg viewBox="0 0 400 300" aria-hidden="true">
   <g class="jt-gare" style="display:none"><rect x="-900" y="-300" width="2200" height="900" fill="#BFE6F5"/>${nuage(70,48,1)}${nuage(300,34,.8)}${nuage(-160,60,1.1)}${nuage(560,54,1)}
    <path d="M-900 220Q-500 150 -160 206T160 196T480 204T900 190T1300 206V600H-900Z" fill="#A9DBA0"/><path d="M-900 252H1300V600H-900Z" fill="#8CCB86"/>${arbre(-90,226,1.1)}${arbre(-200,232,.9)}${arbre(470,228,1)}${arbre(560,234,1.2)}
@@ -29,7 +31,7 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,3,3],fin}={}){
     <g class="jt-sens"><g transform="translate(-6 5) scale(.4)">${loco}<g transform="translate(-2 0)">${wagon(0).replace('data-w="0"','').replace('jt-w','')}</g></g></g></g></g>
  </svg><div class="jt-voile"><button class="jt-btn">Jouer</button></div></div>
  <div class="jt-bac">${lettres.map((l,i)=>`<button class="jt-l ar" lang="ar" data-l="${i}" aria-label="La lettre ${l.nom}">${l.ar}</button>`).join('')}</div>
- <div class="jt-bas"><button class="jt-rep" disabled>${HP}Répète</button><button class="jt-ok" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>J'ai fini</button></div><p class="jt-msg" aria-live="polite"></p></div>`;
+ <div class="jt-bas"><button class="jt-rep" disabled aria-label="Répète">${ENCORE}</button><button class="jt-ok" disabled aria-label="J'ai fini">${GO}</button></div><p class="jt-msg" aria-live="polite"></p><p class="jt-cons"><b>Consigne\u00a0:</b> Écoute, puis mets les lettres dans les wagons, en commençant par la droite. Pour enlever une lettre, touche son wagon. <span><i class="jt-re">${ENCORE}</i> réécouter</span> <span><i class="jt-go">${GO}</i> j'ai fini</span></p></div>`;
  const $=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)],jt=$('.jt'),train=$('.jt-train'),petit=$('.jt-petit'),voie=$('.jt-voie'),msg=$('.jt-msg'),voile=$('.jt-voile'),btn=$('.jt-btn'),rep=$('.jt-rep'),ok=$('.jt-ok'),LV=voie.getTotalLength();
  let etat='arret',g=0,suite=[],mis=[],rate=0,mort=false,lecture=0,tire=null,expliquee=false,X=0,E=1; // etat : arret, carte, arrive, attend, verifie
 
