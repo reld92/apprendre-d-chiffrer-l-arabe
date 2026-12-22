@@ -788,10 +788,10 @@ function seance(){
   else setTimeout(()=>say(Z.n==NS?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
  $$('video').forEach(v=>{try{v.pause()}catch(e){}});
  $('#app').innerHTML=topS()+`<section class="card scene">${h}</section>`+navS(st);
- {const au=st.auto||($('.consigne [data-audio]')||{}).dataset?.audio;if(au&&!st.dit){st.dit=1;const qm=k=='quelmot';if(qm)st.qmApres=1;setTimeout(()=>{if(Z&&Z.S[Z.i]===st)joueCons(au,qm?()=>setTimeout(qmJoue,300):null)},350)}}
+ {const au=st.auto||($('.consigne [data-audio]')||{}).dataset?.audio;if(au&&!st.dit){st.dit=1;const qm=k=='quelmot';if(qm)st.qmApres=1;setTimeout(()=>{if(Z&&Z.S[Z.i]===st)joueCons(au,qm?()=>qmDans(300):null)},350)}}
  $$('canvas.pad').forEach(pad);
  if(k=='trace')STROKES[st.i]?trace(st.i):traceCov(syl(st.i));
- if(k=='quelmot'&&st.seq&&st.q<st.seq.length){if(st.qmApres)st.qmApres=0;else setTimeout(qmJoue,450)}
+ if(k=='quelmot'&&st.seq&&st.q<st.seq.length){if(st.qmApres)st.qmApres=0;else qmDans(450)}
  if(k=='complete'&&$('#tr'))trace(st.i,{demo:false,demoAll:false,done:()=>{const its=(CMPL[st.i]||[{m:st.i}]).map(x=>x.m!=null?MOT[x.m]:x),M=its[st.j||0];st.j=(st.j||0)+1;setTimeout(()=>{if(Z&&Z.S[Z.i]===st)seance()},700);try{if(M.audio){if(motA)motA.pause();if(consA)consA.pause();motA=new Audio(M.audio);motA.play().catch(()=>{})}else say(['Bravo !','Super !'][st.j%2])}catch(e){}}});
  if(k=='tracer'){const c=$('.tcase.cur')||$('.tcase:last-child');if(c)c.scrollIntoView({block:'nearest',inline:'center'})}
  if(k=='tracer'&&$('#tr')){const r=st.rep||0,{F,NF,NB,forme}=planTrace(st.i);if(r%NF==0)setTimeout(crayonDemo,500);trace(st.i,{st:forme(r).st,demo:false,demoAll:false,done:()=>{st.rep=r+1;const m=$('#msg'),reste=NF-st.rep%NF,fin=st.rep>=NB,suite=!fin&&reste==NF;if(m)m.textContent=fin?(F.length>1?'Bravo !':'Bravo ! Cinq fois !'):suite?'Bravo !':'Bravo ! Encore '+reste+' fois.';say(fin?(F.length>1?'Bravo !':'Bravo ! Tu as tracé la lettre cinq fois !'):suite?'Bravo !':['Bravo !','Super !','Très bien !'][r%3]);setTimeout(()=>{if(Z&&Z.S[Z.i]===st)seance()},1100)}})}
@@ -829,7 +829,9 @@ function crayonDemo(){const svg=$('#tr');if(!svg||!Z||Z.S[Z.i].k!='tracer')retur
 function sonTrace(b,i){const M=SON[i];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();
  motA=new Audio(M.audio);motA.play().catch(()=>say(M.ar,'ar'));b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle')}
 let motA=null;
-function qmJoue(){const st=Z&&Z.S[Z.i];if(!st||st.k!='quelmot'||!st.seq||st.q>=st.seq.length)return;const it=qmItems(st)[st.seq[st.q]];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();motA=new Audio(it.audio);motA.play().catch(()=>{})}
+/* un seul mot programmé à la fois : le mot n'est dit qu'une fois par question (sauf erreur ou haut-parleur) */
+let qmT=0;const qmDans=ms=>{clearTimeout(qmT);qmT=setTimeout(qmJoue,ms)};
+function qmJoue(){clearTimeout(qmT);const st=Z&&Z.S[Z.i];if(!st||st.k!='quelmot'||st.bloque||!st.seq||st.q>=st.seq.length)return;const it=qmItems(st)[st.seq[st.q]];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();motA=new Audio(it.audio);motA.play().catch(()=>{})}
 function motDit(b,M){try{speechSynthesis.cancel()}catch(e){}
  b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle');
  if(motA)motA.pause();if(consA)consA.pause();motA=new Audio(M.audio);motA.play().catch(()=>say(M.ar,'ar'));
@@ -983,8 +985,8 @@ document.addEventListener('click',e=>{
  if(d.mot!=null){motDit(b,MOT[+d.mot]);return}
  if(d.revi!=null){motDit(b,REVI[st.i][+d.revi]);return}
  if(d.qm!=null){const st=Z.S[Z.i];if(st.bloque)return;const k=+d.qm;
-  if(k===st.seq[st.q]){st.bloque=true;b.classList.add('bon');$('#msg').textContent=['Bravo !','Oui, bien joué !','Super !'][st.q%3];setTimeout(()=>{st.bloque=false;st.q++;if(Z.S[Z.i]===st)seance()},st.revi?1700:900);if(st.revi)qmJoue()}
-  else{b.classList.remove('non');void b.offsetWidth;b.classList.add('non');$('#msg').textContent='Pas tout à fait. Écoute encore !';setTimeout(qmJoue,500)}return}
+  if(k===st.seq[st.q]){clearTimeout(qmT);st.bloque=true;b.classList.add('bon');$('#msg').textContent=['Bravo !','Oui, bien joué !','Super !'][st.q%3];setTimeout(()=>{st.bloque=false;st.q++;if(Z.S[Z.i]===st)seance()},900)}
+  else{b.classList.remove('non');void b.offsetWidth;b.classList.add('non');$('#msg').textContent='Pas tout à fait. Écoute encore !';qmDans(500)}return}
  if(d.motc!=null){const st=Z.S[Z.i],it=(CMPL[st.i]||[{m:st.i}])[+d.motc];motDit(b,it.m!=null?MOT[it.m]:it);return}
  if(d.son!=null){sonTrace(b,+d.son);return}
  if(d.lisreset!=null){const st=Z.S[Z.i];st.cur=0;st.seq=null;seance();return}
