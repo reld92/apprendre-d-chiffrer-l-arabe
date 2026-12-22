@@ -18,7 +18,8 @@ function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
  const COUL=['#E63973','#FFD166','#3DB489','#F4823A','#9B6BD3'];
  const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const point=p=>`<path d="${POINT}" fill="#1565D8" transform="translate(${p.x} ${p.y}) scale(.19 -.19) translate(-521.5 -611.5)"/>`;
- const fatha=k=>`<path d="${FATHA}" fill="#1565D8" transform="translate(${LX+431*E} ${LY+220*E-14-(k=='tha'?27:0)}) scale(${E} ${-E})"/>`;
+ // la fatha est là dès le début, assez haut pour les 3 points du tha (sinon sa hauteur donnerait la réponse) ; à la fin elle rejoint sa place
+ const HF=27,fatha=k=>`<path class="jb-fatha" d="${FATHA}" transform="translate(${LX+431*E} ${LY+220*E-14-(k=='tha'?HF:0)}) scale(${E} ${-E})"/>`;
  const corps=`<path class="jb-corps" d="${CORPS}"/>`;
  const mini=k=>`<svg viewBox="20 18 265 324" aria-hidden="true"><g class="jb-bleu">${corps}${PLACES[k].map(point).join('')}${fatha(k)}</g></svg>`;
  const balle=c=>`<circle r="${R}" fill="${c}" stroke="#6B3E26" stroke-width="3"/><path d="M${-R+3} -5Q0 6 ${R-3} -5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><ellipse cx="-7" cy="-11" rx="5" ry="3" fill="#fff" opacity=".8" transform="rotate(-30 -7 -11)"/>`;
@@ -30,7 +31,7 @@ function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
   <path d="M-900 340Q-500 300 -200 338T200 366T600 340T1300 350V500H-900Z" fill="#A9DBA0"/><path d="M-900 378Q-300 352 100 382T1300 376V500H-900Z" fill="#8CCB86"/>
   ${zone('haut',146,34)}${zone('bas',322)}
   <path d="M22 ${LY+2}H282" stroke="#E8A07A" stroke-width="4" stroke-linecap="round"/>
-  <g class="jb-pose"><g class="jb-lettre">${corps}<g class="jb-pts"></g></g></g><g class="jb-ind"></g>
+  <g class="jb-pose"><g class="jb-lettre">${corps}<g class="jb-fat">${fatha('tha')}</g><g class="jb-pts"></g></g></g><g class="jb-ind"></g>
   <path d="M314 -20V150Q314 164 340 164T366 150V-20Z" fill="#fff" fill-opacity=".45" stroke="#6B3E26" stroke-width="4"/><g class="jb-file"></g>
   <path d="M306 244Q340 226 374 244" stroke="#6B3E26" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M306 244Q340 226 374 244" stroke="#FFD166" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M340 238V420" stroke="#6B3E26" stroke-width="8"/>
   <g class="jb-traj"></g><g class="jb-act"></g><g class="jb-main" opacity="0"><path d="M0 0c-4-9-13-7-11 2l9 27c-6-5-13-3-11 3l15 21c3 5 7 7 13 7h11c9 0 14-6 15-14l2-22c0-7-9-8-10-2-1-8-10-9-12-2-1-7-10-8-12-1z" fill="#FFF6E9" stroke="#6B3E26" stroke-width="3" stroke-linejoin="round"/></g><g class="jb-pluie"></g>
@@ -77,15 +78,15 @@ function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
  function melange(){let s;do{s=Array.from({length:tours},(_,i)=>LETTRES[i%LETTRES.length]);for(let i=s.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s[i],s[j]]=[s[j],s[i]]}}while(s.some((x,i)=>i>1&&x==s[i-1]&&x==s[i-2]));return s}
  function progres(){$('.jb-suite').innerHTML=suite.map((k,i)=>`<li class="${i<n?'ok':i==n?'cur':''}" aria-label="${i<n?'trouvée':'à trouver'}">${i<n?mini(k):''}</li>`).join('')}
  function depart(){suite=melange();n=0;$('.jb-pluie').innerHTML='';voile.hidden=true;$('.jb-rep').disabled=false;scene.focus({preventScroll:true});tour(true)}
- function tour(premier){nb=0;mises=[];rate=0;etat='attend';pose.classList.remove('jb-bleu');$('.jb-pts').innerHTML='';$('.jb-coche').classList.remove('on');msg.textContent='';msg.classList.remove('oui');classe();indice();progres();reserve();
+ function tour(premier){nb=0;mises=[];rate=0;etat='attend';pose.classList.remove('jb-bleu');$('.jb-fat').style.transform='';$('.jb-pts').innerHTML='';$('.jb-coche').classList.remove('on');msg.textContent='';msg.classList.remove('oui');classe();indice();progres();reserve();
   if(premier&&sons.consigne&&!expliquee){expliquee=true;etat='consigne';consigne();dans(9000,()=>etat=='consigne'&&commence())}else dans(350,sonTour);veille()}
  /* la première fois, on ne peut lancer (et le son à trouver ne part) qu'après la consigne ; « Répète » la saute */
  function commence(){if(etat=='consigne')etat='attend';if(etat=='attend'){sonTour();veille()}}
  function consigne(){dis(sons.consigne,()=>dans(300,commence))}
  function lance(z,de){if(etat!='attend')return;etat='vol';bouton();vise();veille();bruit(300,720,.16,.09);
   poseBalle(z,de)}
- function gagne(){const k=suite[n];act.style.display='none';etat='fini';indice();veille();classe('touche');dans(320,()=>{ // les balles deviennent les vrais points de la lettre, la fatha arrive
-   $('.jb-pts').innerHTML=PLACES[k].map(point).join('')+fatha(k);pose.classList.add('jb-bleu');classe('saute');$('.jb-coche').classList.add('on');bruit(520,1040,.25,.12);
+ function gagne(){const k=suite[n];act.style.display='none';etat='fini';indice();veille();classe('touche');dans(320,()=>{ // les balles deviennent les vrais points de la lettre
+   $('.jb-pts').innerHTML=PLACES[k].map(point).join('');$('.jb-fat').style.transform=k=='tha'?'':`translateY(${HF}px)`;pose.classList.add('jb-bleu');classe('saute');$('.jb-coche').classList.add('on');bruit(520,1040,.25,.12);
    msg.classList.remove('info');msg.classList.add('oui');msg.textContent=['Bravo !','Oui, bien joué !','Super !'][n%3];
    n++;progres();dans(1700,()=>n<suite.length?tour():final())})}
  /* ---- poser, enlever, puis « J'ai fini » ---- */

@@ -35,7 +35,9 @@
 .jb-bord{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:9 8;stroke-linecap:round}
 .jb-bord.vise{stroke:#E63973;stroke-width:4}
 .jb-corps{fill:#6B3E26;transition:fill .3s}
-.jb-bleu .jb-corps{fill:#1565D8}
+.jb-fatha{fill:#6B3E26;transition:fill .3s}
+.jb-fat{transition:transform .3s}
+.jb-bleu .jb-corps,.jb-bleu .jb-fatha{fill:#1565D8}
 .jb-lettre{transform-box:fill-box;transform-origin:50% 80%}
 .jb-lettre.saute{animation:jb-saute 1s ease-out}
 .jb-lettre.non{animation:jb-non .55s}
