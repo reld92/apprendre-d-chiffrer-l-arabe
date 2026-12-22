@@ -130,6 +130,13 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .choixmots.choix4{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.choix4 .qm{padding:10px}
 @media(max-width:720px){.cartes.mots4,.choixmots.choix4{grid-template-columns:repeat(2,minmax(0,1fr))}.reps.r8{gap:5px}.reps.r8 span{width:34px;height:34px}.mots4 small{font-size:14px}}
 .qm{position:relative}.qm.bon::after{content:"";position:absolute;top:-12px;right:-8px;width:52px;height:52px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 6px rgba(107,62,38,.3);background:#2E9E5B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/44px no-repeat;animation:coche .35s ease-out}
+.plbac{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 28px;direction:rtl;min-height:112px}.plbac .btn{direction:ltr}
+.pllet{width:112px;height:112px;display:flex;align-items:center;justify-content:center;font-size:80px;line-height:1;padding:16px 0 0;color:var(--choco);background:#fff;border:4px solid var(--abricot);border-radius:26px;box-shadow:0 5px 0 var(--abricot);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pllet.sel{background:var(--soleil);border-color:var(--choco)}.pllet.part{opacity:.35}.pllet.parle{animation:hop .5s}
+.plvol{position:fixed;z-index:999;margin:0;pointer-events:none;box-shadow:0 12px 22px rgba(107,62,38,.35)}
+.plmot{display:flex;align-items:center;justify-content:center;width:100%;height:1.6em}.pl:not(.bon) .plmot{border:3px dashed #D9B58F;border-radius:16px;background:#fff}.pl.vise{border-style:solid;border-color:var(--choco);background:var(--soleil)}
+/* téléphone : lettres et 4 dessins visibles ensemble, les lettres restent en haut si on fait défiler */
+@media(max-width:720px),(max-height:560px){.pllet{width:80px;height:80px;font-size:58px;padding-top:12px;border-radius:20px}.plbac{min-height:90px;position:sticky;top:0;z-index:5;background:#FFF6E9}.msg.plmsg.qmsg{font-size:17px;min-height:26px;margin:0 0 10px}.choix4 .pl{padding:6px;gap:4px}.pl .motsvg{width:min(100%,122px)}.pl .plmot{font-size:32px;height:42px;line-height:1}}
 @keyframes coche{from{transform:scale(0)}70%{transform:scale(1.2)}to{transform:scale(1)}}
 .msg.qmsg{text-align:center;font-size:24px;min-height:36px;margin:0 0 12px}.qmsg.oui{color:#24794A}
 .qm.bon{border-style:solid;border-color:#4fae74;background:var(--menthe);animation:hop .5s}.qm.non{animation:shake .4s}
@@ -372,7 +379,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ico=(n,c='ico')=>`<svg class="${c}" aria-hidden="true"><use href="#${n}"/></svg>`;
 const spk=(lang,t,sm,au)=>`<button class="spk${sm?' sm':''}" data-say="${lang}" data-t="${t}"${au?` data-audio="${au}"`:''} aria-label="Écouter">${ico('i-son')}</button>`;
 /* consignes lues par Randa (une par type d'écran) */
-const CONS={ecoute:'media/consigne-ecoute-repete.mp3',tracer:'media/consigne-trace-lettre.mp3',complete:'media/consigne-complete-mots.mp3',quelmot:'media/consigne-quel-mot.mp3',fin:'media/consigne-bravo.mp3',lisl:'media/consigne-lis-lettres.mp3',essaie:'media/consigne-essaie-encore.mp3'};
+const CONS={ecoute:'media/consigne-ecoute-repete.mp3',tracer:'media/consigne-trace-lettre.mp3',complete:'media/consigne-complete-mots.mp3',quelmot:'media/consigne-quel-mot.mp3',fin:'media/consigne-bravo.mp3',lisl:'media/consigne-lis-lettres.mp3',essaie:'media/consigne-essaie-encore.mp3',place:'media/consigne-amene-lettre.mp3'};
 let consA=null;
 function joueCons(au,ensuite){try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();const a=new Audio(au);consA=a;if(ensuite)a.onended=()=>{if(consA===a)ensuite()};a.play().catch(()=>{if(ensuite&&consA===a)ensuite()})}
 
@@ -472,6 +479,8 @@ const qmItems=st=>st.revi?REVI[st.i]:cmplItems(st.i).filter(x=>x.audio);
 /* tirage vraiment au hasard (shuf redonne le même ordre à chaque séance), sans deux fois le même mot de suite */
 const hasard=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const tirage=(nb,n)=>{let q;do{q=hasard([...Array(nb)].map((_,k)=>k%n))}while(q.some((x,k)=>k&&x==q[k-1])||q.every((x,k)=>x==q[k%n]));return q};
+/* « Amène la lettre jusqu'au bon dessin » : indices de SON proposés ; les dessins sont ceux de REVI (dernier exercice avant les fiches) */
+const PLACE={1:[0,1]};
 const LIRE={1:[0,1]}; // lecture : indices de SON mélangés (leçon 2 : أَ et بَ)
 const SON={0:{ar:'أَ',dit:'a',audio:'media/alif-a.mp3?v=2'},1:{ar:'بَ',dit:'ba',audio:'media/ba-ba.mp3'}};
 const illImg=(i,cls='ill')=>ILL[i]?`<div class="${cls}">${ILL[i]}</div>`:'';
@@ -592,7 +601,7 @@ function build(n){
  seed=n*7919+13;const I=info(n),p=me(),S=[];
  const intro=(titre,texte,voix,big)=>S.push({k:'intro',titre,texte,voix,big});
  if(I.t=='L'){const ls=I.l,a=ls[0],pool=learned(n),prev=learned(n-1),deux=ls.length>1;
-  const lec=i=>{if(VID[i])S.push({k:'video',i});if(MOT[i]||SON[i])S.push({k:'ecoute',i});if(MODELE[i]&&STROKES[i])S.push({k:'tracer',i});if(VID2[i])S.push({k:'video',i,v:2});if(REVI[i]){S.push({k:'mots',i});S.push({k:'quelmot',i,revi:1})}if(LIRE[i]&&LIRE[i].every(x=>SON[x]))S.push({k:'lisl',i});if(CMPL[i]&&MOT[i]&&SON[i]&&MODELE[i]&&STROKES[i]&&MOT[i].ar.startsWith(SON[i].ar))S.push({k:'complete',i});if(cmplItems(i).filter(x=>x.audio).length>=2)S.push({k:'quelmot',i})};
+  const lec=i=>{if(VID[i])S.push({k:'video',i});if(MOT[i]||SON[i])S.push({k:'ecoute',i});if(MODELE[i]&&STROKES[i])S.push({k:'tracer',i});if(VID2[i])S.push({k:'video',i,v:2});if(REVI[i]){S.push({k:'mots',i});S.push({k:'quelmot',i,revi:1})}if(LIRE[i]&&LIRE[i].every(x=>SON[x]))S.push({k:'lisl',i});if(CMPL[i]&&MOT[i]&&SON[i]&&MODELE[i]&&STROKES[i]&&MOT[i].ar.startsWith(SON[i].ar))S.push({k:'complete',i});if(cmplItems(i).filter(x=>x.audio).length>=2)S.push({k:'quelmot',i});if(PLACE[i]&&REVI[i])S.push({k:'place',i})};
   if(VID[a])lec(a);
   if(VID[a]&&!deux){S.push({k:'fin'});return S}
   intro(`Séance ${n}`,deux?`Aujourd'hui, tu rencontres deux lettres : <b class="ar" lang="ar" style="font-size:1.4em;line-height:0;unicode-bidi:isolate">${syl(ls[0])}</b> et <b class="ar" lang="ar" style="font-size:1.4em;line-height:0;unicode-bidi:isolate">${syl(ls[1])}</b>. Le petit trait au-dessus, la <b>fatha</b>, donne le son « a ».`:`Aujourd'hui, tu rencontres une nouvelle lettre : <b class="ar" lang="ar" style="font-size:1.4em;line-height:0;unicode-bidi:isolate">${syl(a)}</b>. Le petit trait au-dessus, la <b>fatha</b>, donne le son « a ».`,deux?`Séance ${n}. Aujourd'hui, tu vas apprendre deux lettres : ${LT[ls[0]].nom} et ${LT[ls[1]].nom}.`:`Séance ${n}. Aujourd'hui, tu vas apprendre une nouvelle lettre : ${LT[a].nom}.`,ls.map(i=>syl(i)).reverse().join(' '));
@@ -716,6 +725,14 @@ function seance(){
   :`<div style="text-align:center;margin:6px 0 12px"><button class="spk" style="width:76px;height:76px" data-act="qmson" aria-label="Réécouter le mot">${ico('i-son')}</button></div>
   <p class="msg qmsg" id="msg" aria-live="polite"></p>
   <div class="choixmots${st.revi?' choix4':''}">${(st.ord||its.map((_,k)=>k)).map(k=>{const it=its[k];return `<button class="motcard qm" data-qm="${k}" aria-label="${it.fr}"><span class="motsvg">${it.svg}</span><span class="ar qmar" lang="ar">${st.revi?bleu1(it.ar):it.ar}</span></button>`}).join('')}</div>`}`}
+ if(k=='place'){const its=REVI[st.i];
+  if(!st.ord){st.ord=hasard(its.map((_,x)=>x));st.lets=hasard(PLACE[st.i]);st.ok=[];st.sel=null}
+  /* consigne lue par Randa (CONS.place), jamais de voix de synthèse */
+  const t="Amène la lettre jusqu'au bon dessin";
+  h=`${CONS.place?cons(t,0,CONS.place):`<div class="consigne"><h2>${t}</h2></div>`}
+  <div class="plbac" id="plbac">${plBac(st)}</div>
+  <p class="msg qmsg plmsg${plFini(st)?' oui':''}" id="msg" aria-live="polite">${plFini(st)?PLBRAVO:''}</p>
+  <div class="choixmots choix4">${st.ord.map(x=>{const it=its[x],ok=st.ok.includes(x);return `<button class="motcard qm pl${ok?' bon':''}" data-plc="${x}" aria-label="${it.fr}"><span class="motsvg">${it.svg}</span><span class="ar qmar plmot" lang="ar">${ok?bleu1(it.ar):''}</span></button>`}).join('')}</div>`}
  if(k=='complete'){const i=st.i,L=LT[i],N=SON[i],its=(CMPL[i]||[{m:i}]).map(x=>x.m!=null?MOT[x.m]:x),j=st.j||0;
   const mot=(it,k)=>{const reste=it.ar.slice(N.ar.length),cur=k==j,fait=k<j;
    const svg=`<svg${cur?' id="tr"':''} class="niv2${fait?' fini':''}" viewBox="-200 0 370 275" ${cur?`aria-label="Mot à compléter : trace ${L.nom} avec la fatha avec ton doigt"`:'aria-hidden="true"'}>${fait?'':'<rect class="case" x="84" y="8" width="60" height="232" rx="16"/>'}<line class="ligecr" x1="-190" x2="162" y1="221.5" y2="221.5"/><text class="reste" x="84" y="221.5" direction="rtl" lang="ar">${reste}</text>${MODELE[i]}${k>j?STROKES[i].map(t=>`<path class="g" d="${t[0]}"/>`).join(''):''}</svg>`;
@@ -800,7 +817,9 @@ function seance(){
  if(k=='tracer'&&$('#tr')){const r=st.rep||0,{F,NF,NB,forme}=planTrace(st.i);if(r%NF==0)setTimeout(crayonDemo,500);trace(st.i,{st:forme(r).st,demo:false,demoAll:false,done:()=>{st.rep=r+1;const m=$('#msg'),reste=NF-st.rep%NF,fin=st.rep>=NB,suite=!fin&&reste==NF;if(m)m.textContent=fin?(F.length>1?'Bravo !':'Bravo ! Cinq fois !'):suite?'Bravo !':'Bravo ! Encore '+reste+' fois.';say(fin?(F.length>1?'Bravo !':'Bravo ! Tu as tracé la lettre cinq fois !'):suite?'Bravo !':['Bravo !','Super !','Très bien !'][r%3]);setTimeout(()=>{if(Z&&Z.S[Z.i]===st)seance()},1100)}})}
  if(k=='relie')fils();
  if(k=='quiz'){const q=st.qs[Z.q];if(q&&(q.t=='son'||q.t=='mot2'))setTimeout(()=>say(q.s,'ar'),400);if(q&&q.t=='mot')setTimeout(()=>say(q.w,'ar'),400)}
- window.scrollTo(0,0)}
+ window.scrollTo(0,0);
+ if(k=='place'){const c=$('.choix4'),y=c.getBoundingClientRect().bottom+12-innerHeight;if(y>0)window.scrollBy(0,y)} // petit écran : lettres et dessins visibles ensemble
+}
 
 /* ---------- quiz ---------- */
 function quizHtml(st){const qs=st.qs;
@@ -835,6 +854,30 @@ let motA=null;
 /* un seul mot programmé à la fois : le mot n'est dit qu'une fois par question (sauf erreur ou haut-parleur) */
 let qmT=0;const qmDans=ms=>{clearTimeout(qmT);qmT=setTimeout(qmJoue,ms)};
 function qmJoue(){clearTimeout(qmT);const st=Z&&Z.S[Z.i];if(!st||st.k!='quelmot'||st.bloque||!st.seq||st.q>=st.seq.length)return;const it=qmItems(st)[st.seq[st.q]];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA){consA.pause();consA=null}motA=new Audio(it.audio);motA.play().catch(()=>{})}
+/* ---------- amener la lettre jusqu'au dessin (doigt, souris, ou toucher la lettre puis le dessin) ---------- */
+const PLBRAVO='Bravo ! Tu as trouvé toutes les lettres.';
+const plFini=st=>st.ok.length>=REVI[st.i].length;
+const plBac=st=>plFini(st)?`<button class="btn alt" data-act="rejouerpl">${ico('i-redo')} Rejouer</button>`
+ :st.lets.map(x=>`<button class="ar pllet${st.sel===x?' sel':''}" lang="ar" data-pll="${x}" aria-label="La lettre ${LT[x].nom}">${SON[x].ar}</button>`).join('');
+const plSel=(st,x)=>{st.sel=x;$$('.pllet').forEach(e=>e.classList.toggle('sel',+e.dataset.pll===x))};
+function plPose(st,x,c){const k=+c.dataset.plc,it=REVI[st.i][k],m=$('#msg');if(st.ok.includes(k))return;plSel(st,null);
+ if(it.ar[0]==SON[x].ar[0]){st.ok.push(k);c.classList.add('bon');c.querySelector('.plmot').innerHTML=bleu1(it.ar);m.classList.add('oui');m.textContent=['Bravo !','Oui, bien joué !','Super !'][st.ok.length%3];motDit(c,it);
+  if(plFini(st)){m.textContent=PLBRAVO;$('#plbac').innerHTML=plBac(st)}}
+ else{c.classList.remove('non');void c.offsetWidth;c.classList.add('non');m.classList.remove('oui');m.textContent='Essaie encore !';joueCons(CONS.essaie,()=>{if(Z&&Z.S[Z.i]===st)motDit(c,it)})}}
+let plD=null,plClic=0;
+const plCible=(x,y)=>{const e=document.elementFromPoint(x,y),c=e&&e.closest('[data-plc]');return c&&!c.classList.contains('bon')?c:null};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.pllet');if(!b||plD||e.button)return;
+ plD={b,id:e.pointerId,x:e.clientX,y:e.clientY,st:Z.S[Z.i],f:null,c:null};try{b.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener('pointermove',e=>{const d=plD;if(!d||e.pointerId!=d.id)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
+ if(!d.f){if(Math.hypot(dx,dy)<8)return;const r=d.b.getBoundingClientRect();d.f=d.b.cloneNode(true);d.f.removeAttribute('data-pll');d.f.className='ar pllet plvol';d.f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(d.f);d.b.classList.add('part');plSel(d.st,null)}
+ d.f.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`;
+ const c=plCible(e.clientX,e.clientY);if(c!=d.c){if(d.c)d.c.classList.remove('vise');if(c)c.classList.add('vise');d.c=c}});
+const plFin=e=>{const d=plD;if(!d||e.pointerId!=d.id)return;plD=null;if(!d.f)return;
+ plClic=Date.now();d.b.classList.remove('part');if(d.c)d.c.classList.remove('vise');
+ const c=e.type=='pointerup'&&Z&&Z.S[Z.i]===d.st&&d.c&&d.c.isConnected?d.c:null,x=+d.b.dataset.pll,juste=c&&REVI[d.st.i][+c.dataset.plc].ar[0]==SON[x].ar[0];
+ if(juste)d.f.remove();else{d.f.style.transition='transform .3s ease-out';d.f.style.transform='none';setTimeout(()=>d.f.remove(),300)}
+ if(c)plPose(d.st,x,c)};
+document.addEventListener('pointerup',plFin);document.addEventListener('pointercancel',plFin);
 function motDit(b,M){try{speechSynthesis.cancel()}catch(e){}
  b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle');
  if(motA)motA.pause();if(consA)consA.pause();motA=new Audio(M.audio);motA.play().catch(()=>say(M.ar,'ar'));
@@ -990,6 +1033,8 @@ document.addEventListener('click',e=>{
  if(d.qm!=null){const st=Z.S[Z.i];if(st.bloque)return;const k=+d.qm;
   if(k===st.seq[st.q]){clearTimeout(qmT);if(consA){consA.pause();consA=null}st.bloque=true;b.classList.add('bon');$('#msg').classList.add('oui');$('#msg').textContent=['Bravo !','Oui, bien joué !','Super !'][st.q%3];setTimeout(()=>{st.bloque=false;st.q++;if(Z.S[Z.i]===st)seance()},1300)}
   else{b.classList.remove('non');void b.offsetWidth;b.classList.add('non');$('#msg').textContent='Essaie encore !';clearTimeout(qmT);joueCons(CONS.essaie,()=>qmDans(250))}return}
+ if(d.pll!=null){if(Date.now()-plClic<350)return;plSel(st,+d.pll);sonTrace(b,+d.pll);return}
+ if(d.plc!=null){if(st.sel!=null&&!b.classList.contains('bon'))plPose(st,st.sel,b);else motDit(b,REVI[st.i][+d.plc]);return}
  if(d.motc!=null){const st=Z.S[Z.i],it=(CMPL[st.i]||[{m:st.i}])[+d.motc];motDit(b,it.m!=null?MOT[it.m]:it);return}
  if(d.son!=null){sonTrace(b,+d.son);return}
  if(d.lisreset!=null){const st=Z.S[Z.i];st.cur=0;st.seq=null;seance();return}
@@ -1015,6 +1060,7 @@ document.addEventListener('click',e=>{
  if(a=='retrace'){st.rep=0;seance();return}
  if(a=='recompl'){st.j=0;seance();return}
  if(a=='qmson'){qmJoue();return}
+ if(a=='rejouerpl'){st.ord=null;seance();return}
  if(a=='rejouerqm'){st.seq=null;seance();return}
  if(a=='reset'&&T&&T.upd){T.cur=0;T.upd();$('#msg').textContent='';demo()}
  if(a=='tcreset'&&T&&T.reset)T.reset();
