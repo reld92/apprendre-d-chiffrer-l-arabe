@@ -129,6 +129,9 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .mots4,.choix4{direction:rtl}.cartes.mots4{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.mots4 .motcard{padding:10px}.mots4 .motsvg,.choix4 .motsvg{border-radius:20px}.mots4 .motbulle{padding:0 8px 8px;width:100%}.mots4 .motar{font-size:clamp(44px,7vw,64px)}.mots4 small{font-size:16px}
 .choixmots.choix4{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.choix4 .qm{padding:10px}
 @media(max-width:720px){.cartes.mots4,.choixmots.choix4{grid-template-columns:repeat(2,minmax(0,1fr))}.reps.r8{gap:5px}.reps.r8 span{width:34px;height:34px}.mots4 small{font-size:14px}}
+.qm{position:relative}.qm.bon::after{content:"";position:absolute;top:-12px;right:-8px;width:52px;height:52px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 6px rgba(107,62,38,.3);background:#2E9E5B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/44px no-repeat;animation:coche .35s ease-out}
+@keyframes coche{from{transform:scale(0)}70%{transform:scale(1.2)}to{transform:scale(1)}}
+.msg.qmsg{text-align:center;font-size:24px;min-height:36px;margin:0 0 12px}.qmsg.oui{color:#24794A}
 .qm.bon{border-style:solid;border-color:#4fae74;background:var(--menthe);animation:hop .5s}.qm.non{animation:shake .4s}
 .tbtn{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}.tbtn .btn{padding:8px 12px;font-size:15px;min-height:40px}
 .fiche-box{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;background:var(--creme);border:2px dashed var(--abricot);border-radius:6px 22px 6px 22px;padding:14px 18px}
@@ -369,9 +372,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ico=(n,c='ico')=>`<svg class="${c}" aria-hidden="true"><use href="#${n}"/></svg>`;
 const spk=(lang,t,sm,au)=>`<button class="spk${sm?' sm':''}" data-say="${lang}" data-t="${t}"${au?` data-audio="${au}"`:''} aria-label="Écouter">${ico('i-son')}</button>`;
 /* consignes lues par Randa (une par type d'écran) */
-const CONS={ecoute:'media/consigne-ecoute-repete.mp3',tracer:'media/consigne-trace-lettre.mp3',complete:'media/consigne-complete-mots.mp3',quelmot:'media/consigne-quel-mot.mp3',fin:'media/consigne-bravo.mp3',lisl:'media/consigne-lis-lettres.mp3'};
+const CONS={ecoute:'media/consigne-ecoute-repete.mp3',tracer:'media/consigne-trace-lettre.mp3',complete:'media/consigne-complete-mots.mp3',quelmot:'media/consigne-quel-mot.mp3',fin:'media/consigne-bravo.mp3',lisl:'media/consigne-lis-lettres.mp3',essaie:'media/consigne-essaie-encore.mp3'};
 let consA=null;
-function joueCons(au,ensuite){try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();const a=new Audio(au);consA=a;if(ensuite)a.onended=()=>{if(consA===a)ensuite()};a.play().catch(()=>{if(ensuite)ensuite()})}
+function joueCons(au,ensuite){try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();const a=new Audio(au);consA=a;if(ensuite)a.onended=()=>{if(consA===a)ensuite()};a.play().catch(()=>{if(ensuite&&consA===a)ensuite()})}
 
 /* ---------- voix ---------- */
 let voix=[];
@@ -711,8 +714,8 @@ function seance(){
   <div class="reps${st.revi?' r8':''}" aria-label="${Math.min(st.q,NB)} sur ${NB}">${st.seq.map((_,k)=>`<span class="${k<st.q?'ok':k==st.q?'cur':''}">${k<st.q?ico('i-etoile'):k+1}</span>`).join('')}</div>
   ${fini?`<div class="motcard tracecard"><div class="tracetxt"><h3>Bravo ! Tu as reconnu tous les mots.</h3><span class="tbtn"><button class="btn alt" data-act="rejouerqm">${ico('i-redo')} Rejouer</button></span></div></div>`
   :`<div style="text-align:center;margin:6px 0 12px"><button class="spk" style="width:76px;height:76px" data-act="qmson" aria-label="Réécouter le mot">${ico('i-son')}</button></div>
-  <div class="choixmots${st.revi?' choix4':''}">${(st.ord||its.map((_,k)=>k)).map(k=>{const it=its[k];return `<button class="motcard qm" data-qm="${k}" aria-label="${it.fr}"><span class="motsvg">${it.svg}</span><span class="ar qmar" lang="ar">${st.revi?bleu1(it.ar):it.ar}</span></button>`}).join('')}</div>
-  <p class="msg" id="msg" aria-live="polite" style="text-align:center"></p>`}`}
+  <p class="msg qmsg" id="msg" aria-live="polite"></p>
+  <div class="choixmots${st.revi?' choix4':''}">${(st.ord||its.map((_,k)=>k)).map(k=>{const it=its[k];return `<button class="motcard qm" data-qm="${k}" aria-label="${it.fr}"><span class="motsvg">${it.svg}</span><span class="ar qmar" lang="ar">${st.revi?bleu1(it.ar):it.ar}</span></button>`}).join('')}</div>`}`}
  if(k=='complete'){const i=st.i,L=LT[i],N=SON[i],its=(CMPL[i]||[{m:i}]).map(x=>x.m!=null?MOT[x.m]:x),j=st.j||0;
   const mot=(it,k)=>{const reste=it.ar.slice(N.ar.length),cur=k==j,fait=k<j;
    const svg=`<svg${cur?' id="tr"':''} class="niv2${fait?' fini':''}" viewBox="-200 0 370 275" ${cur?`aria-label="Mot à compléter : trace ${L.nom} avec la fatha avec ton doigt"`:'aria-hidden="true"'}>${fait?'':'<rect class="case" x="84" y="8" width="60" height="232" rx="16"/>'}<line class="ligecr" x1="-190" x2="162" y1="221.5" y2="221.5"/><text class="reste" x="84" y="221.5" direction="rtl" lang="ar">${reste}</text>${MODELE[i]}${k>j?STROKES[i].map(t=>`<path class="g" d="${t[0]}"/>`).join(''):''}</svg>`;
@@ -831,7 +834,7 @@ function sonTrace(b,i){const M=SON[i];try{speechSynthesis.cancel()}catch(e){}if(
 let motA=null;
 /* un seul mot programmé à la fois : le mot n'est dit qu'une fois par question (sauf erreur ou haut-parleur) */
 let qmT=0;const qmDans=ms=>{clearTimeout(qmT);qmT=setTimeout(qmJoue,ms)};
-function qmJoue(){clearTimeout(qmT);const st=Z&&Z.S[Z.i];if(!st||st.k!='quelmot'||st.bloque||!st.seq||st.q>=st.seq.length)return;const it=qmItems(st)[st.seq[st.q]];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();motA=new Audio(it.audio);motA.play().catch(()=>{})}
+function qmJoue(){clearTimeout(qmT);const st=Z&&Z.S[Z.i];if(!st||st.k!='quelmot'||st.bloque||!st.seq||st.q>=st.seq.length)return;const it=qmItems(st)[st.seq[st.q]];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA){consA.pause();consA=null}motA=new Audio(it.audio);motA.play().catch(()=>{})}
 function motDit(b,M){try{speechSynthesis.cancel()}catch(e){}
  b.classList.remove('parle');void b.offsetWidth;b.classList.add('parle');
  if(motA)motA.pause();if(consA)consA.pause();motA=new Audio(M.audio);motA.play().catch(()=>say(M.ar,'ar'));
@@ -985,8 +988,8 @@ document.addEventListener('click',e=>{
  if(d.mot!=null){motDit(b,MOT[+d.mot]);return}
  if(d.revi!=null){motDit(b,REVI[st.i][+d.revi]);return}
  if(d.qm!=null){const st=Z.S[Z.i];if(st.bloque)return;const k=+d.qm;
-  if(k===st.seq[st.q]){clearTimeout(qmT);st.bloque=true;b.classList.add('bon');$('#msg').textContent=['Bravo !','Oui, bien joué !','Super !'][st.q%3];setTimeout(()=>{st.bloque=false;st.q++;if(Z.S[Z.i]===st)seance()},900)}
-  else{b.classList.remove('non');void b.offsetWidth;b.classList.add('non');$('#msg').textContent='Pas tout à fait. Écoute encore !';qmDans(500)}return}
+  if(k===st.seq[st.q]){clearTimeout(qmT);if(consA){consA.pause();consA=null}st.bloque=true;b.classList.add('bon');$('#msg').classList.add('oui');$('#msg').textContent=['Bravo !','Oui, bien joué !','Super !'][st.q%3];setTimeout(()=>{st.bloque=false;st.q++;if(Z.S[Z.i]===st)seance()},1300)}
+  else{b.classList.remove('non');void b.offsetWidth;b.classList.add('non');$('#msg').textContent='Essaie encore !';clearTimeout(qmT);joueCons(CONS.essaie,()=>qmDans(250))}return}
  if(d.motc!=null){const st=Z.S[Z.i],it=(CMPL[st.i]||[{m:st.i}])[+d.motc];motDit(b,it.m!=null?MOT[it.m]:it);return}
  if(d.son!=null){sonTrace(b,+d.son);return}
  if(d.lisreset!=null){const st=Z.S[Z.i];st.cur=0;st.seq=null;seance();return}
