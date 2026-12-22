@@ -473,7 +473,7 @@ const MODELE={0:"<g class=\"modele\" transform=\"translate(90.9 221.5) scale(0.1
 MOT[1]={ar:'بَقَرَة',fr:'la vache',audio:'media/baqara.mp3',dit:'baqara',svg:ILL[1].replace(/role="img"[^>]*?>/,'aria-hidden="true">')};
 /* ta attaché un peu allongé (Randa, 22/12), comme sur la fiche */
 MOT[2]={ar:'تَـمْر',fr:'les dattes',audio:'media/tamr.mp3',dit:'tamr',svg:ILL[2].replace(/role="img"[^>]*?>/,'aria-hidden="true">')};
-MOT[3]={ar:'ثَـعْلَب',fr:'le renard',audio:'media/thalab.mp3',dit:'thalab',svg:ILL[3].replace(/role="img"[^>]*?>/,'aria-hidden="true">')};
+MOT[3]={ar:'ثَـعْلَب',fr:'le renard',audio:'media/thalab.mp3?v=2',dit:'thalab',svg:ILL[3].replace(/role="img"[^>]*?>/,'aria-hidden="true">')};
 /* lettres à tracer sous deux formes : une ligne de cases par forme (forme ouverte = une lettre vient après) */
 const FORMES={1:[{ar:'بَ',modele:MODELE[1],st:STROKES[1]},
  {ar:'بَـ',modele:"<g class=\"modele\" transform=\"translate(127 181) scale(0.13 -0.13)\"><path d=\"M-520 255H65Q155 255 207.0 278.5Q259 302 259 317Q259 336 228.5 360.5Q198 385 167 395L256 621Q286 575 299.5 519.0Q313 463 313 405Q313 304 278.0 211.0Q243 118 181.5 59.0Q120 0 43 0H-520Q-536 0 -547 23Q-558 46 -563.5 76.5Q-569 107 -569 131Q-569 166 -557 210.5Q-545 255 -520 255Z\"/><path d=\"M-17 -135Q53 -182 98 -250L-17 -364Q-62 -299 -131 -250Z\"/><path class=\"mf\" d=\"M-46 1024 0 1152 302 1303 258 1176Z\" transform=\"translate(-37 -350)\"/></g>",
@@ -514,7 +514,7 @@ const PLACE={1:[0,1],2:[0,1,2],3:[0,1,2,3]};
 /* jeu « Lance les balles ! » (jeu-balles.js) : ba ou ta, en dernier exercice ; consigne lue par Randa : CONS.balles */
 const BALLES={2:{ba:1,ta:2}};let jeuB=null;
 const LIRE={1:[0,1],2:[0,1,2],3:[0,1,2,3]}; // lecture : indices de SON mélangés (toutes les lettres déjà vues)
-const SON={0:{ar:'أَ',dit:'a',audio:'media/alif-a.mp3?v=2'},1:{ar:'بَ',dit:'ba',audio:'media/ba-ba.mp3'},2:{ar:'تَ',dit:'ta',audio:'media/ta-ta.mp3'},3:{ar:'ثَ',dit:'tha',audio:'media/tha-tha.mp3'}};
+const SON={0:{ar:'أَ',dit:'a',audio:'media/alif-a.mp3?v=2'},1:{ar:'بَ',dit:'ba',audio:'media/ba-ba.mp3'},2:{ar:'تَ',dit:'ta',audio:'media/ta-ta.mp3'},3:{ar:'ثَ',dit:'tha',audio:'media/tha-tha.mp3?v=2'}};
 const illImg=(i,cls='ill')=>ILL[i]?`<div class="${cls}">${ILL[i]}</div>`:'';
 const illOf=n=>{const s=info(n).ar||'';for(const ch of s){const i=LT.findIndex(l=>l.c==ch);if(ILL[i])return i}return -1};
 
