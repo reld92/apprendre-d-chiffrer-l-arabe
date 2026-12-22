@@ -486,7 +486,7 @@ const MAISON=`<svg viewBox="0 0 240 200" aria-hidden="true"><rect width="240" he
 <path d="M 186 186 q -4 -18 6 -22 q 10 -2 12 10 q 8 -4 10 6 q 2 6 -4 6" fill="#9ED28A"/>
 </g></svg>`;
 const REVI={1:[MOT[0],CMPL[0][1],MOT[1],{ar:'بَيْت',fr:'la maison',svg:MAISON,audio:'media/bayt.mp3'}]};
-/* leçon 3 : un seul mot en ta pour l'instant, donc un mot de chaque leçon + la maison ; « تَاج » (la couronne) pourra s'ajouter quand Randa l'aura enregistré */
+/* leçon 3 : un seul mot en ta pour l'instant, donc un mot de chaque leçon + la maison */
 REVI[2]=[MOT[0],MOT[1],REVI[1][3],MOT[2]];
 const qmItems=st=>st.revi?REVI[st.i]:cmplItems(st.i).filter(x=>x.audio);
 /* tirage vraiment au hasard (shuf redonne le même ordre à chaque séance), sans deux fois le même mot de suite */
