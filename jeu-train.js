@@ -1,8 +1,9 @@
 /* Jeu « Le petit train » : un parcours de gare en gare. À chaque gare, l'enfant entend une suite de sons
-   et met les lettres dans les wagons, de droite à gauche. Quand le train est bien chargé, il repart.
-   JeuTrain(el, {lettres:[{ar,nom,audio}], sons:{essaie,consigne}, gares:[2,2,3,3,4,4], fin}) ; retourne {arrete()}
+   et met les lettres dans les wagons, de droite à gauche. Il touche « J'ai fini » : si le train est bien chargé, il repart.
+   Rien n'est jugé avant « J'ai fini » ; une lettre posée se touche pour être enlevée.
+   JeuTrain(el, {lettres:[{ar,nom,audio}], sons:{essaie,consigne}, gares:[2,2,3,3,3,3], fin}) ; retourne {arrete()}
    Une lettre se glisse sur un wagon, ou se touche (elle va dans le prochain wagon vide). Aucune voix de synthèse. */
-function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,4,4],fin}={}){
+function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,3,3],fin}={}){
  const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,BR='#6B3E26';
  const COUL=['#3DB489','#F4823A','#9B6BD3','#3D8FD1'],RAIL=262,PAS=76; // RAIL : hauteur des roues ; PAS : longueur d'un wagon
  const HP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#6B3E26"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#6B3E26" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
@@ -15,7 +16,7 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,4,4],fin}={}){
  /* la carte : la voie serpente du bas vers le haut */
  const VOIE='M352 262H100C28 262 28 172 100 172H300C372 172 372 82 300 82H64';
  const maison=(k)=>`<g stroke="${BR}" stroke-width="2.5" stroke-linejoin="round"><rect x="-13" y="-20" width="26" height="20" fill="#FFF6E9"/><path d="M-18 -19L0 -36L18 -19Z" fill="${COUL[k%4]}"/><path d="M-4 0V-11H4V0" fill="${BR}"/></g>`;
- el.innerHTML=`<div class="jt"><div class="jt-tete">${sons.consigne?`<button class="jt-spk" aria-label="Écouter la consigne">${HP}</button>`:''}<h2>Écoute, puis mets les lettres dans les wagons, en commençant par la droite.</h2></div>
+ el.innerHTML=`<div class="jt"><div class="jt-tete">${sons.consigne?`<button class="jt-spk" aria-label="Écouter la consigne">${HP}</button>`:''}<h2>Écoute, puis mets les lettres dans les wagons, en commençant par la droite. Quand tu as fini, touche «\u00a0J'ai\u00a0fini\u00a0».</h2></div>
  <div class="jt-scene"><svg viewBox="0 0 400 300" aria-hidden="true">
   <g class="jt-gare" style="display:none"><rect x="-900" y="-300" width="2200" height="900" fill="#BFE6F5"/>${nuage(70,48,1)}${nuage(300,34,.8)}${nuage(-160,60,1.1)}${nuage(560,54,1)}
    <path d="M-900 220Q-500 150 -160 206T160 196T480 204T900 190T1300 206V600H-900Z" fill="#A9DBA0"/><path d="M-900 252H1300V600H-900Z" fill="#8CCB86"/>${arbre(-90,226,1.1)}${arbre(-200,232,.9)}${arbre(470,228,1)}${arbre(560,234,1.2)}
@@ -28,8 +29,8 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,4,4],fin}={}){
     <g class="jt-sens"><g transform="translate(-6 5) scale(.4)">${loco}<g transform="translate(-2 0)">${wagon(0).replace('data-w="0"','').replace('jt-w','')}</g></g></g></g></g>
  </svg><div class="jt-voile"><button class="jt-btn">Jouer</button></div></div>
  <div class="jt-bac">${lettres.map((l,i)=>`<button class="jt-l ar" lang="ar" data-l="${i}" aria-label="La lettre ${l.nom}">${l.ar}</button>`).join('')}</div>
- <div class="jt-bas"><button class="jt-rep" disabled>${HP}Répète</button></div><p class="jt-msg" aria-live="polite"></p></div>`;
- const $=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)],jt=$('.jt'),train=$('.jt-train'),petit=$('.jt-petit'),voie=$('.jt-voie'),msg=$('.jt-msg'),voile=$('.jt-voile'),btn=$('.jt-btn'),rep=$('.jt-rep'),LV=voie.getTotalLength();
+ <div class="jt-bas"><button class="jt-rep" disabled>${HP}Répète</button><button class="jt-ok" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>J'ai fini</button></div><p class="jt-msg" aria-live="polite"></p></div>`;
+ const $=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)],jt=$('.jt'),train=$('.jt-train'),petit=$('.jt-petit'),voie=$('.jt-voie'),msg=$('.jt-msg'),voile=$('.jt-voile'),btn=$('.jt-btn'),rep=$('.jt-rep'),ok=$('.jt-ok'),LV=voie.getTotalLength();
  let etat='arret',g=0,suite=[],mis=[],rate=0,mort=false,lecture=0,tire=null,expliquee=false,X=0,E=1; // etat : arret, carte, arrive, attend, verifie
 
  /* ---- sons ---- */
@@ -61,7 +62,7 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,4,4],fin}={}){
   petit.setAttribute('transform',`translate(${p.x} ${p.y})`);if(Math.abs(dx)>.4)$('.jt-sens').setAttribute('transform',dx<0?'scale(-1 1)':'')}
  const vue=carte=>{$('.jt-carte').style.display=carte?'':'none';$('.jt-gare').style.display=carte?'none':'';jt.classList.toggle('carte',carte)};
  const D=k=>LV*(.03+k*.94/gares.length);
- function voyage(de,a,apres){etat='carte';vue(true);poseGares();rep.disabled=true;posePetit(D(de));teuf(7);jt.classList.add('roule');
+ function voyage(de,a,apres){etat='carte';ok.disabled=true;vue(true);poseGares();rep.disabled=true;posePetit(D(de));teuf(7);jt.classList.add('roule');
   dans(300,()=>anime(1200,u=>posePetit(D(de)+(D(a)-D(de))*doux(u)),()=>{jt.classList.remove('roule');dans(200,apres)}))}
 
  /* ---- une gare ---- */
@@ -70,17 +71,17 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,4,4],fin}={}){
   const n=suite.length;E=Math.min(1.45,384/(106+PAS*n));X=200-E*(102-PAS*n-4)/2;
   train.innerHTML=loco+suite.map((_,i)=>wagon(i)).join('');dessine();
   roule(X-700,X,1100,()=>{rep.disabled=false;etat='attend';dessine();if(sons.consigne&&!expliquee){expliquee=true;tais();dis(sons.consigne,()=>dans(300,()=>etat=='attend'&&ditSuite()))}else{expliquee=true;ditSuite()}},u=>1-(1-u)**3)}
- function dessine(){const v=etat=='attend'?mis.indexOf(null):-1;$$('.jt-train .jt-w').forEach((w,i)=>{const t=w.querySelector('.jt-t'),aide=rate>=2&&mis[i]==null;
+ function dessine(){ok.disabled=etat!='attend'||mis.includes(null);const v=etat=='attend'?mis.indexOf(null):-1;$$('.jt-train .jt-w').forEach((w,i)=>{const t=w.querySelector('.jt-t'),aide=rate>=2&&mis[i]==null;
    t.textContent=mis[i]!=null?lettres[mis[i]].ar:aide?lettres[suite[i]].ar:'';t.classList.toggle('aide',aide);w.classList.toggle('vide',i==v);w.classList.toggle('plein',mis[i]!=null)})}
  function met(l,i){if(etat!='attend')return;if(i==null||mis[i]!=null)i=mis.indexOf(null);if(i<0)return;
-  mis[i]=l;bruit(420,240,.12,.16);msg.textContent='';if(!jt.classList.contains('parle')){tais();dis(lettres[l].audio)}
-  if(mis.includes(null)){dessine();return}
-  etat='verifie';dessine();dans(800,verifie)}
- function enleve(i){if(etat!='attend'||mis[i]==null)return;mis[i]=null;bruit(240,420,.12,.12);dessine()}
+  mis[i]=l;bruit(420,240,.12,.16);msg.classList.remove('oui');msg.classList.toggle('info',!g);msg.textContent=g?'':'Pour enlever une lettre, touche-la.';if(!jt.classList.contains('parle')){tais();dis(lettres[l].audio)}
+  dessine()}
+ function fini(){if(etat!='attend'||mis.includes(null)||tire)return;etat='verifie';dessine();tais();msg.classList.remove('info');verifie()}
+ function enleve(i){if(etat!='attend'||mis[i]==null)return;mis[i]=null;msg.textContent='';bruit(240,420,.12,.12);dessine()}
  function verifie(){const faux=mis.map((x,i)=>x!==suite[i]?i:-1).filter(i=>i>=0);
   if(!faux.length){msg.classList.add('oui');msg.textContent=['Bravo !','Super !','Oui, bien joué !'][g%3];train.classList.add('juste');
    ditSuite(()=>{siffle();dans(700,()=>roule(X,X+800,1000,()=>{train.classList.remove('juste');g++;msg.textContent='';voyage(g-1,g,()=>g<gares.length?arrive():final())},u=>u*u))});return}
-  rate++;bruit(240,90,.25,.2);msg.classList.remove('oui');msg.textContent='Essaie encore !';
+  rate++;bruit(240,90,.25,.2);msg.classList.remove('oui');msg.textContent='Essaie encore\u00a0!';
   faux.forEach(i=>{const w=$$('.jt-train .jt-w')[i];w.classList.add('non');dans(600,()=>w.classList.remove('non'))});
   dans(600,()=>{faux.forEach(i=>mis[i]=null);etat='attend';dessine();tais();dis(sons.essaie,()=>dans(250,()=>etat=='attend'&&ditSuite()))})}
  function depart(){g=0;$('.jt-fete').innerHTML='';voile.hidden=true;etat='carte';siffle();poseGares();posePetit(D(0));dans(calme?200:1100,arrive)}
@@ -100,6 +101,7 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,4,4],fin}={}){
  $('.jt-bac').addEventListener('pointercancel',lache);
  $('.jt-bac').addEventListener('click',e=>{const b=e.target.closest('.jt-l');if(b&&e.detail===0)met(+b.dataset.l)}); // clavier
  train.addEventListener('click',e=>{const w=e.target.closest('.jt-w');if(w)enleve(+w.dataset.w)});
+ ok.addEventListener('click',fini);
  rep.addEventListener('click',()=>{if(etat=='attend')ditSuite()});
  if(sons.consigne)$('.jt-spk').addEventListener('click',()=>{if(etat=='attend'||etat=='arret'){tais();dis(sons.consigne)}});
  btn.addEventListener('click',depart);
