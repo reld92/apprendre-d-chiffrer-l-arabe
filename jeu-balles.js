@@ -9,7 +9,7 @@ function JeuBalles(el,{sons,tours=8,fin}={}){
  const POINT='M521 726Q591 679 636 611L521 497Q476 562 407 611Z',FATHA='M-46 1024 0 1152 302 1303 258 1176Z';
  // repère 400 x 400 : lettre à gauche, réserve de balles à droite, à mi-hauteur (ni plus près du haut, ni du bas)
  const E=.19,LX=36,LY=268,DEP={x:340,y:206},R=20;
- const PLACES={ba:[{x:152,y:322}],ta:[{x:121,y:150},{x:183,y:150}]};  // les 2 points du ta ne se touchent jamais
+ const PLACES={ba:[{x:152,y:322}],ta:[{x:125,y:150},{x:179,y:150}]};  // les 2 points du ta ne se touchent jamais
  const COTE={ba:'bas',ta:'haut'},CIBLE={haut:{x:152,y:146},bas:{x:152,y:322}};
  const COUL=['#E63973','#FFD166','#3DB489','#F4823A','#9B6BD3'];
  const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
