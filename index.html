@@ -379,7 +379,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ico=(n,c='ico')=>`<svg class="${c}" aria-hidden="true"><use href="#${n}"/></svg>`;
 const spk=(lang,t,sm,au)=>`<button class="spk${sm?' sm':''}" data-say="${lang}" data-t="${t}"${au?` data-audio="${au}"`:''} aria-label="Écouter">${ico('i-son')}</button>`;
 /* consignes lues par Randa (une par type d'écran) */
-const CONS={ecoute:'media/consigne-ecoute-repete.mp3',tracer:'media/consigne-trace-lettre.mp3',complete:'media/consigne-complete-mots.mp3',quelmot:'media/consigne-quel-mot.mp3',fin:'media/consigne-bravo.mp3',lisl:'media/consigne-lis-lettres.mp3',essaie:'media/consigne-essaie-encore.mp3'};
+const CONS={ecoute:'media/consigne-ecoute-repete.mp3',tracer:'media/consigne-trace-lettre.mp3',complete:'media/consigne-complete-mots.mp3',quelmot:'media/consigne-quel-mot.mp3',fin:'media/consigne-bravo.mp3',lisl:'media/consigne-lis-lettres.mp3',essaie:'media/consigne-essaie-encore.mp3',place:'media/consigne-amene-lettre.mp3'};
 let consA=null;
 function joueCons(au,ensuite){try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();const a=new Audio(au);consA=a;if(ensuite)a.onended=()=>{if(consA===a)ensuite()};a.play().catch(()=>{if(ensuite&&consA===a)ensuite()})}
 
@@ -727,7 +727,7 @@ function seance(){
   <div class="choixmots${st.revi?' choix4':''}">${(st.ord||its.map((_,k)=>k)).map(k=>{const it=its[k];return `<button class="motcard qm" data-qm="${k}" aria-label="${it.fr}"><span class="motsvg">${it.svg}</span><span class="ar qmar" lang="ar">${st.revi?bleu1(it.ar):it.ar}</span></button>`}).join('')}</div>`}`}
  if(k=='place'){const its=REVI[st.i];
   if(!st.ord){st.ord=hasard(its.map((_,x)=>x));st.lets=hasard(PLACE[st.i]);st.ok=[];st.sel=null}
-  /* pas de haut-parleur tant que la consigne n'est pas enregistrée (CONS.place) : jamais de voix de synthèse */
+  /* consigne lue par Randa (CONS.place), jamais de voix de synthèse */
   const t="Amène la lettre jusqu'au bon dessin";
   h=`${CONS.place?cons(t,0,CONS.place):`<div class="consigne"><h2>${t}</h2></div>`}
   <div class="plbac" id="plbac">${plBac(st)}</div>
