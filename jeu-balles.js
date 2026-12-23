@@ -9,7 +9,7 @@ function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
  const NS='http://www.w3.org/2000/svg';
  // corps du ba / ta dessiné comme à la main : les deux bords symétriques et à la même hauteur (demande de Randa), dans le repère 400 x 400
  const CORPS='M50 172C54 163 67 165 66 176C62 215 84 233 152 233C220 233 242 215 238 176C237 165 250 163 254 172C272 224 246 268 152 268C58 268 32 224 50 172Z';
- const POINT='M521 726Q591 679 636 611L521 497Q476 562 407 611Z',FATHA='M-46 1024 0 1152 302 1303 258 1176Z';
+ const POINT='M428.5 611.5a93 93 0 1 0 186 0a93 93 0 1 0 -186 0Z',FATHA='M-46 1024 0 1152 302 1303 258 1176Z';
  // repère 400 x 400 : lettre à gauche, réserve de balles à droite, à mi-hauteur (ni plus près du haut, ni du bas)
  const E=.19,LX=36,LY=268,DEP={x:340,y:206},R=20;
  const PLACES={ba:[{x:152,y:322}],ta:[{x:125,y:150},{x:179,y:150}],tha:[{x:125,y:150},{x:179,y:150},{x:152,y:110}]};  // les points ne se touchent jamais
@@ -25,7 +25,7 @@ function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
  const balle=c=>`<circle r="${R}" fill="${c}" stroke="#6B3E26" stroke-width="3"/><path d="M${-R+3} -5Q0 6 ${R-3} -5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><ellipse cx="-7" cy="-11" rx="5" ry="3" fill="#fff" opacity=".8" transform="rotate(-30 -7 -11)"/>`;
  const zone=(n,y,h=0)=>['jb-zone','jb-bord'].map(c=>`<rect class="${c}" data-z="${n}" x="42" y="${y-37-h}" width="220" height="${74+h}" rx="37"/>`).join(''); // h : zone du haut plus grande pour 3 balles
  const HP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#6B3E26"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#6B3E26" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
- el.innerHTML=`<div class="jb jb3"><div class="jb-tete">${sons.consigne?`<button class="jb-spk" aria-label="Écouter la consigne">${HP}</button>`:""}<h2>Écoute, puis lance les balles pour faire les points de la lettre. Quand tu as fini, touche «\u00a0J'ai\u00a0fini\u00a0».</h2></div>
+ el.innerHTML=`<div class="jb jb3"><div class="jb-tete">${sons.consigne?`<button class="jb-spk" aria-label="Écouter la consigne">${HP}</button>`:""}<h2>Écoute, puis lance les balles pour faire les points de la lettre. Quand tu as fini, touche «\u00a0J'ai\u00a0fini\u00a0». <span>Si tu t'es trompé, touche la balle pour l'enlever.</span></h2></div>
  <ol class="jb-suite"></ol>
  <div class="jb-scene" tabindex="0" role="application" aria-label="Lance la balle au-dessus ou en dessous de la lettre. Flèche haut ou flèche bas au clavier."><svg viewBox="0 0 400 400" aria-hidden="true">
   <path d="M-900 340Q-500 300 -200 338T200 366T600 340T1300 350V500H-900Z" fill="#A9DBA0"/><path d="M-900 378Q-300 352 100 382T1300 376V500H-900Z" fill="#8CCB86"/>
@@ -79,7 +79,7 @@ function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
  function progres(){$('.jb-suite').innerHTML=suite.map((k,i)=>`<li class="${i<n?'ok':i==n?'cur':''}" aria-label="${i<n?'trouvée':'à trouver'}">${i<n?mini(k):''}</li>`).join('')}
  function depart(){suite=melange();n=0;$('.jb-pluie').innerHTML='';voile.hidden=true;$('.jb-rep').disabled=false;scene.focus({preventScroll:true});tour(true)}
  function tour(premier){nb=0;mises=[];rate=0;etat='attend';pose.classList.remove('jb-bleu');$('.jb-fat').style.transform='';$('.jb-pts').innerHTML='';$('.jb-coche').classList.remove('on');msg.textContent='';msg.classList.remove('oui');classe();indice();progres();reserve();
-  if(premier&&sons.consigne&&!expliquee){expliquee=true;etat='consigne';consigne();dans(9000,()=>etat=='consigne'&&commence())}else dans(350,sonTour);veille()}
+  if(premier&&sons.consigne&&!expliquee){expliquee=true;etat='consigne';consigne();dans(15000,()=>etat=='consigne'&&commence())}else dans(350,sonTour);veille()}
  /* la première fois, on ne peut lancer (et le son à trouver ne part) qu'après la consigne ; « Répète » la saute */
  function commence(){if(etat=='consigne')etat='attend';if(etat=='attend'){sonTour();veille()}}
  function consigne(){dis(sons.consigne,()=>dans(300,commence))}
