@@ -6,12 +6,12 @@
 <title>Je lis l'arabe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lateef:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="jeu-balles.css?v=7">
+<link rel="stylesheet" href="jeu-balles.css?v=8">
 <link rel="stylesheet" href="jeu-train.css?v=6">
 <style>
-/* Lateef avec les 2 points du ta bien écartés (licence OFL, voir media/monalifba-licence.txt) */
-@font-face{font-family:MonAlifBa;font-weight:400;font-display:swap;src:url(media/monalifba-400.woff2?v=3) format("woff2")}
-@font-face{font-family:MonAlifBa;font-weight:700;font-display:swap;src:url(media/monalifba-700.woff2?v=3) format("woff2")}@font-face{font-family:MonAlifBaRonds;font-weight:400;font-display:swap;src:url(media/monalifba-ronds-400.woff2) format("woff2")}@font-face{font-family:MonAlifBaRonds;font-weight:700;font-display:swap;src:url(media/monalifba-ronds-700.woff2) format("woff2")}
+/* Lateef avec les points ronds et bien écartés (licence OFL, voir media/monalifba-licence.txt) */
+@font-face{font-family:MonAlifBa;font-weight:400;font-display:swap;src:url(media/monalifba-400.woff2?v=4) format("woff2")}
+@font-face{font-family:MonAlifBa;font-weight:700;font-display:swap;src:url(media/monalifba-700.woff2?v=4) format("woff2")}
 :root{color-scheme:light;--peche:#FDE7D3;--creme:#FFF6E9;--abricot:#F4A261;--choco:#6B3E26;--corail:#C8553D;--soleil:#FFD166;--menthe:#8FD5A6;--ciel:#8ECAE6;--fram:#E63973;--fatha:#C0392B;--sable:#D8CFC4;--vanille:#FFF0DC;--brun2:#9A5B3F}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--peche);color:var(--choco);font:17px/1.5 Andika,'Segoe UI',Arial,sans-serif;overflow-x:clip}
@@ -114,7 +114,7 @@ h2{font-size:clamp(26px,4.5vw,36px)}
 .imprimer{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:18px}
 .tracecard #tr{max-width:250px;border-style:solid;background:#fff}
 #tr .modele path{fill:#F6EBDD;stroke:#C9A27E;stroke-width:22;stroke-dasharray:60 40;stroke-linejoin:round}
-/* « Trace la lettre » : de vrais points ronds, pas des losanges (Randa, 23/12) */.tracecard .ar{font-family:MonAlifBaRonds,MonAlifBa,Lateef,serif}.tracecard path[d$="l.5 0"]{stroke-width:18!important}.tracecard .modele path[d*="a80 80"]{stroke-dasharray:none!important}.tracecard .g{stroke-width:9;opacity:.55}.tracecard .g.fait{opacity:1;stroke:#1565D8}.tracecard .g.fait.vf{stroke:#1565D8}
+/* « Trace la lettre » : de vrais points ronds, pas des losanges (Randa, 23/12) */.tracecard path[d$="l.5 0"]{stroke-width:18!important}.tracecard .modele path[d*="a80 80"]{stroke-dasharray:none!important}.tracecard .g{stroke-width:9;opacity:.55}.tracecard .g.fait{opacity:1;stroke:#1565D8}.tracecard .g.fait.vf{stroke:#1565D8}
 .trow{flex:1 0 100%;display:flex;direction:rtl;gap:10px;overflow-x:auto;padding:12px 4px 6px;scroll-snap-type:x proximity}
 .tcase{position:relative;flex:1 0 0;min-width:118px;scroll-snap-align:center}.tcase.cur{flex-grow:1.6;min-width:min(62vw,240px)}
 .tcase svg{display:block;width:100%;height:auto;background:#fff;border:3px dashed var(--abricot);border-radius:6px 22px 6px 22px}
@@ -384,7 +384,7 @@ footer{text-align:center;font-size:14px;color:var(--brun2);padding:0 16px 30px}
 <main id="app"><p style="padding:30px;text-align:center">Chargement…</p></main>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="jeu-balles.js?v=11"></script>
+<script src="jeu-balles.js?v=12"></script>
 <script src="jeu-train.js?v=6"></script>
 <script>
 {
@@ -396,7 +396,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ico=(n,c='ico')=>`<svg class="${c}" aria-hidden="true"><use href="#${n}"/></svg>`;
 const spk=(lang,t,sm,au)=>`<button class="spk${sm?' sm':''}" data-say="${lang}" data-t="${t}"${au?` data-audio="${au}"`:''} aria-label="Écouter">${ico('i-son')}</button>`;
 /* consignes lues par Randa (une par type d'écran) */
-const CONS={ecoute:'media/consigne-ecoute-repete.mp3',tracer:'media/consigne-trace-lettre.mp3',complete:'media/consigne-complete-mots.mp3',quelmot:'media/consigne-quel-mot.mp3',fin:'media/consigne-bravo.mp3',lisl:'media/consigne-lis-lettres.mp3',essaie:'media/consigne-essaie-encore.mp3',place:'media/consigne-amene-lettre.mp3',balles:'media/consigne-lance-balles.mp3',train:'media/consigne-petit-train.mp3'};
+const CONS={ecoute:'media/consigne-ecoute-repete.mp3',tracer:'media/consigne-trace-lettre.mp3',complete:'media/consigne-complete-mots.mp3',quelmot:'media/consigne-quel-mot.mp3',fin:'media/consigne-bravo.mp3',lisl:'media/consigne-lis-lettres.mp3',essaie:'media/consigne-essaie-encore.mp3',place:'media/consigne-amene-lettre.mp3',balles:'media/consigne-lance-balles.mp3?v=2',train:'media/consigne-petit-train.mp3'};
 let consA=null;
 /* quitter une page arrête sa voix : ce qui se lit, et ce qui allait partir (demande de Randa) */
 let visite=0,etape=null;
