@@ -143,4 +143,5 @@ function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
  ok.addEventListener('click',valide);
  btn.addEventListener('click',depart);
  suite=Array(tours).fill('ba');n=-1;progres();n=0;reserve();
- return{arrete(){mort=true;mins.forEach(clearTimeout);if(voix)voix.pause();el.innerHTML=''},etat:()=>({etat,n,nb,rate,k:suite[n]})}}
+ let coupee=null; // voix en pause pendant que l'onglet est caché
+ return{pause(oui){if(oui){coupee=voix&&!voix.paused?voix:null;if(coupee)coupee.pause()}else if(coupee){if(coupee===voix)coupee.play().catch(()=>{});coupee=null}},arrete(){mort=true;mins.forEach(clearTimeout);if(voix)voix.pause();el.innerHTML=''},etat:()=>({etat,n,nb,rate,k:suite[n]})}}

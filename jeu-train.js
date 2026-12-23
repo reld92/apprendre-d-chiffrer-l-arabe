@@ -31,7 +31,7 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,3,3],fin}={}){
  <div class="jt-bac">${lettres.map((l,i)=>`<button class="jt-l ar" lang="ar" data-l="${i}" aria-label="La lettre ${l.nom}">${l.ar}</button>`).join('')}</div>
  <div class="jt-bas"><button class="jt-rep" disabled>${HP}Répète</button><button class="jt-ok" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>J'ai fini</button></div><p class="jt-msg" aria-live="polite"></p></div>`;
  const $=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)],jt=$('.jt'),train=$('.jt-train'),petit=$('.jt-petit'),voie=$('.jt-voie'),msg=$('.jt-msg'),voile=$('.jt-voile'),btn=$('.jt-btn'),rep=$('.jt-rep'),ok=$('.jt-ok'),LV=voie.getTotalLength();
- let etat='arret',g=0,suite=[],mis=[],rate=0,mort=false,lecture=0,tire=null,expliquee=false,X=0,E=1; // etat : arret, carte, arrive, attend, verifie
+ let etat='arret',g=0,suite=[],mis=[],rate=0,mort=false,lecture=0,tire=null,expliquee=false,X=0,E=1; // etat : arret, carte, arrive, consigne, attend, verifie
 
  /* ---- sons ---- */
  let voix=null,ctx=null;
@@ -70,7 +70,10 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,3,3],fin}={}){
  function arrive(){vue(false);etat='arrive';rate=0;suite=tirer(gares[g]);mis=suite.map(()=>null);msg.textContent='';msg.classList.remove('oui');
   const n=suite.length;E=Math.min(1.45,384/(106+PAS*n));X=200-E*(102-PAS*n-4)/2;
   train.innerHTML=loco+suite.map((_,i)=>wagon(i)).join('');dessine();
-  roule(X-700,X,1100,()=>{rep.disabled=false;etat='attend';dessine();if(sons.consigne&&!expliquee){expliquee=true;tais();dis(sons.consigne,()=>dans(300,()=>etat=='attend'&&ditSuite()))}else{expliquee=true;ditSuite()}},u=>1-(1-u)**3)}
+  roule(X-700,X,1100,()=>{rep.disabled=false;if(sons.consigne&&!expliquee){expliquee=true;consigne()}else commence()},u=>1-(1-u)**3)}
+ /* la première fois, on ne peut poser les lettres (et la suite ne part) qu'après la consigne ; « Répète » la saute */
+ function commence(){etat='attend';jt.classList.remove('explique');dessine();ditSuite()}
+ function consigne(){etat='consigne';jt.classList.add('explique');dessine();tais();const id=lecture;dis(sons.consigne,()=>dans(300,()=>id===lecture&&etat=='consigne'&&commence()))}
  function dessine(){ok.disabled=etat!='attend'||mis.includes(null);const v=etat=='attend'?mis.indexOf(null):-1;$$('.jt-train .jt-w').forEach((w,i)=>{const t=w.querySelector('.jt-t'),aide=rate>=2&&mis[i]==null;
    t.textContent=mis[i]!=null?lettres[mis[i]].ar:aide?lettres[suite[i]].ar:'';t.classList.toggle('aide',aide);w.classList.toggle('vide',i==v);w.classList.toggle('plein',mis[i]!=null)})}
  function met(l,i){if(etat!='attend')return;if(i==null||mis[i]!=null)i=mis.indexOf(null);if(i<0)return;
@@ -84,7 +87,7 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,3,3],fin}={}){
   rate++;bruit(240,90,.25,.2);msg.classList.remove('oui');msg.textContent='Essaie encore\u00a0!';
   faux.forEach(i=>{const w=$$('.jt-train .jt-w')[i];w.classList.add('non');dans(600,()=>w.classList.remove('non'))});
   dans(600,()=>{faux.forEach(i=>mis[i]=null);etat='attend';dessine();tais();dis(sons.essaie,()=>dans(250,()=>etat=='attend'&&ditSuite()))})}
- function depart(){g=0;$('.jt-fete').innerHTML='';voile.hidden=true;etat='carte';siffle();poseGares();posePetit(D(0));dans(calme?200:1100,arrive)}
+ function depart(){tais();g=0;$('.jt-fete').innerHTML='';voile.hidden=true;etat='carte';siffle();poseGares();posePetit(D(0));dans(calme?200:1100,arrive)}
  function final(){etat='arret';poseGares();msg.classList.add('oui');msg.textContent='Bravo ! Le train est arrivé.';siffle();[0,150,300].forEach((t,i)=>bruit(440+i*130,560+i*130,.25,.12,.8+t/1000));
   $('.jt-fete').innerHTML=calme?'':Array.from({length:26},(_,i)=>`<rect class="jt-conf" x="${8+i*15}" y="-20" width="9" height="13" rx="2" fill="${[...COUL,'#E63973','#FFD166'][i%6]}" style="animation-delay:${(i*137)%900}ms"/>`).join('');
   btn.textContent='Rejouer';voile.classList.add('fin');dans(1500,()=>{voile.hidden=false});fin&&dans(1500,fin)}
@@ -102,8 +105,9 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,3,3],fin}={}){
  $('.jt-bac').addEventListener('click',e=>{const b=e.target.closest('.jt-l');if(b&&e.detail===0)met(+b.dataset.l)}); // clavier
  train.addEventListener('click',e=>{const w=e.target.closest('.jt-w');if(w)enleve(+w.dataset.w)});
  ok.addEventListener('click',fini);
- rep.addEventListener('click',()=>{if(etat=='attend')ditSuite()});
- if(sons.consigne)$('.jt-spk').addEventListener('click',()=>{if(etat=='attend'||etat=='arret'){tais();dis(sons.consigne)}});
+ rep.addEventListener('click',()=>{if(etat=='consigne')commence();else if(etat=='attend')ditSuite()});
+ if(sons.consigne)$('.jt-spk').addEventListener('click',()=>{if(etat=='attend'||etat=='consigne')consigne();else if(etat=='arret'){tais();dis(sons.consigne)}});
  btn.addEventListener('click',depart);
  vue(true);poseGares();posePetit(D(0));
- return{arrete(){mort=true;mins.forEach(clearTimeout);tais();lache();el.innerHTML=''},etat:()=>({etat,g,suite:suite.slice(),mis:mis.slice(),rate})}}
+ let coupee=null; // voix en pause pendant que l'onglet est caché
+ return{pause(oui){if(oui){coupee=voix&&!voix.paused?voix:null;if(coupee)coupee.pause()}else if(coupee){if(coupee===voix)coupee.play().catch(()=>{});coupee=null}},arrete(){mort=true;mins.forEach(clearTimeout);tais();lache();el.innerHTML=''},etat:()=>({etat,g,suite:suite.slice(),mis:mis.slice(),rate})}}
