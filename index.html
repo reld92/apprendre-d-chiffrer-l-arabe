@@ -714,7 +714,19 @@ function build(n){
 /* ---------- déroulé d'une séance ---------- */
 let Z=null;
 function startS(n){const p=me();if(!p){go('accueil');return}if(!open_(p,n)){go('chemin');return}
- Z={n,S:build(n),i:0,good:0,tot:0,q:0,first:true};seance()}
+ const debut=()=>({n,S:build(n),i:0,good:0,tot:0,q:0,first:true}),g=reprend(n);Z=g||debut();
+ try{seance()}catch(e){if(!g)throw e;Z=debut();seance()}}
+/* rafraîchir la page garde l'enfant au même endroit de la leçon (demande de Randa). La place est notée pour cet onglet seulement ;
+   elle ne sert qu'au chargement de la page : revenir du chemin recommence la leçon au début, comme avant */
+const PLACE_ICI='jla2-place';let charge=true;
+function garde(){if(!Z||location.hash!='#seance-'+Z.n)return;try{sessionStorage.setItem(PLACE_ICI,JSON.stringify({p:me().id,Z}))}catch(e){}}
+function reprend(n){if(!charge)return null;
+ try{const g=JSON.parse(sessionStorage.getItem(PLACE_ICI)),types=S=>S.map(s=>s.k+s.i).join();
+  if(!g||g.p!==me().id||g.Z.n!==n||!g.Z.S[g.Z.i]||types(g.Z.S)!=types(build(n)))return null;
+  for(const s of g.Z.S)s.dit=s.bloque=s.fait=s.qmApres=0;
+  return g.Z}catch(e){return null}}
+window.addEventListener('pagehide',garde);
+
 function topS(){return `<div class="top"><button class="home" data-go="chemin" aria-label="Retour au chemin">${ico('i-maison')}</button>
  <div class="dots" aria-label="Étape ${Z.i+1} sur ${Z.S.length}">${Z.S.map((_,i)=>`<i class="${i<Z.i?'ok':i==Z.i?'cur':''}"></i>`).join('')}</div>
  <div class="etoiles">${ico('i-etoile')}<span>${Z.good}</span></div></div>`}
@@ -859,6 +871,7 @@ function seance(){
  if(k=='train'){try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();jeuT=JeuTrain($('#jeut'),{lettres:TRAIN[st.i].map(x=>({ar:SON[x].ar,nom:LT[x].nom,audio:SON[x].audio})),sons:{essaie:CONS.essaie,consigne:CONS.train}})}
  if(k=='balles'){const B=BALLES[st.i];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();jeuB=JeuBalles($('#jeub'),{sons:{ba:SON[B.ba].audio,ta:SON[B.ta].audio,tha:B.tha&&SON[B.tha].audio,essaie:CONS.essaie,consigne:CONS.balles}})}
  {const au=st.auto||($('.consigne [data-audio]')||{}).dataset?.audio;if(au&&!st.dit){st.dit=1;const qm=k=='quelmot';if(qm)st.qmApres=1;surPage(()=>joueCons(au,qm?()=>qmDans(300):null),350)}}
+ garde();
  $$('canvas.pad').forEach(pad);
  if(k=='trace')STROKES[st.i]?trace(st.i):traceCov(syl(st.i));
  if(k=='quelmot'&&st.seq&&st.q<st.seq.length){if(st.qmApres)st.qmApres=0;else qmDans(450)}
@@ -1072,7 +1085,7 @@ function fiches(){const L=fichesSeances();
 function finJeu(){if(jeuB){jeuB.arrete();jeuB=null}if(jeuT){jeuT.arrete();jeuT=null}}
 function route(){finJeu();tais();etape=null;const h=location.hash.slice(1);
  if(h=='nouveau')nouveau();else if(h=='chemin')chemin();else if(h=='parent')parent(false);else if(h=='fiches')fiches();else if(h=='diplome')diplome();
- else if(/^seance-\d+$/.test(h))startS(+h.split('-')[1]);else accueil();window.scrollTo(0,0)}
+ else if(/^seance-\d+$/.test(h))startS(+h.split('-')[1]);else accueil();charge=false;window.scrollTo(0,0)}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
  if(d.go){go(d.go);return}
