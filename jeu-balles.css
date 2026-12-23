@@ -1,0 +1,68 @@
+/* Jeu « Lance les balles ! » (tout est préfixé jb-) */
+.jb{max-width:640px;margin:0 auto;color:#6B3E26;font:17px/1.4 Andika,'Segoe UI',Arial,sans-serif;text-align:center}
+.jb-tete{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 8px}
+.jb-tete h2{margin:0;color:#C8553D;font-size:clamp(21px,5vw,30px);line-height:1.15;text-align:left}
+.jb-tete h2 span{display:block;margin-top:5px;color:#6B3E26;font-size:.8em;font-weight:400;line-height:1.25}
+.jb-spk{width:64px;height:64px;flex:none;border:0;border-radius:50%;background:#8ECAE6;box-shadow:0 4px 0 #5ba6c6;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.jb-spk:active{transform:translateY(3px);box-shadow:0 1px 0 #5ba6c6}
+.jb-spk svg{width:36px;height:36px}
+.jb-rep{display:inline-flex;align-items:center;gap:10px;min-height:60px;margin-top:6px;border:0;border-radius:30px;padding:8px 28px 8px 20px;font:700 22px Andika,'Segoe UI',Arial,sans-serif;color:#6B3E26;background:#8ECAE6;box-shadow:0 4px 0 #5ba6c6;cursor:pointer}
+.jb-rep svg{width:36px;height:36px}
+.jb-rep:active{transform:translateY(3px);box-shadow:0 1px 0 #5ba6c6}
+.jb-rep:disabled{opacity:.45;cursor:default}
+/* « J'ai fini » à côté de « Répète » */
+.jb-bas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;direction:ltr}
+.jb3 .jb-bas{margin-top:6px}
+.jb-ok{display:inline-flex;align-items:center;gap:8px;min-height:60px;margin-top:6px;border:0;border-radius:30px;padding:8px 26px 8px 18px;font:700 22px Andika,'Segoe UI',Arial,sans-serif;color:#fff;background:#1F7A45;box-shadow:0 4px 0 #14552f;cursor:pointer}
+.jb-ok svg{width:32px;height:32px}
+.jb-ok:active{transform:translateY(3px);box-shadow:0 1px 0 #14552f}
+.jb-ok:disabled{opacity:.35;cursor:default}
+.jb-ok.bat{animation:jb-pouls .9s infinite}
+.jb3 .jb-tete h2{font-size:clamp(18px,4.4vw,24px)}
+.jb3 .jb-suite li{width:34px;height:34px}.jb3 .jb-suite{gap:5px}
+.jb3 .jb-scene>svg:first-child{max-height:50vh;max-height:50dvh}
+.jb-rep.dit{animation:jb-pouls .5s 2}
+.jb button:focus-visible,.jb-scene:focus-visible{outline:4px solid #E63973;outline-offset:3px}
+.jb-suite{display:flex;direction:rtl;justify-content:center;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.jb-suite li{width:38px;height:38px;border-radius:12px;border:2px dashed #F4A261;background:#fff;display:flex;align-items:center;justify-content:center}
+.jb-suite li.cur{border-style:solid;background:#FFD166}
+.jb-suite li.ok{border-style:solid;border-color:#2E9E5B;background:#E4F5E8}
+.jb-suite svg{width:30px;height:30px;overflow:visible}
+.jb-scene{position:relative;border:4px solid #6B3E26;border-radius:10px 34px 10px 34px;overflow:hidden;background:#BFE6F5;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.jb-scene.tire{cursor:grabbing}
+.jb-scene>svg:first-child{display:block;width:100%;height:auto;max-height:58vh;max-height:58dvh}
+.jb-zone{fill:#fff;opacity:.5;transition:opacity .15s}
+.jb-zone.vise{opacity:.95}
+.jb-bord{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:9 8;stroke-linecap:round}
+.jb-bord.vise{stroke:#E63973;stroke-width:4}
+.jb-corps{fill:#6B3E26;transition:fill .3s}
+.jb-fatha{fill:#6B3E26;transition:fill .3s}
+.jb-fat{transition:transform .3s}
+.jb-bleu .jb-corps,.jb-bleu .jb-fatha{fill:#1565D8}
+.jb-lettre{transform-box:fill-box;transform-origin:50% 80%}
+.jb-lettre.saute{animation:jb-saute 1s ease-out}
+.jb-lettre.non{animation:jb-non .55s}
+.jb-lettre.touche{animation:jb-gele .45s}
+.jb-attend{animation:jb-attend 1.1s infinite}
+.jb-aide{fill:none;stroke:#1565D8;stroke-width:4;stroke-dasharray:6 7;stroke-linecap:round;animation:jb-pouls2 1s infinite}
+.jb-vite{fill:#fff;opacity:.9}
+.jb-coche{position:absolute;left:12px;top:12px;width:60px;height:60px;box-sizing:border-box;border-radius:50%;background:#2E9E5B;border:4px solid #fff;box-shadow:0 2px 6px rgba(107,62,38,.3);transform:scale(0);pointer-events:none}
+.jb-coche.on{transform:none;animation:jb-coche .35s}
+.jb-msg{min-height:34px;margin:8px 0 0;font-size:21px;font-weight:700;color:#C8553D}
+.jb-msg.oui{color:#1F7A45}
+.jb-msg.info{color:#6B3E26;font-weight:400;font-size:18px}
+.jb-btn{min-height:60px;border:0;border-radius:6px 22px 6px 22px;padding:10px 30px;font:700 21px Andika,'Segoe UI',Arial,sans-serif;background:#C8553D;color:#FFF6E9;box-shadow:0 4px 0 #9c3e2b;cursor:pointer}
+.jb-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9c3e2b}
+.jb-voile{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,246,233,.55)}
+.jb-voile[hidden]{display:none}
+.jb-voile.fin{align-items:flex-end;justify-content:flex-end;padding:0 12px 16px;background:none}
+@keyframes jb-pouls{50%{transform:scale(1.14)}}
+@keyframes jb-pouls2{50%{opacity:.35}}
+@keyframes jb-saute{0%{transform:scale(1.08,.86)}25%{transform:translateY(-26px) scale(.95,1.08)}50%{transform:scale(1.06,.92)}70%{transform:translateY(-9px)}100%{transform:none}}
+@keyframes jb-non{20%,60%{transform:rotate(-5deg)}40%,80%{transform:rotate(5deg)}}
+@keyframes jb-gele{25%{transform:scale(1.07,.9)}60%{transform:scale(.97,1.05)}}
+@keyframes jb-attend{50%{transform:translateY(-7px)}}
+@keyframes jb-coche{from{transform:scale(0)}70%{transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.jb *{animation:none!important}}
+/* téléphone couché : tout tient sans défiler */
+@media(max-height:500px){.jb{position:relative}.jb-tete{gap:10px;margin-bottom:4px}.jb-tete h2{font-size:18px}.jb-spk{width:46px;height:46px}.jb-spk svg{width:26px;height:26px}.jb-suite{margin-bottom:5px}.jb-suite li{width:28px;height:28px;border-radius:9px}.jb-suite svg{width:22px;height:22px}.jb-scene>svg:first-child{max-height:calc(100vh - 122px);max-height:calc(100dvh - 122px)}.jb-voile.fin{align-items:center}.jb-msg{position:absolute;right:16px;bottom:12px;margin:0;min-height:0;font-size:18px;max-width:150px;pointer-events:none}.jb-rep{position:absolute;left:16px;bottom:14px;margin:0;min-height:52px;font-size:18px;padding:6px 18px 6px 12px}.jb-rep svg{width:28px;height:28px}.jb3 .jb-tete h2{font-size:15px}.jb3 .jb-suite li{width:26px;height:26px}.jb-ok{position:absolute;right:16px;bottom:14px;margin:0;min-height:52px;font-size:18px;padding:6px 16px 6px 12px}.jb3 .jb-msg{right:auto;left:16px;bottom:76px;max-width:120px}.jb3 .jb-scene>svg:first-child{max-height:calc(100vh - 122px);max-height:calc(100dvh - 122px)}}
