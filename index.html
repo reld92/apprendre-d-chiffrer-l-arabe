@@ -524,7 +524,7 @@ const PLACE={1:[0,1],2:[0,1,2],3:[0,1,2,3]};
 /* jeu « Lance les balles ! » (jeu-balles.js) : ba ou ta (et tha en leçon 4), en dernier exercice ; consigne lue par Randa : CONS.balles */
 const BALLES={2:{ba:1,ta:2},3:{ba:1,ta:2,tha:3}};let jeuB=null;
 /* jeu « Le petit train » (jeu-train.js) : toutes les lettres vues, à mettre dans l'ordre entendu ; consigne à enregistrer : CONS.train */
-const TRAIN={3:[0,1,2,3]};let jeuT=null;
+const TRAIN={5:[0,1,2,3]};let jeuT=null; // numéro de séance (révision) : lettres du train
 const LIRE={1:[0,1],2:[0,1,2],3:[0,1,2,3]}; // lecture : indices de SON mélangés (toutes les lettres déjà vues)
 const SON={0:{ar:'أَ',dit:'a',audio:'media/alif-a.mp3?v=2'},1:{ar:'بَ',dit:'ba',audio:'media/ba-ba.mp3'},2:{ar:'تَ',dit:'ta',audio:'media/ta-ta.mp3'},3:{ar:'ثَ',dit:'tha',audio:'media/tha-tha.mp3?v=2'}};
 const illImg=(i,cls='ill')=>ILL[i]?`<div class="${cls}">${ILL[i]}</div>`:'';
@@ -645,7 +645,7 @@ function build(n){
  seed=n*7919+13;const I=info(n),p=me(),S=[];
  const intro=(titre,texte,voix,big)=>S.push({k:'intro',titre,texte,voix,big});
  if(I.t=='L'){const ls=I.l,a=ls[0],pool=learned(n),prev=learned(n-1),deux=ls.length>1;
-  const lec=i=>{if(VID[i])S.push({k:'video',i});if(MOT[i]||SON[i])S.push({k:'ecoute',i});if(MODELE[i]&&STROKES[i])S.push({k:'tracer',i});if(VID2[i])S.push({k:'video',i,v:2});if(REVI[i]){S.push({k:'mots',i});S.push({k:'quelmot',i,revi:1})}if(LIRE[i]&&LIRE[i].every(x=>SON[x]))S.push({k:'lisl',i});if(CMPL[i]&&MOT[i]&&SON[i]&&MODELE[i]&&STROKES[i]&&MOT[i].ar.startsWith(SON[i].ar))S.push({k:'complete',i});if(cmplItems(i).filter(x=>x.audio).length>=2)S.push({k:'quelmot',i});if(PLACE[i]&&REVI[i])S.push({k:'place',i});if(BALLES[i])S.push({k:'balles',i});if(TRAIN[i])S.push({k:'train',i})};
+  const lec=i=>{if(VID[i])S.push({k:'video',i});if(MOT[i]||SON[i])S.push({k:'ecoute',i});if(MODELE[i]&&STROKES[i])S.push({k:'tracer',i});if(VID2[i])S.push({k:'video',i,v:2});if(REVI[i]){S.push({k:'mots',i});S.push({k:'quelmot',i,revi:1})}if(LIRE[i]&&LIRE[i].every(x=>SON[x]))S.push({k:'lisl',i});if(CMPL[i]&&MOT[i]&&SON[i]&&MODELE[i]&&STROKES[i]&&MOT[i].ar.startsWith(SON[i].ar))S.push({k:'complete',i});if(cmplItems(i).filter(x=>x.audio).length>=2)S.push({k:'quelmot',i});if(PLACE[i]&&REVI[i])S.push({k:'place',i});if(BALLES[i])S.push({k:'balles',i});};
   if(VID[a])lec(a);
   /* vidéo prête mais écrans de la lettre pas encore faits (ex. tha) : la vidéo, puis les exercices généraux */
   if(VID[a]&&!deux&&(MOT[a]||SON[a])){S.push({k:'fin'});return S}
@@ -674,6 +674,7 @@ function build(n){
   S.push(relieStep(Array.from({length:10},()=>chain(w.slice(0,8),2+(rnd()<.5?1:0)))));
   const rw=shuf(realWords(pool));S.push(formeStep([...rw,...Array.from({length:3},()=>chain(pool,3))]));
   S.push({k:'lire',items:uniq([...rw.slice(0,5),...Array.from({length:8},()=>chain(w.slice(0,8),2))]).slice(0,8)});
+  if(TRAIN[n])S.push({k:'train',n});
  }
  else if(I.t=='W1'){intro(`Séance ${n} : premiers mots`,`Tu connais les 28 lettres ! Maintenant, on les colle pour faire de vrais mots. Par exemple, <span class="ar" style="font-size:30px">${col('كَ')}</span> + <span class="ar" style="font-size:30px">${col('تَ')}</span> + <span class="ar" style="font-size:30px">${col('بَ')}</span> = <span class="ar" style="font-size:34px">${col('كَتَبَ')}</span>, « il a écrit ».`,'Séance 18. Tu connais toutes les lettres ! Maintenant, on les colle pour faire de vrais mots.','كَتَبَ');
   S.push(formeStep(['كَتَبَ','جَلَسَ','فَتَحَ']));
@@ -868,7 +869,7 @@ function seance(){
   else surPage(()=>say(Z.n==NS?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
  $$('video').forEach(v=>{try{v.pause()}catch(e){}});
  $('#app').innerHTML=topS()+`<section class="card scene">${h}</section>`+navS(st);
- if(k=='train'){try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();jeuT=JeuTrain($('#jeut'),{lettres:TRAIN[st.i].map(x=>({ar:SON[x].ar,nom:LT[x].nom,audio:SON[x].audio})),sons:{essaie:CONS.essaie,consigne:CONS.train}})}
+ if(k=='train'){try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();jeuT=JeuTrain($('#jeut'),{lettres:TRAIN[st.n].map(x=>({ar:SON[x].ar,nom:LT[x].nom,audio:SON[x].audio})),sons:{essaie:CONS.essaie,consigne:CONS.train}})}
  if(k=='balles'){const B=BALLES[st.i];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();jeuB=JeuBalles($('#jeub'),{sons:{ba:SON[B.ba].audio,ta:SON[B.ta].audio,tha:B.tha&&SON[B.tha].audio,essaie:CONS.essaie,consigne:CONS.balles}})}
  {const au=st.auto||($('.consigne [data-audio]')||{}).dataset?.audio;if(au&&!st.dit){st.dit=1;const qm=k=='quelmot';if(qm)st.qmApres=1;surPage(()=>joueCons(au,qm?()=>qmDans(300):null),350)}}
  garde();
