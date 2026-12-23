@@ -1,25 +1,24 @@
 /* Jeu « Lance les balles ! » (tout est préfixé jb-) */
 .jb{max-width:640px;margin:0 auto;color:#6B3E26;font:17px/1.4 Andika,'Segoe UI',Arial,sans-serif;text-align:center}
 .jb-tete{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 8px}
+.jb-tete h2{margin:0;color:#C8553D;font-size:clamp(21px,5vw,30px);line-height:1.15;text-align:left}
 .jb-spk{width:64px;height:64px;flex:none;border:0;border-radius:50%;background:#8ECAE6;box-shadow:0 4px 0 #5ba6c6;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .jb-spk:active{transform:translateY(3px);box-shadow:0 1px 0 #5ba6c6}
 .jb-spk svg{width:36px;height:36px}
-.jb-rep{display:flex;align-items:center;justify-content:center;width:88px;height:88px;flex:none;padding:0;border:5px solid #fff;border-radius:50%;background:#FFD166;box-shadow:0 5px 0 #b57f12,0 0 0 3px #b57f12;cursor:pointer}
-.jb-rep svg{width:64px;height:64px}
-.jb-rep:active{transform:translateY(3px);box-shadow:0 2px 0 #b57f12,0 0 0 3px #b57f12}
+.jb-rep{display:inline-flex;align-items:center;gap:10px;min-height:60px;margin-top:6px;border:0;border-radius:30px;padding:8px 28px 8px 20px;font:700 22px Andika,'Segoe UI',Arial,sans-serif;color:#6B3E26;background:#8ECAE6;box-shadow:0 4px 0 #5ba6c6;cursor:pointer}
+.jb-rep svg{width:36px;height:36px}
+.jb-rep:active{transform:translateY(3px);box-shadow:0 1px 0 #5ba6c6}
 .jb-rep:disabled{opacity:.45;cursor:default}
-/* bouton vert à côté de « Répète » */
-.jb-bas{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px 28px;direction:ltr}
-.jb3 .jb-bas{margin-top:14px}
-.jb-ok{display:flex;align-items:center;justify-content:center;width:88px;height:88px;flex:none;padding:0;border:5px solid #fff;border-radius:50%;color:#fff;background:#2E9E5B;box-shadow:0 5px 0 #1b6b3b,0 0 0 3px #1b6b3b;cursor:pointer}
-.jb-ok svg{width:56px;height:56px}
-.jb-re,.jb-go{display:inline-flex;vertical-align:-.3em;width:1.45em;height:1.45em;border-radius:50%;background:#2E9E5B}
-.jb-re{background:#FFD166}
-.jb-re svg,.jb-go svg{width:100%;height:100%}
-.jb-ok:active{transform:translateY(3px);box-shadow:0 2px 0 #1b6b3b,0 0 0 3px #1b6b3b}
-.jb-ok:disabled{background:#B9B2A6;box-shadow:0 5px 0 #958d80,0 0 0 3px #958d80;opacity:.45;cursor:default}
+/* « J'ai fini » à côté de « Répète » */
+.jb-bas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;direction:ltr}
+.jb3 .jb-bas{margin-top:6px}
+.jb-ok{display:inline-flex;align-items:center;gap:8px;min-height:60px;margin-top:6px;border:0;border-radius:30px;padding:8px 26px 8px 18px;font:700 22px Andika,'Segoe UI',Arial,sans-serif;color:#fff;background:#1F7A45;box-shadow:0 4px 0 #14552f;cursor:pointer}
+.jb-ok svg{width:32px;height:32px}
+.jb-ok:active{transform:translateY(3px);box-shadow:0 1px 0 #14552f}
+.jb-ok:disabled{opacity:.35;cursor:default}
 .jb-ok.bat{animation:jb-pouls .9s infinite}
-.jb3 .jb3 .jb-suite li{width:34px;height:34px}.jb3 .jb-suite{gap:5px}
+.jb3 .jb-tete h2{font-size:clamp(18px,4.4vw,24px)}
+.jb3 .jb-suite li{width:34px;height:34px}.jb3 .jb-suite{gap:5px}
 .jb3 .jb-scene>svg:first-child{max-height:50vh;max-height:50dvh}
 .jb-rep.dit{animation:jb-pouls .5s 2}
 .jb button:focus-visible,.jb-scene:focus-visible{outline:4px solid #E63973;outline-offset:3px}
@@ -50,6 +49,7 @@
 .jb-coche.on{transform:none;animation:jb-coche .35s}
 .jb-msg{min-height:34px;margin:8px 0 0;font-size:21px;font-weight:700;color:#C8553D}
 .jb-msg.oui{color:#1F7A45}
+.jb-msg.info{color:#6B3E26;font-weight:400;font-size:18px}
 .jb-btn{min-height:60px;border:0;border-radius:6px 22px 6px 22px;padding:10px 30px;font:700 21px Andika,'Segoe UI',Arial,sans-serif;background:#C8553D;color:#FFF6E9;box-shadow:0 4px 0 #9c3e2b;cursor:pointer}
 .jb-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9c3e2b}
 .jb-voile{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,246,233,.55)}
@@ -63,10 +63,5 @@
 @keyframes jb-attend{50%{transform:translateY(-7px)}}
 @keyframes jb-coche{from{transform:scale(0)}70%{transform:scale(1.2)}}
 @media(prefers-reduced-motion:reduce){.jb *{animation:none!important}}
-.jb-cons{margin:10px auto 0;max-width:560px;font-size:15px;line-height:1.5;color:#6B3E26}
-.jb-cons span{white-space:nowrap;margin-left:6px}
-.jb-jeu{position:relative}
-.jb-tete .jb-suite{margin:0}
-@media(max-width:480px){.jb-spk{width:54px;height:54px}.jb-spk svg{width:30px;height:30px}.jb-tete{gap:10px}.jb3 .jb-suite{gap:4px}.jb3 .jb-suite li{width:27px;height:27px;border-radius:9px}.jb3 .jb-suite svg{width:23px;height:23px}}
 /* téléphone couché : tout tient sans défiler */
-@media(max-height:500px){.jb-tete{gap:10px;margin-bottom:4px}.jb-spk{width:46px;height:46px}.jb-spk svg{width:26px;height:26px}.jb-suite{margin-bottom:5px}.jb-suite li{width:28px;height:28px;border-radius:9px}.jb-suite svg{width:22px;height:22px}.jb-scene>svg:first-child{max-height:calc(100vh - 122px);max-height:calc(100dvh - 122px)}.jb-voile.fin{align-items:center}.jb-msg{position:absolute;right:16px;bottom:12px;margin:0;min-height:0;font-size:18px;max-width:150px;pointer-events:none}.jb-rep{position:absolute;left:18px;bottom:16px;margin:0;width:72px;height:72px}.jb-rep svg{width:52px;height:52px}.jb3 .jb3 .jb-suite li{width:26px;height:26px}.jb-ok{position:absolute;right:18px;bottom:16px;margin:0;width:72px;height:72px}.jb-ok svg{width:44px;height:44px}.jb3 .jb-msg{right:auto;left:16px;bottom:104px;max-width:130px}.jb3 .jb-scene>svg:first-child{max-height:calc(100vh - 122px);max-height:calc(100dvh - 122px)}}
+@media(max-height:500px){.jb{position:relative}.jb-tete{gap:10px;margin-bottom:4px}.jb-tete h2{font-size:18px}.jb-spk{width:46px;height:46px}.jb-spk svg{width:26px;height:26px}.jb-suite{margin-bottom:5px}.jb-suite li{width:28px;height:28px;border-radius:9px}.jb-suite svg{width:22px;height:22px}.jb-scene>svg:first-child{max-height:calc(100vh - 122px);max-height:calc(100dvh - 122px)}.jb-voile.fin{align-items:center}.jb-msg{position:absolute;right:16px;bottom:12px;margin:0;min-height:0;font-size:18px;max-width:150px;pointer-events:none}.jb-rep{position:absolute;left:16px;bottom:14px;margin:0;min-height:52px;font-size:18px;padding:6px 18px 6px 12px}.jb-rep svg{width:28px;height:28px}.jb3 .jb-tete h2{font-size:15px}.jb3 .jb-suite li{width:26px;height:26px}.jb-ok{position:absolute;right:16px;bottom:14px;margin:0;min-height:52px;font-size:18px;padding:6px 16px 6px 12px}.jb3 .jb-msg{right:auto;left:16px;bottom:76px;max-width:120px}.jb3 .jb-scene>svg:first-child{max-height:calc(100vh - 122px);max-height:calc(100dvh - 122px)}}
