@@ -5,7 +5,8 @@
 .mv-spk{width:60px;height:60px;flex:none;border:0;border-radius:50%;background:#8ECAE6;color:#6B3E26;box-shadow:0 4px 0 #5ba6c6;display:flex;align-items:center;justify-content:center;cursor:pointer}.mv-spk .mv-ico{width:30px;height:30px}
 .mv-carte{background:#fff8ef;border:2px dashed #F4A261;border-radius:6px 26px 6px 26px;padding:12px}
 .mv-msg{display:flex;align-items:center;justify-content:center;min-height:2.6em;margin:0 0 8px;font-size:19px;line-height:1.3;text-align:center;text-wrap:balance}.mv-msg.oui{color:#1F7A44;font-weight:700}
-.mv-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:700px;margin:0 auto}.mv-grille.peu{max-width:400px}
+/* on commence par la droite, comme l'écriture arabe : dessins à droite, voix à gauche (Randa, 24/12) */
+.mv-grille{direction:rtl;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:700px;margin:0 auto}.mv-grille.peu{max-width:400px}
 .mv-cote{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;border-radius:6px 24px 6px 24px}.peu .mv-cote{grid-template-columns:minmax(0,1fr)}.mv-cote.d{background:#FDE6CF}.mv-cote.v{background:#D9ECF7}
 .mv-c{position:relative;aspect-ratio:1/1;min-width:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;perspective:700px;-webkit-tap-highlight-color:transparent}
 .mv-c:focus-visible{outline:4px solid #6B3E26;outline-offset:2px;border-radius:18px}
