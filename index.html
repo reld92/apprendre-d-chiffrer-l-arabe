@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lateef:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="jeu-balles.css?v=8">
 <link rel="stylesheet" href="jeu-train.css?v=6">
-<link rel="stylesheet" href="trace-mot.css?v=1">
+<link rel="stylesheet" href="trace-mot.css?v=2">
 <link rel="stylesheet" href="puzzle-mot.css?v=1">
 <style>
 /* Lateef avec les points ronds et bien écartés (licence OFL, voir media/monalifba-licence.txt) */
@@ -390,7 +390,7 @@ footer{text-align:center;font-size:14px;color:var(--brun2);padding:0 16px 30px}
 
 <script src="jeu-balles.js?v=12"></script>
 <script src="jeu-train.js?v=6"></script>
-<script src="trace-mot.js?v=1"></script>
+<script src="trace-mot.js?v=2"></script>
 <script src="puzzle-mot.js?v=1"></script>
 <script>
 {
@@ -479,7 +479,7 @@ const VID={0:{src:'media/lecon-1-alif.mp4?v=7',poster:'media/lecon-1-alif.jpg?v=
 /* vidéo d'une séance de révision (clé : numéro de séance) */
 const VIDR={5:{src:'media/lecon-5-thabata.mp4',poster:'media/lecon-5-thabata.jpg',titre:'Leçon 5 : ton premier mot'}};
 /* « Trace le mot » (trace-mot.js) après « Reconstruis le mot » ; le mot est dit par Randa */
-const TMOT={5:{mot:THABATA,son:'media/thabata.mp3'}};let traceM=null;
+const TMOT={5:{mot:THABATA,son:'media/thabata.mp3',consigne:'media/consigne-trace-mot.mp3'}};let traceM=null;
 /* « Reconstruis le mot » (puzzle-mot.js), juste après la vidéo, avant « Trace le mot » (Randa, 24/12) */
 const PMOT={5:{mot:PUZZLE_THABATA,son:'media/thabata.mp3'}};let puzzleM=null;
 /* mot illustré cliquable après la vidéo : l'élève touche le lapin et entend la voix de Randa */
@@ -886,7 +886,7 @@ function seance(){
   else surPage(()=>say(Z.n==NS?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
  $$('video').forEach(v=>{try{v.pause()}catch(e){}});
  $('#app').innerHTML=topS()+`<section class="card scene">${h}</section>`+navS(st);
- if(k=='tracemot')traceM=TraceMot($('#tmot'),TMOT[st.n]);
+ if(k=='tracemot'){traceM=TraceMot($('#tmot'),{...TMOT[st.n],dire:!st.dit});st.dit=1}
  if(k=='puzzlemot')puzzleM=PuzzleMot($('#pmot'),{...PMOT[st.n],sons:{essaie:CONS.essaie,lettres:{alif:SON[0].audio,ba:SON[1].audio,ta:SON[2].audio,tha:SON[3].audio}}});
  if(k=='train'){try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();jeuT=JeuTrain($('#jeut'),{lettres:TRAIN[st.n].map(x=>({ar:SON[x].ar,nom:LT[x].nom,audio:SON[x].audio})),sons:{essaie:CONS.essaie,consigne:CONS.train}})}
  if(k=='balles'){const B=BALLES[st.i];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();jeuB=JeuBalles($('#jeub'),{sons:{ba:SON[B.ba].audio,ta:SON[B.ta].audio,tha:B.tha&&SON[B.tha].audio,essaie:CONS.essaie,consigne:CONS.balles}})}
