@@ -314,11 +314,13 @@ footer{text-align:center;font-size:14px;color:var(--brun2);padding:0 16px 30px}
 .av{display:inline-flex;width:48px;height:48px;border-radius:50%;overflow:hidden;align-items:center;justify-content:center;flex:none;border:3px solid var(--creme)}
 .av svg{width:86%;height:86%}.av.big{width:84px;height:84px}
 .top .home .av{width:54px;height:54px;border:0}
+.qui{padding:22px 24px 26px}
 .qui h2{margin-bottom:10px}
 .profils{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px}
 .profil{background:var(--vanille);border:2px dashed var(--abricot);border-radius:6px 22px 6px 22px;padding:14px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:150px}
 .profil b{font-size:19px}.profil small{color:var(--brun2)}
 .profil:hover{border-style:solid}
+@media (max-width:480px){.qui{padding:20px 16px 24px}.profils{display:grid;grid-template-columns:1fr 1fr;gap:12px}.profil{min-width:0;padding:14px 6px}}
 .infos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .infos>div{background:var(--creme);border:2px solid var(--abricot);border-radius:6px 22px 6px 22px;padding:18px}
 .infos h3{margin-bottom:6px}
@@ -560,6 +562,7 @@ const tiles=w=>{const o=[];for(const ch of w){if(VOW.test(ch)&&o.length)o[o.leng
 
 /* ---------- profils ---------- */
 const AV=[['chat','#FFD166','Chat'],['lapin','#8ECAE6','Lapin'],['lion','#8FD5A6','Lion'],['canard','#8ECAE6','Canard']];
+const MAXP=4; // nombre de profils enfants au plus
 let db;try{db=JSON.parse(localStorage.getItem('jla2'))}catch(e){}
 if(!db||!Array.isArray(db.p))db={p:[],cur:null};
 const save=()=>{try{localStorage.setItem('jla2',JSON.stringify(db))}catch(e){}};
@@ -584,7 +587,7 @@ function accueil(){
   <h2>${db.p.length?'Qui apprend aujourd\'hui ?':'Bienvenue !'}</h2>
   ${db.p.length?'':'<p>Pour commencer, un adulte crée le profil de l\'enfant. Cela prend 30 secondes.</p>'}
   <div class="profils">${db.p.map(p=>`<button class="profil" data-prof="${p.id}">${avatar(p.av,'av big')}<b>${esc(p.nom)}</b><small>${Object.keys(p.done).length} séance${Object.keys(p.done).length>1?'s':''} sur ${NS}</small></button>`).join('')}
-   ${db.p.length<3?`<button class="profil plus" data-go="nouveau"><span class="av big" style="background:var(--vanille)"><b style="font-size:46px;color:var(--corail)">+</b></span><b>${db.p.length?'Ajouter un enfant':'Créer le profil'}</b><small>3 profils au plus</small></button>`:''}</div>
+   ${db.p.length<MAXP?`<button class="profil plus" data-go="nouveau"><span class="av big" style="background:var(--vanille)"><b style="font-size:46px;color:var(--corail)">+</b></span><b>${db.p.length?'Ajouter un enfant':'Créer le profil'}</b><small>${MAXP} profils au plus</small></button>`:''}</div>
  </div></section>
  <section class="wrap" style="padding:10px 16px 30px"><div class="infos">
   <div><h3>Pour les adultes</h3><p>Une séance débloque la suivante. Votre enfant gagne des étoiles, révise les lettres oubliées et reçoit un diplôme au bout des ${NS} séances.</p><button class="btn alt" data-go="parent">Espace adulte</button></div>
@@ -594,6 +597,7 @@ function accueil(){
 
 let nv={av:0};
 function nouveau(){
+ if(db.p.length>=MAXP){go('accueil');return}
  $('#app').innerHTML=`${barre('Nouveau profil','accueil')}<section class="wrap" style="padding:20px 16px 40px"><form class="card form-prof" id="fp">
   <label for="nom">Prénom de l'enfant</label><input id="nom" maxlength="20" autocomplete="off" required placeholder="Par exemple Yasmine">
   <label for="age">Âge</label><select id="age">${[4,5,6,7,8,9,10].map(a=>`<option${a==6?' selected':''}>${a}</option>`).join('')}</select>
