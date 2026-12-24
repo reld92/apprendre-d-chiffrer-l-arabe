@@ -1,5 +1,6 @@
 /* Jeu « Memory des voix » (leçon 4) : remplace « Écoute et répète » (les mots) et « Quel mot entends-tu ? ».
    Une paire = une carte dessin (muette : l'enfant cherche le nom) + une carte voix (la voix de Randa dit le mot). 3 paires, puis toutes.
+   Les dessins sont d'un côté, les voix de l'autre (Randa, 24/12) ; sur téléphone, les dessins en haut et les voix en bas.
    MemoryVoix(el, {mots:[{ar,fr,svg,audio}], html:ar=>…, consigne, dire, fin}) ; retourne {arrete(), etat()}. Aucune voix de synthèse. */
 /* morceaux des dessins du site à enlever (fond et traits de lettre), clé = nom du son */
 const MEMO_SANS={arnab:['0','1','4.3','4.4','4.5','4.6','4.8','4.9'],asad:['0','1'],baqara:['0','1','32','33'],bayt:['0'],tamr:['0','1','2','12'],thalab:['0','1','2','3','4','5','23']};
@@ -22,13 +23,13 @@ function MemoryVoix(el,{mots,html=x=>x,consigne,dire,fin}={}){
  const bouge=(e,k)=>{e.classList.remove(k);void e.offsetWidth;e.classList.add(k)};
  const dit=(i,f)=>{$$(`.mv-c.ouverte[data-i="${i}"]`).forEach(c=>{if(c.dataset.t=='v'||c.classList.contains('ok'))bouge(c,'parle')});joue(mots[i].audio,f)};
  const carte=({i,t},n)=>`<button type="button" class="mv-c ${t}" data-n="${n}" data-i="${i}" data-t="${t}" aria-label="${FERME[t]}"><span class="mv-in"><span class="mv-dos">${ico(t=='d'?'image':'son')}</span><span class="mv-face">${t=='d'?`${dessin(mots[i])}<span class="mv-mot ar" lang="ar">${html(mots[i].ar)}</span>`:ico('son')}</span></span><span class="mv-et">${ico('etoile')}</span></button>`;
- function page(t){stop();tour=t;ouverte=null;trouves=[];err=0;bloque=false;const l=hasard(mots.map((_,i)=>i)).slice(0,t?mots.length:3);cartes=hasard(l.flatMap(i=>[{i,t:'d'},{i,t:'v'}]));
+ function page(t){stop();tour=t;ouverte=null;trouves=[];err=0;bloque=false;const l=hasard(mots.map((_,i)=>i)).slice(0,t?mots.length:3);cartes=[...hasard(l).map(i=>({i,t:'d'})),...hasard(l).map(i=>({i,t:'v'}))];
   el.innerHTML=`<div class="mv"><div class="mv-tete">${consigne?`<button type="button" class="mv-spk" data-mv="consigne" aria-label="Écouter la consigne">${ico('son')}</button>`:''}<h2>Memory des voix</h2></div>
-  <div class="mv-carte"><p class="mv-msg" aria-live="polite">Retourne un dessin, puis cherche sa voix.</p><div class="mv-grille ${t?'':'peu'}">${cartes.map(carte).join('')}</div><div class="mv-bas"></div></div></div>`}
+  <div class="mv-carte"><p class="mv-msg" aria-live="polite">Retourne un dessin, puis cherche sa voix.</p><div class="mv-grille ${t?'':'peu'}">${['d','v'].map(c=>`<div class="mv-cote ${c}" role="group" aria-label="${c=='d'?'Les dessins':'Les voix'}">${cartes.map((x,n)=>x.t==c?carte(x,n):'').join('')}</div>`).join('')}</div><div class="mv-bas"></div></div></div>`}
  const ouvre=n=>{const c=C(n);c.classList.add('ouverte');c.setAttribute('aria-label',cartes[n].t=='d'?mots[cartes[n].i].fr:'Carte voix, ouverte')},ferme=n=>{const c=C(n);c.classList.remove('ouverte','non','parle');c.setAttribute('aria-label',FERME[cartes[n].t])};
  function touche(n){if(bloque)return;const {i,t}=cartes[n];$$('.aide').forEach(c=>c.classList.remove('aide'));
   if(trouves.includes(i)||(n===ouverte&&t=='v')){dit(i);return}if(n===ouverte)return;
-  if(ouverte===null){ouverte=n;ouvre(n);if(t=='v'){dit(i);msg('Tu connais ce nom ? Cherche son dessin.')}else{joue(null);msg('Comment s\'appelle-t-il ? Cherche sa voix.')}
+  if(ouverte===null){ouverte=n;ouvre(n);if(t=='v'){dit(i);msg('Tu connais ce nom ? Cherche son dessin.')}else{joue(null);msg('Quel est son nom ? Cherche sa voix.')}
    if(err>2)cartes.forEach((c,k)=>{if(k!=n&&c.i==i)C(k).classList.add('aide')});return}
   if(cartes[ouverte].t==t){msg(t=='d'?'Il faut une voix : prends une carte bleue.':'Il faut un dessin : prends une carte orange.');cartes.forEach((c,k)=>{if(c.t!=t&&!trouves.includes(c.i))bouge(C(k),'ici')});return}
   const m=ouverte;bloque=true;ouvre(n);const suite=()=>cartes[m].i==i?gagne(m,n,i):perd(m,n);
