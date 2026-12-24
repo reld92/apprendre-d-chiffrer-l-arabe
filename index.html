@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="jeu-balles.css?v=8">
 <link rel="stylesheet" href="jeu-train.css?v=6">
 <link rel="stylesheet" href="trace-mot.css?v=2">
-<link rel="stylesheet" href="puzzle-mot.css?v=1">
+<link rel="stylesheet" href="puzzle-mot.css?v=2">
 <style>
 /* Lateef avec les points ronds et bien écartés (licence OFL, voir media/monalifba-licence.txt) */
 @font-face{font-family:MonAlifBa;font-weight:400;font-display:swap;src:url(media/monalifba-400.woff2?v=4) format("woff2")}
@@ -391,7 +391,7 @@ footer{text-align:center;font-size:14px;color:var(--brun2);padding:0 16px 30px}
 <script src="jeu-balles.js?v=12"></script>
 <script src="jeu-train.js?v=6"></script>
 <script src="trace-mot.js?v=2"></script>
-<script src="puzzle-mot.js?v=1"></script>
+<script src="puzzle-mot.js?v=2"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -481,7 +481,7 @@ const VIDR={5:{src:'media/lecon-5-thabata.mp4',poster:'media/lecon-5-thabata.jpg
 /* « Trace le mot » (trace-mot.js) après « Reconstruis le mot » ; le mot est dit par Randa */
 const TMOT={5:{mot:THABATA,son:'media/thabata.mp3',consigne:'media/consigne-trace-mot.mp3'}};let traceM=null;
 /* « Reconstruis le mot » (puzzle-mot.js), juste après la vidéo, avant « Trace le mot » (Randa, 24/12) */
-const PMOT={5:{mot:PUZZLE_THABATA,son:'media/thabata.mp3'}};let puzzleM=null;
+const PMOT={5:{mot:PUZZLE_THABATA,son:'media/thabata.mp3',consigne:'media/consigne-ordonne-lettres.mp3'}};let puzzleM=null;
 /* mot illustré cliquable après la vidéo : l'élève touche le lapin et entend la voix de Randa */
 const LION="<svg viewBox=\"0 0 240 200\" aria-hidden=\"true\"><rect width=\"240\" height=\"200\" fill=\"#FBEBCF\"/>\n<ellipse cx=\"122\" cy=\"186\" rx=\"92\" ry=\"7\" fill=\"#EADCC6\"/>\n<g stroke=\"#6B3E26\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M164 156 q34 -4 38 -38\" fill=\"none\" stroke-width=\"5\"/>\n<path d=\"M198 120 q4 -14 14 -12 q2 10 -8 16 q-6 2 -6 -4z\" fill=\"#C4652A\"/>\n<ellipse cx=\"124\" cy=\"150\" rx=\"46\" ry=\"32\" fill=\"#F2C27B\"/>\n<ellipse cx=\"100\" cy=\"182\" rx=\"15\" ry=\"6\" fill=\"#F2C27B\"/><ellipse cx=\"140\" cy=\"182\" rx=\"15\" ry=\"6\" fill=\"#F2C27B\"/>\n<path d=\"M148.0 78.0 Q162.4 92.2 143.2 98.8 Q150.0 117.9 129.9 115.5 Q127.8 135.7 110.7 124.8 Q100.0 142.0 89.3 124.8 Q72.2 135.7 70.1 115.5 Q50.0 117.9 56.8 98.8 Q37.6 92.2 52.0 78.0 Q37.6 63.8 56.8 57.2 Q50.0 38.1 70.1 40.5 Q72.2 20.3 89.3 31.2 Q100.0 14.0 110.7 31.2 Q127.8 20.3 129.9 40.5 Q150.0 38.1 143.2 57.2 Q162.4 63.8 148.0 78.0Z\" fill=\"#D9822B\"/>\n<circle cx=\"70\" cy=\"50\" r=\"10\" fill=\"#F2C27B\"/><circle cx=\"130\" cy=\"50\" r=\"10\" fill=\"#F2C27B\"/>\n<circle cx=\"100\" cy=\"78\" r=\"34\" fill=\"#F2C27B\"/>\n<ellipse cx=\"100\" cy=\"94\" rx=\"15\" ry=\"11\" fill=\"#FFF3DC\"/>\n</g>\n<circle cx=\"70\" cy=\"50\" r=\"4.5\" fill=\"#E8A57A\"/><circle cx=\"130\" cy=\"50\" r=\"4.5\" fill=\"#E8A57A\"/>\n<circle cx=\"88\" cy=\"74\" r=\"3.6\" fill=\"#6B3E26\"/><circle cx=\"112\" cy=\"74\" r=\"3.6\" fill=\"#6B3E26\"/>\n<circle cx=\"89\" cy=\"73\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"113\" cy=\"73\" r=\"1.2\" fill=\"#fff\"/>\n<path d=\"M95 87 h10 l-5 5z\" fill=\"#6B3E26\" stroke=\"#6B3E26\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<path d=\"M100 92 v4 M100 96 q-5 4 -9 0 M100 96 q5 4 9 0\" stroke=\"#6B3E26\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/>\n<circle cx=\"78\" cy=\"88\" r=\"5\" fill=\"#F4A07A\" opacity=\".6\"/><circle cx=\"122\" cy=\"88\" r=\"5\" fill=\"#F4A07A\" opacity=\".6\"/>\n</svg>\n";
 const CMPL={0:[{m:0},{ar:'أَسَد',fr:'le lion',svg:LION,audio:'media/asad.mp3'}]};
@@ -887,7 +887,7 @@ function seance(){
  $$('video').forEach(v=>{try{v.pause()}catch(e){}});
  $('#app').innerHTML=topS()+`<section class="card scene">${h}</section>`+navS(st);
  if(k=='tracemot'){traceM=TraceMot($('#tmot'),{...TMOT[st.n],dire:!st.dit});st.dit=1}
- if(k=='puzzlemot')puzzleM=PuzzleMot($('#pmot'),{...PMOT[st.n],sons:{essaie:CONS.essaie,lettres:{alif:SON[0].audio,ba:SON[1].audio,ta:SON[2].audio,tha:SON[3].audio}}});
+ if(k=='puzzlemot'){puzzleM=PuzzleMot($('#pmot'),{...PMOT[st.n],dire:!st.dit,sons:{essaie:CONS.essaie,lettres:{alif:SON[0].audio,ba:SON[1].audio,ta:SON[2].audio,tha:SON[3].audio}}});st.dit=1}
  if(k=='train'){try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();jeuT=JeuTrain($('#jeut'),{lettres:TRAIN[st.n].map(x=>({ar:SON[x].ar,nom:LT[x].nom,audio:SON[x].audio})),sons:{essaie:CONS.essaie,consigne:CONS.train}})}
  if(k=='balles'){const B=BALLES[st.i];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();jeuB=JeuBalles($('#jeub'),{sons:{ba:SON[B.ba].audio,ta:SON[B.ta].audio,tha:B.tha&&SON[B.tha].audio,essaie:CONS.essaie,consigne:CONS.balles}})}
  {const au=st.auto||($('.consigne [data-audio]')||{}).dataset?.audio;if(au&&!st.dit){st.dit=1;const qm=k=='quelmot';if(qm)st.qmApres=1;surPage(()=>joueCons(au,qm?()=>qmDans(300):null),350)}}
