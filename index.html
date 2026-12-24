@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lateef:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="jeu-balles.css?v=8">
 <link rel="stylesheet" href="jeu-train.css?v=6">
+<link rel="stylesheet" href="trace-mot.css?v=1">
 <style>
 /* Lateef avec les points ronds et bien écartés (licence OFL, voir media/monalifba-licence.txt) */
 @font-face{font-family:MonAlifBa;font-weight:400;font-display:swap;src:url(media/monalifba-400.woff2?v=4) format("woff2")}
@@ -388,6 +389,7 @@ footer{text-align:center;font-size:14px;color:var(--brun2);padding:0 16px 30px}
 
 <script src="jeu-balles.js?v=12"></script>
 <script src="jeu-train.js?v=6"></script>
+<script src="trace-mot.js?v=1"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -474,6 +476,8 @@ const VID={0:{src:'media/lecon-1-alif.mp4?v=7',poster:'media/lecon-1-alif.jpg?v=
  3:{src:'media/lecon-4-tha.mp4',poster:'media/lecon-4-tha.jpg',fiche:'media/fiche-tha.pdf?v=2',coloriage:'media/fiche-tha-coloriage.pdf?v=3',titre:`Leçon 4 : <span class="ar" lang="ar" style="font-size:1.5em;line-height:0">${col('ثَ')}</span>`}};
 /* vidéo d'une séance de révision (clé : numéro de séance) */
 const VIDR={5:{src:'media/lecon-5-thabata.mp4',poster:'media/lecon-5-thabata.jpg',titre:'Leçon 5 : ton premier mot'}};
+/* « Trace le mot » (trace-mot.js) après la vidéo de la séance ; le mot est dit par Randa */
+const TMOT={5:{mot:THABATA,son:'media/thabata.mp3'}};let traceM=null;
 /* mot illustré cliquable après la vidéo : l'élève touche le lapin et entend la voix de Randa */
 const LION="<svg viewBox=\"0 0 240 200\" aria-hidden=\"true\"><rect width=\"240\" height=\"200\" fill=\"#FBEBCF\"/>\n<ellipse cx=\"122\" cy=\"186\" rx=\"92\" ry=\"7\" fill=\"#EADCC6\"/>\n<g stroke=\"#6B3E26\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\">\n<path d=\"M164 156 q34 -4 38 -38\" fill=\"none\" stroke-width=\"5\"/>\n<path d=\"M198 120 q4 -14 14 -12 q2 10 -8 16 q-6 2 -6 -4z\" fill=\"#C4652A\"/>\n<ellipse cx=\"124\" cy=\"150\" rx=\"46\" ry=\"32\" fill=\"#F2C27B\"/>\n<ellipse cx=\"100\" cy=\"182\" rx=\"15\" ry=\"6\" fill=\"#F2C27B\"/><ellipse cx=\"140\" cy=\"182\" rx=\"15\" ry=\"6\" fill=\"#F2C27B\"/>\n<path d=\"M148.0 78.0 Q162.4 92.2 143.2 98.8 Q150.0 117.9 129.9 115.5 Q127.8 135.7 110.7 124.8 Q100.0 142.0 89.3 124.8 Q72.2 135.7 70.1 115.5 Q50.0 117.9 56.8 98.8 Q37.6 92.2 52.0 78.0 Q37.6 63.8 56.8 57.2 Q50.0 38.1 70.1 40.5 Q72.2 20.3 89.3 31.2 Q100.0 14.0 110.7 31.2 Q127.8 20.3 129.9 40.5 Q150.0 38.1 143.2 57.2 Q162.4 63.8 148.0 78.0Z\" fill=\"#D9822B\"/>\n<circle cx=\"70\" cy=\"50\" r=\"10\" fill=\"#F2C27B\"/><circle cx=\"130\" cy=\"50\" r=\"10\" fill=\"#F2C27B\"/>\n<circle cx=\"100\" cy=\"78\" r=\"34\" fill=\"#F2C27B\"/>\n<ellipse cx=\"100\" cy=\"94\" rx=\"15\" ry=\"11\" fill=\"#FFF3DC\"/>\n</g>\n<circle cx=\"70\" cy=\"50\" r=\"4.5\" fill=\"#E8A57A\"/><circle cx=\"130\" cy=\"50\" r=\"4.5\" fill=\"#E8A57A\"/>\n<circle cx=\"88\" cy=\"74\" r=\"3.6\" fill=\"#6B3E26\"/><circle cx=\"112\" cy=\"74\" r=\"3.6\" fill=\"#6B3E26\"/>\n<circle cx=\"89\" cy=\"73\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"113\" cy=\"73\" r=\"1.2\" fill=\"#fff\"/>\n<path d=\"M95 87 h10 l-5 5z\" fill=\"#6B3E26\" stroke=\"#6B3E26\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>\n<path d=\"M100 92 v4 M100 96 q-5 4 -9 0 M100 96 q5 4 9 0\" stroke=\"#6B3E26\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/>\n<circle cx=\"78\" cy=\"88\" r=\"5\" fill=\"#F4A07A\" opacity=\".6\"/><circle cx=\"122\" cy=\"88\" r=\"5\" fill=\"#F4A07A\" opacity=\".6\"/>\n</svg>\n";
 const CMPL={0:[{m:0},{ar:'أَسَد',fr:'le lion',svg:LION,audio:'media/asad.mp3'}]};
@@ -674,7 +678,7 @@ function build(n){
   S.push({k:'lire',items:lis,note:rw.length?'':'Ce sont des syllabes à enchaîner, comme dans la Qaida. Les vrais mots arrivent très vite.'});
  }
  else if(I.t=='R'){const pool=learned(n),w=weak(pool,p);
-  if(VIDR[n])S.push({k:'video',r:n});
+  if(VIDR[n])S.push({k:'video',r:n});if(TMOT[n])S.push({k:'tracemot',n});
   intro(`Séance ${n} : ${I.fr}`,`Pas de nouvelle lettre aujourd'hui : on révise les <b>${pool.length} lettres</b> que tu connais. On commence par celles qui t'ont donné du mal.`,`Séance ${n}. Aujourd'hui, on révise toutes les lettres que tu connais.`,pool.slice(-4).map(i=>syl(i)).join(' '));
   const qs=[];w.slice(0,8).forEach((i,k)=>{const o=shuf(pool.filter(x=>x!=i)).slice(0,2);qs.push(k%3==2?(Q.mot(i,o)||Q.son(i,o)):k%3==1?Q.cherche(i,o):Q.son(i,o))});
   S.push({k:'quiz',titre:'Écoute et trouve',qs});
@@ -801,6 +805,7 @@ function seance(){
   <div class="choixmots choix4${its.length>4?' m5':''}${its.length>5?' m6':''}">${st.ord.map(x=>{const it=its[x],ok=st.ok.includes(x);return `<button class="motcard qm pl${ok?' bon':''}" data-plc="${x}" aria-label="${it.fr}"><span class="motsvg">${it.svg}</span><span class="ar qmar plmot" lang="ar">${ok?bleu1(it.ar):''}</span></button>`}).join('')}</div>`}
  if(k=='balles')h='<div id="jeub"></div>';
  if(k=='train')h='<div id="jeut"></div>';
+ if(k=='tracemot')h='<div id="tmot"></div>';
  if(k=='complete'){const i=st.i,L=LT[i],N=SON[i],its=(CMPL[i]||[{m:i}]).map(x=>x.m!=null?MOT[x.m]:x),j=st.j||0;
   const mot=(it,k)=>{const reste=it.ar.slice(N.ar.length),cur=k==j,fait=k<j;
    const svg=`<svg${cur?' id="tr"':''} class="niv2${fait?' fini':''}" viewBox="-200 0 370 275" ${cur?`aria-label="Mot à compléter : trace ${L.nom} avec la fatha avec ton doigt"`:'aria-hidden="true"'}>${fait?'':'<rect class="case" x="84" y="8" width="60" height="232" rx="16"/>'}<line class="ligecr" x1="-190" x2="162" y1="221.5" y2="221.5"/><text class="reste" x="84" y="221.5" direction="rtl" lang="ar">${reste}</text>${MODELE[i]}${k>j?STROKES[i].map(t=>`<path class="g" d="${t[0]}"/>`).join(''):''}</svg>`;
@@ -876,6 +881,7 @@ function seance(){
   else surPage(()=>say(Z.n==NS?'Bravo ! Tu as fini tout le chemin !':'Bravo ! Tu as gagné '+n+' étoile'+(n>1?'s':'')+'.'),300)}
  $$('video').forEach(v=>{try{v.pause()}catch(e){}});
  $('#app').innerHTML=topS()+`<section class="card scene">${h}</section>`+navS(st);
+ if(k=='tracemot')traceM=TraceMot($('#tmot'),TMOT[st.n]);
  if(k=='train'){try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();jeuT=JeuTrain($('#jeut'),{lettres:TRAIN[st.n].map(x=>({ar:SON[x].ar,nom:LT[x].nom,audio:SON[x].audio})),sons:{essaie:CONS.essaie,consigne:CONS.train}})}
  if(k=='balles'){const B=BALLES[st.i];try{speechSynthesis.cancel()}catch(e){}if(motA)motA.pause();if(consA)consA.pause();jeuB=JeuBalles($('#jeub'),{sons:{ba:SON[B.ba].audio,ta:SON[B.ta].audio,tha:B.tha&&SON[B.tha].audio,essaie:CONS.essaie,consigne:CONS.balles}})}
  {const au=st.auto||($('.consigne [data-audio]')||{}).dataset?.audio;if(au&&!st.dit){st.dit=1;const qm=k=='quelmot';if(qm)st.qmApres=1;surPage(()=>joueCons(au,qm?()=>qmDans(300):null),350)}}
@@ -1090,7 +1096,7 @@ function fiches(){const L=fichesSeances();
 
 /* ---------- navigation ---------- */
 /* le jeu des balles garde des minuteries et du son : on l'arrête dès qu'on quitte son écran */
-function finJeu(){if(jeuB){jeuB.arrete();jeuB=null}if(jeuT){jeuT.arrete();jeuT=null}}
+function finJeu(){if(jeuB){jeuB.arrete();jeuB=null}if(jeuT){jeuT.arrete();jeuT=null}if(traceM){traceM.arrete();traceM=null}}
 function route(){finJeu();tais();etape=null;const h=location.hash.slice(1);
  if(h=='nouveau')nouveau();else if(h=='chemin')chemin();else if(h=='parent')parent(false);else if(h=='fiches')fiches();else if(h=='diplome')diplome();
  else if(/^seance-\d+$/.test(h))startS(+h.split('-')[1]);else accueil();charge=false;window.scrollTo(0,0)}
