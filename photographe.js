@@ -2,7 +2,8 @@
    1. Prends la photo : la voix de Randa demande un mot, l'enfant touche le bon dessin dans le décor (il entend le nom, il trouve le dessin).
    2. L'album : pour chaque photo, trois oiseaux disent un mot chacun, l'enfant choisit celui qui dit le bon nom (il voit le dessin, il trouve le nom).
    Photographe(el, {mots:[{ar,fr,svg,audio}], html:ar=>…, consigne, consigne2, dire, essaie, fin}) ; retourne {arrete(), etat()}. Aucune voix de synthèse.
-   Prévu pour 5 mots, dont la maison (fixe). Les morceaux de dessin à enlever sont dans MEMO_SANS (memory-voix.js, à charger avant). */
+   Les dessins restent immobiles pendant la partie (Randa, 24/12) ; leur place change à chaque nouvelle partie.
+   Prévu pour 5 mots, dont la maison (toujours au fond). Les morceaux de dessin à enlever sont dans MEMO_SANS (memory-voix.js, à charger avant). */
 function Photographe(el,{mots,html=x=>x,consigne,consigne2,dire,essaie,fin}={}){
  const IC={son:'<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.500a5 5 0 0 1 0 7M18.500 6a8.500 8.500 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
   photo:'<path d="M3 8.500A1.500 1.500 0 0 1 4.500 7H8l1.500-2.500h5L16 7h3.500A1.500 1.500 0 0 1 21 8.500v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.500" fill="none" stroke="currentColor" stroke-width="2"/>',
@@ -17,7 +18,7 @@ function Photographe(el,{mots,html=x=>x,consigne,consigne2,dire,essaie,fin}={}){
  const dessin=m=>{const d=document.createElement('div');d.innerHTML=m.svg;const s=d.querySelector('svg');(MEMO_SANS[nom(m)]||[]).map(p=>p.split('.').reduce((e,i)=>e&&e.children[+i],s)).forEach(e=>e&&e.remove());
   const u='ph'+(++num)+'-';return `<svg class="ph-dessin" viewBox="0 0 ${nom(m)=='thalab'?306:240} 200" aria-hidden="true">${s.innerHTML.replace(/id="([^"]+)"/g,`id="${u}$1"`).replace(/url\(#([^)]+)\)/g,`url(#${u}$1)`)}</svg>`};
  const hasard=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
- const FIXE=mots.findIndex(m=>nom(m)=='bayt'),POSE=mots.findIndex(m=>nom(m)=='tamr');
+ const FIXE=mots.findIndex(m=>nom(m)=='bayt');
  let temps=1,file=[],faits=[],choix=[],pris=null,err=0,bloque=true,places=[],vivant=true,A=null,minuteurs=[],ctx=null;
  const $=q=>el.querySelector(q),$$=q=>[...el.querySelectorAll(q)],msg=(t,oui)=>{const m=$('.ph-msg');m.textContent=t.replace(/ ([!?:])/g,'\u00A0$1');m.classList.toggle('oui',!!oui)};
  const dans=(f,ms)=>{minuteurs.push(setTimeout(()=>{if(vivant)f()},ms))},stop=()=>{minuteurs.forEach(clearTimeout);minuteurs=[]},tais=()=>{if(A){A.onended=null;A.pause();A=null}};
@@ -30,16 +31,13 @@ function Photographe(el,{mots,html=x=>x,consigne,consigne2,dire,essaie,fin}={}){
  const pellicule=()=>`<div class="ph-film" aria-hidden="true">${mots.map((_,k)=>`<span class="ph-case">${faits[k]!=null?photo(faits[k],temps>1&&k<faits.length-file.length):ico('photo')}</span>`).join('')}</div>`;
  function debut(){stop();tais();temps=1;file=hasard(mots.map((_,i)=>i));faits=[];err=0;bloque=true;places=hasard([1,2,3,4]);
   el.innerHTML=`<div class="ph">${tete()}<div class="ph-carte"><div class="ph-haut"><button type="button" class="ph-spk ph-appel" data-ph="appel" aria-label="Réécouter le mot">${ico('son')}</button><p class="ph-msg" aria-live="polite">Écoute le nom, puis prends la bonne photo.</p></div>
-  <div class="ph-scene">${DECOR}${mots.map((m,i)=>`<button type="button" class="ph-sujet${i==FIXE?' maison':i==POSE?'':' marche'}" data-i="${i}" aria-label="${m.fr}">${dessin(m)}<span class="ph-viseur"></span></button>`).join('')}<span class="ph-flash"></span></div>${pellicule()}</div></div>`;promene()}
- /* la maison et les dattes restent en place, les animaux changent de place entre deux photos */
- function promene(){const an=mots.map((_,i)=>i).filter(i=>i!=FIXE&&i!=POSE),l=places.slice(1),n=hasard(l);places=[places[0],...n];
-  $$('.ph-sujet').forEach(b=>{const i=+b.dataset.i,p=i==FIXE?0:i==POSE?places[0]:places[1+an.indexOf(i)];b.dataset.p=p})}
+  <div class="ph-scene">${DECOR}${mots.map((m,i)=>`<button type="button" class="ph-sujet" data-i="${i}" data-p="${i==FIXE?0:places.pop()}" aria-label="${m.fr}">${dessin(m)}<span class="ph-viseur"></span></button>`).join('')}<span class="ph-flash"></span></div>${pellicule()}</div></div>`}
  const demande=()=>{bloque=false;const b=$('.ph-appel');if(b)bouge(b,'parle');joue(mots[file[0]].audio)};
  function prend(i,b){if(bloque)return;bloque=true;$$('.aide').forEach(x=>x.classList.remove('aide'));tais();bouge(b,'vise');
   if(i!=file[0]){err++;b.classList.add('non');msg('Ce n\'est pas la bonne photo. Écoute encore.');dans(()=>joue(essaie,()=>{b.classList.remove('vise','non');if(err>1)$(`.ph-sujet[data-i="${file[0]}"]`).classList.add('aide');demande()}),350);return}
   file.shift();faits.push(i);err=0;declic();bouge($('.ph-flash'),'eclair');msg(['Clic ! Bien joué !','Clic ! Bravo !','Clic ! Belle photo !'][faits.length%3],true);
   dans(()=>{const c=$$('.ph-case')[faits.length-1];c.innerHTML=photo(i);bouge(c,'neuf')},350);
-  dans(()=>joue(mots[i].audio,()=>dans(()=>{b.classList.remove('vise');if(file.length){promene();msg('Écoute, et prends la photo suivante.');dans(demande,1300)}else album()},500)),500)}
+  dans(()=>joue(mots[i].audio,()=>dans(()=>{b.classList.remove('vise');if(file.length){msg('Écoute, et prends la photo suivante.');dans(demande,500)}else album()},500)),500)}
  function album(){stop();temps=2;file=[...faits];pris=null;err=0;question(true)}
  function question(premier){const i=file[0];bloque=false;pris=null;choix=hasard([i,...hasard(mots.map((_,k)=>k).filter(k=>k!=i)).slice(0,2)]);
   el.innerHTML=`<div class="ph t2">${tete()}<div class="ph-carte"><div class="ph-haut"><p class="ph-msg" aria-live="polite">${premier?'Voici tes photos ! ':''}Quel oiseau dit le bon nom${'\u00A0'}?</p></div>
