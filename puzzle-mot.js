@@ -2,7 +2,7 @@
    puis les lettres s'ouvrent et s'étendent jusqu'à la suivante : le mot est attaché. Rien ne se déplace, la main ne tire pas (Randa).
    3 tours : 1 le mot est en gris dans les cases, 2 les cases sont vides, 3 une lettre en trop.
    Rien n'est jugé avant « J'ai fini » ; une lettre posée se touche (ou se glisse dehors) pour être enlevée.
-   PuzzleMot(el, {mot, son, sons:{lettres:{ref:url}, essaie}, fin}) ; retourne {arrete(), etat()}. Aucune voix de synthèse. Styles : trace-mot.css + puzzle-mot.css. */
+   PuzzleMot(el, {mot, son, sons:{lettres:{ref:url}, essaie}, consigne, dire, fin}) ; retourne {arrete(), etat()}. Aucune voix de synthèse. Styles : trace-mot.css + puzzle-mot.css. */
 const PUZZLE_THABATA=(()=>{
  /* corps : [seule, ouverte, attachée], mêmes commandes (M + 4 C) pour passer de l'une à l'autre ; deco = points et fatha, sans changement */
  const tha=[[1122,350,1140,412,1136,480,1078,498,1050,506,1020,507,990,507,945,507,900,503,874,482,850,458,846,410,856,352],
@@ -16,7 +16,8 @@ const PUZZLE_THABATA=(()=>{
    ba:{ar:'بَ',c:1,corps:ba,pts:[[655,592]],fat:'M710 250L600 290',vue:'474 230 360 390'},
    ta:{ar:'تَ',c:2,d:'M462 350C474 400 496 474 440 495C390 513 320 511 262 497C186 478 142 442 150 404C156 374 186 356 220 348',pts:[[378,372],[302,372]],fat:'M395 262L285 302',vue:'116 190 400 390'},
    alif:{ar:'أَ',c:3,d:'M300 330V500',extra:'M322 236C308 214 270 218 270 246C270 270 302 274 330 266L258 300',fat:'M330 160L240 196',vue:'105 130 390 390'}}}})();
-function PuzzleMot(el,{mot=PUZZLE_THABATA,son,sons={},fin}={}){
+/* consigne : voix de Randa, lue une fois à l'arrivée si dire, puis avec le haut-parleur du titre */
+function PuzzleMot(el,{mot=PUZZLE_THABATA,son,sons={},consigne,dire,fin}={}){
  const NS='http://www.w3.org/2000/svg',N=3,calme=matchMedia('(prefers-reduced-motion:reduce)').matches,H=sons.lettres||{};
  const BAC=[['ba','ta','tha'],['ba','ta','tha'],['alif','ba','ta','tha']]; // toujours dans l'ordre أ ب ت ث, à partir de la droite
  const AIDE=['Mets chaque lettre à sa place.','Écoute le mot, puis mets les lettres à leur place.','Attention, il y a une lettre en trop !'];
@@ -37,12 +38,12 @@ function PuzzleMot(el,{mot=PUZZLE_THABATA,son,sons={},fin}={}){
  const joue=(u,f)=>{if(A){A.onended=null;A.pause()}if(!u){f&&f();return}A=new Audio(u);if(f)A.onended=()=>{if(vivant)f()};A.play().catch(()=>{})};
  const dans=(f,ms)=>{clearTimeout(tt);tt=setTimeout(()=>{if(vivant)f()},ms)};
  function page(){anim++;mis=[null,null,null];err=0;bloque=false;D=null;const fini=n>=N;
-  el.innerHTML=`<div class="tm mp"><div class="tm-tete"><button class="tm-spk" type="button" aria-label="Écoute le mot">${ico('son')}</button><h2>Reconstruis le mot</h2></div>
+  el.innerHTML=`<div class="tm mp"><div class="tm-tete"><button class="tm-spk" type="button" aria-label="${consigne?'Écouter la consigne':'Écoute le mot'}">${ico('son')}</button><h2>Reconstruis le mot</h2></div>
   <div class="tm-carte"><div class="tm-txt"><h3>${fini?'Bravo ! Tu as reconstruit le mot.':AIDE[n]}</h3></div>
   <svg class="tm-grand mp-scene${fini?' fini':''}" viewBox="${mot.vue}" role="group" aria-label="Les trois places du mot, de droite à gauche">${ligne}${fini?attache:`<g class="mp-cases">${mot.cases.map((c,k)=>`<g class="mp-case" data-k="${k}"><rect x="${c[0]}" y="${c[1]}" width="${c[2]-c[0]}" height="${c[3]-c[1]-14}" rx="26"/></g>`).join('')}</g><g class="mp-gris">${n==0?mot.ordre.map(x=>dess(x)).join(''):''}</g><g class="mp-mis"></g>`}</svg>
   <div class="mp-bas"><div class="mp-bac${fini?' cache':''}">${fini?'':BAC[n].map(x=>`<button type="button" class="mp-l" data-l="${x}" aria-label="La lettre ${L[x].ar}"><svg viewBox="${L[x].vue}" aria-hidden="true">${dess(x)}</svg></button>`).join('')}</div>${fini?`<svg class="mp-garcon" viewBox="-130 -290 260 310" role="img" aria-label="Le garçon qui n'a pas bougé">${GARCON}</svg>`:''}</div>
   <p class="tm-msg" aria-live="polite">${fini?'':'Commence par la droite.'}</p>
-  <span class="tm-btn">${fini?`<button class="btn alt" type="button" data-mp="tout">${ico('redo')} Rejouer</button>`:`<button class="btn mp-ok" type="button" data-mp="ok" disabled>J'ai fini</button>`}</span>
+  <span class="tm-btn">${consigne?`<button class="btn alt" type="button" data-mp="mot">${ico('son')} Écoute le mot</button>`:''}${fini?`<button class="btn alt" type="button" data-mp="tout">${ico('redo')} Rejouer</button>`:`<button class="btn mp-ok" type="button" data-mp="ok" disabled>J'ai fini</button>`}</span>
   <ol class="mp-pas" aria-label="${Math.min(n+1,N)} sur ${N}">${[0,1,2].map(j=>`<li class="${j<n?'ok':j==n?'cur':''}">${j<n?ico('etoile'):j+1}</li>`).join('')}</ol></div></div>`;
   if(!fini&&n>0)dans(()=>joue(son),500)}
  function maj(){$('.mp-mis').innerHTML=mis.map((x,k)=>x?`<g class="mp-p" data-k="${k}" transform="${place(x,k)}">${dess(x)}</g>`:'').join('');
@@ -80,7 +81,7 @@ function PuzzleMot(el,{mot=PUZZLE_THABATA,son,sons={},fin}={}){
  const haut=ev=>{if(!D||ev.pointerId!=D.id)return;const d=D;D=null;clicT=Date.now();$$('.mp-case').forEach(e=>e.classList.remove('vise'));
   if(!d.f){if(ev.type!='pointerup')return;if(d.k>=0)enleve(d.k);else{const v=mis.indexOf(null);if(v>=0)pose(d.x,v);else msg('Pour enlever une lettre, touche-la.')}return}
   d.f.remove();const c=ev.type=='pointerup'?cible(ev.clientX,ev.clientY):-1;if(c>=0)pose(d.x,c);else maj()};
- const clic=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.classList.contains('tm-spk'))return joue(son);if(b.dataset.mp=='ok')valide();else if(b.dataset.mp=='tout'){n=0;page()}
+ const clic=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.classList.contains('tm-spk'))return joue(consigne||son);if(b.dataset.mp=='mot')return joue(son);if(b.dataset.mp=='ok')valide();else if(b.dataset.mp=='tout'){n=0;page()}
   else if(b.dataset.l&&!ev.detail&&!bloque&&!mis.includes(b.dataset.l)){const v=mis.indexOf(null);if(v>=0)pose(b.dataset.l,v)}}; // clavier
- const E=[['pointerdown',bas],['pointermove',bouge],['pointerup',haut],['pointercancel',haut],['click',clic]];E.forEach(([t,f])=>el.addEventListener(t,f));page();
+ const E=[['pointerdown',bas],['pointermove',bouge],['pointerup',haut],['pointercancel',haut],['click',clic]];E.forEach(([t,f])=>el.addEventListener(t,f));page();if(consigne&&dire)setTimeout(()=>{if(vivant&&!A)joue(consigne)},350);
  return{arrete(){vivant=false;anim++;clearTimeout(tt);if(A){A.onended=null;A.pause()}if(D&&D.f)D.f.remove();D=null;E.forEach(([t,f])=>el.removeEventListener(t,f))},etat:()=>({n,mis:[...mis],err,bloque})}}
