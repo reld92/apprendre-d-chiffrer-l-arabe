@@ -1,5 +1,5 @@
 /* Jeu « Lance les balles ! » : l'enfant entend un son et lance les balles pour rendre ses points à la lettre.
-   JeuBalles(el, {sons:{ba,ta,essaie,consigne}, tours:8, fin:()=>{}}) ; retourne {arrete()}
+   JeuBalles(el, {sons:{ba,ta,essaie,consigne,auto (false : consigne au haut-parleur seulement)}, tours:8, fin:()=>{}}) ; retourne {arrete()}
    Avec sons.tha (leçon 4) : 3 lettres. Le jeu ne juge RIEN avant que l'enfant touche « J'ai fini » (demande de Randa) : toute balle reste où il la lance,
    en haut comme en bas ; il touche une balle posée pour l'enlever.
    Une balle se lance d'un geste, se dépose, ou part quand on touche au-dessus / en dessous de la lettre.
@@ -38,7 +38,7 @@ function JeuBalles(el,{sons,tours=sons.tha?9:8,fin}={}){
  </svg><svg class="jb-coche" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="jb-voile"><button class="jb-btn">Jouer</button></div></div>
  <div class="jb-bas"><button class="jb-rep" disabled>${HP}Répète</button><button class="jb-ok" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>J'ai fini</button></div><p class="jb-msg" aria-live="polite"></p></div>`;
  const $=s=>el.querySelector(s),scene=$('.jb-scene'),svg=$('.jb-scene>svg'),lettre=$('.jb-lettre'),pose=$('.jb-pose'),act=$('.jb-act'),main=$('.jb-main'),msg=$('.jb-msg'),voile=$('.jb-voile'),btn=$('.jb-btn'),ok=$('.jb-ok');
- let suite=[],n=0,pos=0,rate=0,etat='arret',nb=0,mises=[],tire=null,mort=false,geste=0,expliquee=false; // etat : arret, consigne, attend, vol, fini
+ let suite=[],n=0,pos=0,rate=0,etat='arret',nb=0,mises=[],tire=null,mort=false,geste=0,expliquee=sons.auto===false; // etat : arret, consigne, attend, vol, fini
 
  /* ---- sons ---- */
  let voix=null,ctx=null;
