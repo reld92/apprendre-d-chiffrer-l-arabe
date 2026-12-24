@@ -1,7 +1,7 @@
 /* Jeu « Le petit train » : un parcours de gare en gare. À chaque gare, l'enfant entend une suite de sons
    et met les lettres dans les wagons, de droite à gauche. Il touche « J'ai fini » : si le train est bien chargé, il repart.
    Rien n'est jugé avant « J'ai fini » ; une lettre posée se touche pour être enlevée.
-   JeuTrain(el, {lettres:[{ar,nom,audio}], sons:{essaie,consigne}, gares:[2,2,3,3,3,3], fin}) ; retourne {arrete()}
+   JeuTrain(el, {lettres:[{ar,nom,audio}], sons:{essaie,consigne,auto (false : consigne au haut-parleur seulement)}, gares:[2,2,3,3,3,3], fin}) ; retourne {arrete()}
    Une lettre se glisse sur un wagon, ou se touche (elle va dans le prochain wagon vide). Aucune voix de synthèse. */
 function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,3,3],fin}={}){
  const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,BR='#6B3E26';
@@ -31,7 +31,7 @@ function JeuTrain(el,{lettres,sons={},gares=[2,2,3,3,3,3],fin}={}){
  <div class="jt-bac">${lettres.map((l,i)=>`<button class="jt-l ar" lang="ar" data-l="${i}" aria-label="La lettre ${l.nom}">${l.ar}</button>`).join('')}</div>
  <div class="jt-bas"><button class="jt-rep" disabled>${HP}Répète</button><button class="jt-ok" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5 9-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>J'ai fini</button></div><p class="jt-msg" aria-live="polite"></p></div>`;
  const $=s=>el.querySelector(s),$$=s=>[...el.querySelectorAll(s)],jt=$('.jt'),train=$('.jt-train'),petit=$('.jt-petit'),voie=$('.jt-voie'),msg=$('.jt-msg'),voile=$('.jt-voile'),btn=$('.jt-btn'),rep=$('.jt-rep'),ok=$('.jt-ok'),LV=voie.getTotalLength();
- let etat='arret',g=0,suite=[],mis=[],rate=0,mort=false,lecture=0,tire=null,expliquee=false,X=0,E=1; // etat : arret, carte, arrive, consigne, attend, verifie
+ let etat='arret',g=0,suite=[],mis=[],rate=0,mort=false,lecture=0,tire=null,expliquee=sons.auto===false,X=0,E=1; // etat : arret, carte, arrive, consigne, attend, verifie
 
  /* ---- sons ---- */
  let voix=null,ctx=null;
