@@ -1,0 +1,20 @@
+/* Jeu « Reconstruis le mot » (préfixe mp-) ; le cadre et les lettres viennent de trace-mot.css (tm-) */
+.mp .tm-grand{cursor:default;touch-action:none}
+.mp .tm-t,.mp-vol .tm-t{stroke:#6B3E26}.mp .fait .tm-t{stroke:var(--c)}
+.mp .tm-t.mp-hz,.mp-vol .mp-hz{stroke-width:26}
+.mp-gris .tm-t{stroke:#E9E1D8!important}
+.mp-case rect{fill:#FFF6E9;stroke:#F4A261;stroke-width:5;stroke-dasharray:18 14;transition:opacity .4s}
+.mp-case.vise rect{fill:#FFE7AE;stroke:#C8553D}.mp-case.plein rect{stroke-dasharray:none}
+.mp-p{cursor:grab}.mp-p.non{animation:mp-n .45s 2}@keyframes mp-n{25%{translate:-14px 0}75%{translate:14px 0}}
+.gagne .mp-case rect,.gagne .mp-gris{opacity:0}.gagne{border-color:#8FD5A6!important}
+.dit .mp-mis{animation:mp-d .5s 2;transform-box:fill-box;transform-origin:center}@keyframes mp-d{50%{transform:scale(1.04)}}
+.mp-bas{width:100%;min-height:clamp(96px,17vh,150px);display:flex;justify-content:center;align-items:center}
+.mp-bac{display:flex;direction:rtl;gap:clamp(8px,2vw,18px);justify-content:center;transition:opacity .3s}.mp-bac.cache{opacity:0;pointer-events:none}
+.mp-l{width:clamp(74px,20vw,132px);padding:6px;border:3px solid #F4A261;border-radius:6px 20px 6px 20px;background:#fff;box-shadow:0 4px 0 #F4A261;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.mp-l svg,.mp-vol svg{display:block;width:100%;pointer-events:none}.mp-l.pris{opacity:.25;box-shadow:none;cursor:default}
+.mp-vol{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-60%) scale(1.06);filter:drop-shadow(0 6px 5px rgba(107,62,38,.3))}
+.mp-garcon{height:150px}
+.mp .tm-btn .mp-ok{padding:8px 28px;font-size:19px;min-height:52px}.mp-ok:disabled{opacity:.4;cursor:default}
+.mp-pas{display:flex;direction:rtl;gap:8px;list-style:none;margin:0;padding:0}.mp-pas li{width:32px;height:32px;border-radius:50%;border:2px solid #F4A261;display:flex;align-items:center;justify-content:center;font-weight:700;background:#FFF6E9}.mp-pas .cur{background:#FFD166}.mp-pas .ok{background:#8FD5A6}
+@media(max-height:480px){.mp-garcon{height:100px}.mp .tm-grand{max-height:46vh}.mp .tm-carte{gap:8px;padding:8px}.mp-l{width:74px;padding:3px}.mp-bas{min-height:88px}}
+@media(prefers-reduced-motion:reduce){.mp-p.non,.dit .mp-mis{animation:none}}
